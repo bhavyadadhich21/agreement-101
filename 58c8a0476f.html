@@ -90,6 +90,18 @@
     .sig-preview-name.empty{color:#c4b8a9;font-size:20px}
     .sig-preview-meta{font-size:11.5px;color:var(--muted)}
     .sig-preview-meta.ok{color:var(--green);font-weight:700}
+    .sig-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+    .sig-tab{border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:750}
+    .sig-tab.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+    .sig-pane[hidden]{display:none}
+    .sig-pad{width:100%;height:150px;display:block;border:1px dashed #cbbba8;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+    .sig-pad-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .sig-pad-tools .hint{margin:0}
+    .sig-file{width:100%;padding:10px;border:1px dashed #cbbba8;border-radius:12px;background:#fff;font-size:12px}
+    .sig-preview-img{max-width:100%;max-height:96px;object-fit:contain;align-self:flex-start;display:block}
+    .sig-preview-img[hidden]{display:none}
+    .sig-pane .hint{margin:6px 0 0}
+    .lock-badge.soft{background:#eef3f0;color:#4c6a5c}
     .checkline{display:flex;gap:11px;align-items:flex-start;flex-wrap:nowrap;font-size:12.5px;color:#5d5146;margin:14px 0 0;line-height:1.5;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
     .checkline span{flex:1;min-width:0}
     .checkline input{width:18px;height:18px;min-height:0;flex:none;margin-top:1px;accent-color:var(--green);padding:0}
@@ -197,7 +209,7 @@
             <span class="pill" id="pill-quotation">Details</span>
           </div>
           <div class="card-body">
-            <p class="note">Locked values are set by Brandynx for this engagement and cannot be edited here. Any change must be agreed with Brandynx in writing.</p>
+            <p class="note">Values tagged Locked are fixed by Brandynx for this engagement. Pre-filled values are defaults that can be adjusted to match the agreed scope; any change should be confirmed with Brandynx in writing.</p>
             <div class="grid" id="fields-quotation"></div>
             <div class="totals" id="totalsBox">
               <div class="totals-title">Live summary</div>
@@ -229,7 +241,7 @@
         <!-- CONSENT & SIGNATURE -->
         <section class="card" id="sec-sign">
           <div class="card-head">
-            <div><h2>Consent &amp; signature</h2><div class="sub">Final step · Typed signature</div></div>
+            <div><h2>Consent &amp; signature</h2><div class="sub">Final step · Type, draw or upload your signature</div></div>
             <span class="pill" id="pill-sign">Awaiting</span>
           </div>
           <div class="card-body">
@@ -243,15 +255,36 @@
                 <input id="signatoryCapacity" type="text" placeholder="e.g. Director / Proprietor" />
               </div>
               <div class="field w-full">
-                <label for="signatureInput">Type your full name to sign <span class="req">*</span></label>
-                <input id="signatureInput" class="sig-input" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Must match the authorised signatory name above" />
+                <label>Signature <span class="req">*</span></label>
+                <div class="sig-tabs" role="tablist" aria-label="Signature method">
+                  <button type="button" class="sig-tab active" id="sigTabType" role="tab" aria-selected="true">Type</button>
+                  <button type="button" class="sig-tab" id="sigTabDraw" role="tab" aria-selected="false">Draw</button>
+                  <button type="button" class="sig-tab" id="sigTabUpload" role="tab" aria-selected="false">Upload photo</button>
+                </div>
+                <div class="sig-pane" id="sigPaneType">
+                  <input id="signatureInput" class="sig-input" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Must match the authorised signatory name above" />
+                  <div class="hint">Type your full name — it must match the authorised signatory name above.</div>
+                </div>
+                <div class="sig-pane" id="sigPaneDraw" hidden>
+                  <canvas id="sigPad" class="sig-pad" aria-label="Draw your signature"></canvas>
+                  <div class="sig-pad-tools">
+                    <button type="button" class="btn btn-secondary btn-compact" id="sigPadClear">Clear</button>
+                    <span class="hint">Draw your signature with your finger, stylus or mouse.</span>
+                  </div>
+                </div>
+                <div class="sig-pane" id="sigPaneUpload" hidden>
+                  <input type="file" id="sigFile" class="sig-file" accept="image/png,image/jpeg,image/webp" />
+                  <div class="hint">Upload a photo or scan of your handwritten signature (PNG/JPG). The white background is removed automatically in your browser — nothing is uploaded anywhere.</div>
+                  <div id="sigFileNotice" class="notice" role="status"></div>
+                </div>
               </div>
             </div>
 
             <div class="sig-preview">
-              <span class="sig-preview-label">Signature preview · Times Italic in the final PDF</span>
+              <span class="sig-preview-label">Signature preview · embedded in the final PDF</span>
               <span class="sig-preview-name empty" id="sigPreview">Your typed signature</span>
-              <span class="sig-preview-meta" id="sigMeta">Enter the signatory name and type the same name to sign.</span>
+              <img id="sigPreviewImg" class="sig-preview-img" alt="Signature preview" hidden />
+              <span class="sig-preview-meta" id="sigMeta">Enter the signatory name, then type, draw or upload your signature.</span>
             </div>
 
             <label class="checkline" for="consentAge">
@@ -316,6 +349,7 @@
             <div class="deliver">
               <button class="btn btn-primary" id="downloadBtn" type="button" disabled>Download final PDF</button>
               <button class="btn btn-secondary" id="shareBtn" type="button" disabled>Share PDF on WhatsApp</button>
+              <button class="btn btn-secondary" id="invoiceBtn" type="button" disabled>Download separate invoice PDF</button>
               <div class="hint" id="pdfHint">Available once all three milestones are complete.</div>
               <div id="pdfNotice" class="notice" role="status"></div>
             </div>
@@ -371,7 +405,7 @@
 //# sourceMappingURL=pdf-lib.min.js.map
 </script>
   <script>
-  window.__BRANDYNX_CONFIG__ = {"slug":"58c8a0476f","provider":{"legalName":"Brandynx — legal contracting party to be confirmed","tradingName":"Brandynx","legalStatusAddress":"Trade name (not a registered company). Legal name, status and address of the contracting party to be confirmed by Brandynx before real use.","signatoryName":"Authorised Signatory","signatoryCapacity":"Brandynx","email":"brandynx13@gmail.com","website":"bhavyadadhich.in","instagram":"@brandynx.co"},"accessHash":"b55596666976463e675d61bb6ce45788b3342a8431d89a14a47b5e0674faf950","prefill":{"packageName":"Social Media Growth Retainer — monthly content package","packageAmount":"45000","currency":"INR","taxRate":"18","advancePercent":"50","adSpend":"Excluded","paymentMethod":"Bank transfer (NEFT / IMPS) or UPI — invoice and payment details are issued by Brandynx","delReelsQty":"12 / month · 9:16, 20–40 sec","delReelsNotes":"Instagram Reels, YouTube Shorts","delPostsQty":"8 / month · 1080 × 1350","delPostsNotes":"Instagram, Facebook","delCarouselsQty":"4 / month · 5–8 slides","delCarouselsNotes":"Instagram, LinkedIn","delStoriesQty":"12 / month · 3–5 frames","delStoriesNotes":"Instagram Stories","delCaptionsQty":"Included with every post","delCaptionsNotes":"English; Hindi on request","delStrategyQty":"1 monthly content calendar + 1 strategy call","delStrategyNotes":"Shared by email / WhatsApp","delReportingQty":"1 monthly report + 1 review call","delReportingNotes":"Email / WhatsApp","delOtherQty":"Paid ad creatives on request","delOtherNotes":"Quoted separately; ad spend excluded","sowRevisionRounds":"2","sowExtraRate":"INR 1,500 per extra revision or out-of-scope deliverable, quoted in writing before work","sowExcluded":"Ad spend, influencer fees, stock assets, subscriptions, printing, travel, models, locations and production expenses are excluded unless expressly agreed in writing."}};
+  window.__BRANDYNX_CONFIG__ = {"slug":"58c8a0476f","provider":{"legalName":"Brandynx — legal contracting party to be confirmed","tradingName":"Brandynx","legalStatusAddress":"Trade name (not a registered company). Legal name, status and address of the contracting party to be confirmed by Brandynx before real use.","signatoryName":"Authorised Signatory","signatoryCapacity":"Brandynx","email":"brandynx13@gmail.com","website":"bhavyadadhich.in","instagram":"@brandynx.co"},"locked":["providerLegalName","providerTradingName","providerLegalStatus","sowExtraRate","sowExcluded"],"accessHash":"b55596666976463e675d61bb6ce45788b3342a8431d89a14a47b5e0674faf950","prefill":{"packageName":"Social Media Growth Retainer — monthly content package","packageAmount":"45000","currency":"INR","taxRate":"18","advancePercent":"50","adSpend":"Excluded","paymentMethod":"Bank transfer (NEFT / IMPS) or UPI — invoice and payment details are issued by Brandynx","delReelsQty":"12 / month · 9:16, 20–40 sec","delReelsNotes":"Instagram Reels, YouTube Shorts","delPostsQty":"8 / month · 1080 × 1350","delPostsNotes":"Instagram, Facebook","delCarouselsQty":"4 / month · 5–8 slides","delCarouselsNotes":"Instagram, LinkedIn","delStoriesQty":"12 / month · 3–5 frames","delStoriesNotes":"Instagram Stories","delCaptionsQty":"Included with every post","delCaptionsNotes":"English; Hindi on request","delStrategyQty":"1 monthly content calendar + 1 strategy call","delStrategyNotes":"Shared by email / WhatsApp","delReportingQty":"1 monthly report + 1 review call","delReportingNotes":"Email / WhatsApp","delOtherQty":"Paid ad creatives on request","delOtherNotes":"Quoted separately; ad spend excluded","sowRevisionRounds":"2","sowExtraRate":"INR 1,500 per extra revision or out-of-scope deliverable, quoted in writing before work","sowExcluded":"Ad spend, influencer fees, stock assets, subscriptions, printing, travel, models, locations and production expenses are excluded unless expressly agreed in writing."}};
   </script>
   <script>
   (function () {
@@ -381,6 +415,8 @@
     var PROVIDER = CFG.provider || {};
     var PREFILL = CFG.prefill || {};
     var ACCESS_HASH = String(CFG.accessHash || '').toLowerCase();
+    var LOCKED = {};
+    (Array.isArray(CFG.locked) ? CFG.locked : []).forEach(function (k) { LOCKED[k] = true; });
 
     /* ============================================================
        1. SHA-256 (pure JS, UTF-8 -> lowercase hex)
@@ -501,7 +537,7 @@
       { id: 'servicePeriodTo', sec: 'quotation', label: 'Service period to', type: 'date', required: true, width: 'half' },
       { id: 'packageName', sec: 'quotation', label: 'Selected package', type: 'text', required: true, width: 'full', ph: 'Package description' },
       { id: 'packageAmount', sec: 'quotation', label: 'Package amount', type: 'number', required: true, width: 'third', min: 0, step: '0.01', ph: '0.00' },
-      { id: 'currency', sec: 'quotation', label: 'Currency', type: 'select', options: ['INR', 'USD', 'EUR', 'GBP', 'AED'], required: true, width: 'third' },
+      { id: 'currency', sec: 'quotation', label: 'Currency', type: 'select', options: ['INR', 'USD'], required: true, width: 'third' },
       { id: 'taxRate', sec: 'quotation', label: 'Tax / GST rate (%)', type: 'number', required: true, width: 'third', min: 0, max: 100, step: '0.01', def: 18 },
       { id: 'additionalDesc', sec: 'quotation', label: 'Additional services', type: 'text', required: false, width: 'half', ph: 'Description of add-ons (optional)' },
       { id: 'additionalAmount', sec: 'quotation', label: 'Additional services amount', type: 'number', required: false, width: 'half', min: 0, step: '0.01', def: 0, ph: '0.00' },
@@ -512,6 +548,10 @@
       { id: 'adSpendNotes', sec: 'quotation', label: 'Ad spend notes', type: 'text', required: false, width: 'third', ph: 'Optional' },
       { id: 'paymentMethod', sec: 'quotation', label: 'Payment method / details', type: 'text', required: true, width: 'full', ph: 'e.g. Bank transfer / UPI — invoice details issued by Brandynx' },
       { id: 'commercialNotes', sec: 'quotation', label: 'Special commercial notes', type: 'textarea', rows: 2, required: false, width: 'full', ph: 'Optional' },
+      { id: 'providerGstin', sec: 'quotation', label: 'Service Provider GSTIN (for invoice)', type: 'text', required: false, width: 'half', ph: 'e.g. 22AAAAA0000A1Z5 — leave blank if not registered' },
+      { id: 'invoiceNumber', sec: 'quotation', label: 'Invoice number', type: 'text', required: false, width: 'half', ph: 'e.g. BRX/INV/2026/001' },
+      { id: 'invoiceDate', sec: 'quotation', label: 'Invoice date', type: 'date', required: false, width: 'half' },
+      { id: 'invoiceDueDate', sec: 'quotation', label: 'Invoice due date', type: 'date', required: false, width: 'half' },
 
       /* --- SOW --- */
       { id: 'sowNumber', sec: 'sow', label: 'SOW number / version', type: 'text', required: true, width: 'third', ph: 'e.g. BRX/SOW/2026/001 v1' },
@@ -576,6 +616,42 @@
       try { return cur + ' ' + new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v); }
       catch (e) { return cur + ' ' + v.toFixed(2); }
     }
+    function numberToWords(n, intl) {
+      var ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      function below100(x) { return x < 20 ? ones[x] : (tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : '')); }
+      function below1000(x) { var s = ''; if (x >= 100) { s += ones[Math.floor(x / 100)] + ' Hundred'; x %= 100; if (x) s += ' '; } if (x) s += below100(x); return s; }
+      n = Math.floor(n);
+      if (n === 0) return 'Zero';
+      var parts = [];
+      if (intl) {
+        var bn = Math.floor(n / 1e9); n %= 1e9;
+        var mn = Math.floor(n / 1e6); n %= 1e6;
+        var th = Math.floor(n / 1000); n %= 1000;
+        if (bn) parts.push(below1000(bn) + ' Billion');
+        if (mn) parts.push(below1000(mn) + ' Million');
+        if (th) parts.push(below1000(th) + ' Thousand');
+        if (n) parts.push(below1000(n));
+      } else {
+        var cr = Math.floor(n / 10000000); n %= 10000000;
+        var lk = Math.floor(n / 100000); n %= 100000;
+        var t2 = Math.floor(n / 1000); n %= 1000;
+        if (cr) parts.push(below1000(cr) + ' Crore');
+        if (lk) parts.push(below100(lk) + ' Lakh');
+        if (t2) parts.push(below100(t2) + ' Thousand');
+        if (n) parts.push(below1000(n));
+      }
+      return parts.join(' ');
+    }
+    function amountInWords(amount, cur) {
+      var whole = Math.floor(amount + 1e-9);
+      var frac = Math.round((amount - whole) * 100);
+      var unit = cur === 'USD' ? 'US Dollars' : (cur === 'INR' ? 'Indian Rupees' : cur);
+      var sub = cur === 'USD' ? 'Cents' : 'Paise';
+      var words = numberToWords(whole, cur !== 'INR') + ' Only';
+      if (frac > 0) return unit + ' ' + numberToWords(whole, cur !== 'INR') + ' and ' + frac + ' ' + sub + ' Only';
+      return unit + ' ' + words;
+    }
 
     /* ============================================================
        5. DOM references + field rendering
@@ -594,8 +670,16 @@
     var passkeyBtn = $('passkeyBtn'), passkeyHint = $('passkeyHint'), passkeyNotice = $('passkeyNotice');
     var signatoryNameEl = $('signatoryName'), signatoryCapacityEl = $('signatoryCapacity'), signatureEl = $('signatureInput');
     var consentAgeEl = $('consentAge'), consentTermsEl = $('consentTerms');
-    var sigPreviewEl = $('sigPreview'), sigMetaEl = $('sigMeta'), signNotice = $('signNotice');
+    var sigPreviewEl = $('sigPreview'), sigPreviewImgEl = $('sigPreviewImg'), sigMetaEl = $('sigMeta'), signNotice = $('signNotice');
+    var sigTabEls = { type: $('sigTabType'), draw: $('sigTabDraw'), upload: $('sigTabUpload') };
+    var sigPaneEls = { type: $('sigPaneType'), draw: $('sigPaneDraw'), upload: $('sigPaneUpload') };
+    var sigPadEl = $('sigPad'), sigPadClearBtn = $('sigPadClear'), sigFileEl = $('sigFile'), sigFileNotice = $('sigFileNotice');
+    var invoiceBtn = $('invoiceBtn');
     var downloadBtn = $('downloadBtn'), shareBtn = $('shareBtn'), pdfHint = $('pdfHint'), pdfNotice = $('pdfNotice');
+    var sigMode = 'type';
+    var sigImage = null; // { dataUrl, w, h, source: 'draw' | 'upload' }
+    var sigRev = 0;
+    var padCtx = null, padInked = false, padDrawing = false, padLast = null;
 
     function setNotice(el, msg, kind) {
       if (!msg) { el.className = 'notice'; el.textContent = ''; return; }
@@ -610,6 +694,11 @@
       effectivePrefill.providerTradingName = PROVIDER.tradingName || 'Brandynx';
       effectivePrefill.providerLegalStatus = PROVIDER.legalStatusAddress || '';
     })();
+
+    function isLocked(id) {
+      if (id === 'providerLegalName' || id === 'providerTradingName' || id === 'providerLegalStatus') return true;
+      return !!LOCKED[id];
+    }
 
     function buildControl(f) {
       var el;
@@ -636,12 +725,14 @@
       if (f.type === 'textarea' && f.ph) el.placeholder = f.ph;
       if (f.group === 'deliverables') el.setAttribute('aria-label', f.label);
 
-      var locked = Object.prototype.hasOwnProperty.call(effectivePrefill, f.id);
+      var locked = isLocked(f.id);
       if (locked) {
         el.value = effectivePrefill[f.id] == null ? '' : String(effectivePrefill[f.id]);
         if (el.tagName === 'SELECT') el.disabled = true; else el.readOnly = true;
         el.classList.add('locked');
         el.tabIndex = -1;
+      } else if (Object.prototype.hasOwnProperty.call(effectivePrefill, f.id)) {
+        el.value = effectivePrefill[f.id] == null ? '' : String(effectivePrefill[f.id]);
       } else if (f.def !== undefined) {
         el.value = String(f.def);
       }
@@ -658,8 +749,10 @@
       lab.htmlFor = 'f_' + f.id;
       lab.appendChild(document.createTextNode(f.label));
       if (f.required) { var r = document.createElement('span'); r.className = 'req'; r.textContent = '*'; lab.appendChild(r); }
-      if (Object.prototype.hasOwnProperty.call(effectivePrefill, f.id)) {
+      if (isLocked(f.id)) {
         var b = document.createElement('span'); b.className = 'lock-badge'; b.textContent = 'Locked'; lab.appendChild(b);
+      } else if (Object.prototype.hasOwnProperty.call(effectivePrefill, f.id)) {
+        var b2 = document.createElement('span'); b2.className = 'lock-badge soft'; b2.textContent = 'Prefilled · editable'; lab.appendChild(b2);
       }
       wrap.appendChild(lab);
       wrap.appendChild(buildControl(f));
@@ -780,7 +873,9 @@
       var codeOk = !!ACCESS_HASH && sha256Hex(accessEl.value.trim()) === ACCESS_HASH;
       var passkeyOk = passkey.ok;
       var consentOk = consentAgeEl.checked && consentTermsEl.checked;
-      var sigOk = norm(v.signature) !== '' && norm(v.signature) === norm(v.signatoryName);
+      var typedSigOk = norm(v.signature) !== '' && norm(v.signature) === norm(v.signatoryName);
+      var imageSigOk = !!sigImage && !!sigImage.dataUrl;
+      var sigOk = sigMode === 'type' ? typedSigOk : imageSigOk;
       var capacityOk = v.signatoryCapacity !== '';
       var m1 = detailsOk;
       var m2 = codeOk && passkeyOk;
@@ -790,7 +885,7 @@
       return {
         v: v, t: t, missing: missing, emailOk: emailOk, pkgOk: pkgOk, discountOk: discountOk,
         detailsOk: detailsOk, codeOk: codeOk, passkeyOk: passkeyOk, consentOk: consentOk,
-        sigOk: sigOk, capacityOk: capacityOk, m1: m1, m2: m2, m3: m3, allOk: allOk
+        sigOk: sigOk, typedSigOk: typedSigOk, sigMode: sigMode, capacityOk: capacityOk, m1: m1, m2: m2, m3: m3, allOk: allOk
       };
     }
 
@@ -880,29 +975,50 @@
       $('pill-sign').classList.toggle('ok', s.m3);
 
       /* signature preview */
-      if (v.signature) {
-        sigPreviewEl.textContent = v.signature;
-        sigPreviewEl.classList.remove('empty');
+      if (sigMode === 'type') {
+        sigPreviewImgEl.hidden = true;
+        sigPreviewEl.hidden = false;
+        if (v.signature) {
+          sigPreviewEl.textContent = v.signature;
+          sigPreviewEl.classList.remove('empty');
+        } else {
+          sigPreviewEl.textContent = 'Your typed signature';
+          sigPreviewEl.classList.add('empty');
+        }
+        if (s.sigOk) {
+          sigMetaEl.textContent = 'Matches the authorised signatory name — printed in Times Italic in the PDF.';
+          sigMetaEl.className = 'sig-preview-meta ok';
+        } else if (v.signature) {
+          sigMetaEl.textContent = 'Does not match the authorised signatory name yet.';
+          sigMetaEl.className = 'sig-preview-meta';
+        } else {
+          sigMetaEl.textContent = 'Enter the signatory name and type the same name to sign.';
+          sigMetaEl.className = 'sig-preview-meta';
+        }
+        if (v.signature && !s.sigOk) setNotice(signNotice, 'The typed signature must match the authorised signatory name (spacing and letter case are ignored).', 'warn');
+        else setNotice(signNotice, '', '');
       } else {
-        sigPreviewEl.textContent = 'Your typed signature';
-        sigPreviewEl.classList.add('empty');
+        sigPreviewEl.hidden = true;
+        setNotice(signNotice, '', '');
+        if (sigImage) {
+          if (sigPreviewImgEl.getAttribute('src') !== sigImage.dataUrl) sigPreviewImgEl.src = sigImage.dataUrl;
+          sigPreviewImgEl.hidden = false;
+          if (s.sigOk) {
+            sigMetaEl.textContent = (sigImage.source === 'draw' ? 'Hand-drawn signature' : 'Uploaded signature image') + ' — will be embedded in the PDF signature blocks.';
+            sigMetaEl.className = 'sig-preview-meta ok';
+          } else {
+            sigMetaEl.textContent = 'Signature image not ready.';
+            sigMetaEl.className = 'sig-preview-meta';
+          }
+        } else {
+          sigPreviewImgEl.hidden = true;
+          sigMetaEl.textContent = sigMode === 'draw' ? 'Draw your signature in the pad above to sign.' : 'Upload a photo or scan of your signature to sign.';
+          sigMetaEl.className = 'sig-preview-meta';
+        }
       }
-      if (s.sigOk) {
-        sigMetaEl.textContent = 'Matches the authorised signatory name — will be printed in Times Italic in the PDF.';
-        sigMetaEl.className = 'sig-preview-meta ok';
-      } else if (v.signature) {
-        sigMetaEl.textContent = 'Does not match the authorised signatory name yet.';
-        sigMetaEl.className = 'sig-preview-meta';
-      } else {
-        sigMetaEl.textContent = 'Enter the signatory name and type the same name to sign.';
-        sigMetaEl.className = 'sig-preview-meta';
-      }
-      if (v.signature && !s.sigOk) setNotice(signNotice, 'The typed signature must match the authorised signatory name (spacing and letter case are ignored).', 'warn');
-      else if (!v.signature) setNotice(signNotice, '', '');
-      else setNotice(signNotice, '', '');
 
       /* sign time + PDF lifecycle: any change to the signed content starts a fresh signing timestamp */
-      var okKey = JSON.stringify({ v: s.v, t: s.t, pk: passkey.at, pm: passkey.method });
+      var okKey = JSON.stringify({ v: s.v, t: s.t, pk: passkey.at, pm: passkey.method, sm: sigMode, sr: sigRev });
       if (!s.allOk) {
         signTime = null; lastOkKey = null;
         if (pdfCache) { pdfCache = null; genToken++; }
@@ -913,6 +1029,7 @@
 
       downloadBtn.disabled = !s.allOk;
       shareBtn.disabled = !s.allOk;
+      invoiceBtn.disabled = !s.allOk;
       updatePdfHint(s);
 
       if (s.allOk) schedulePdf();
@@ -1074,11 +1191,250 @@
       el.addEventListener('change', function () { onFieldChange(); });
     });
 
+    /* ---- signature: typed / drawn / uploaded photo ---- */
+    function setSigMode(mode) {
+      if (mode !== 'type' && mode !== 'draw' && mode !== 'upload') return;
+      sigMode = mode;
+      Object.keys(sigTabEls).forEach(function (k) {
+        var on = k === mode;
+        sigTabEls[k].classList.toggle('active', on);
+        sigTabEls[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        sigPaneEls[k].hidden = !on;
+      });
+      if (mode === 'draw') initSigPad();
+      onFieldChange();
+    }
+
+    function cropToDataUrl(canvas, sx, sy, sw, sh, maxW, maxH) {
+      var scale = Math.min(1, maxW / sw, maxH / sh);
+      var out = document.createElement('canvas');
+      out.width = Math.max(1, Math.round(sw * scale));
+      out.height = Math.max(1, Math.round(sh * scale));
+      var ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
+      return { dataUrl: out.toDataURL('image/png'), w: out.width, h: out.height };
+    }
+
+    function initSigPad() {
+      if (!sigPadEl) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var cw = Math.max(sigPadEl.clientWidth || 0, 260);
+      var ch = 150;
+      var prevW = sigPadEl.width, prevH = sigPadEl.height;
+      sigPadEl.width = Math.round(cw * dpr);
+      sigPadEl.height = Math.round(ch * dpr);
+      padCtx = sigPadEl.getContext('2d');
+      padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      padCtx.lineWidth = 2.4;
+      padCtx.lineCap = 'round';
+      padCtx.lineJoin = 'round';
+      padCtx.strokeStyle = '#14110e';
+      padCtx.fillStyle = '#14110e';
+      if (prevW !== sigPadEl.width || prevH !== sigPadEl.height) {
+        // canvas resized (first open or window resize): content is lost, so clear device-sourced signature
+        padInked = false;
+        padDrawing = false;
+        if (sigImage && sigImage.source === 'draw') {
+          sigImage = null;
+          sigRev++;
+          renderUi();
+        }
+      }
+    }
+
+    function padPos(ev) {
+      var r = sigPadEl.getBoundingClientRect();
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    }
+
+    function exportPadImage() {
+      var w = sigPadEl.width, h = sigPadEl.height;
+      var data = padCtx.getImageData(0, 0, w, h).data;
+      var minX = w, minY = h, maxX = -1, maxY = -1;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX) return null;
+      var pad = 8;
+      minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+      maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+      var res = cropToDataUrl(sigPadEl, minX, minY, maxX - minX + 1, maxY - minY + 1, 560, 240);
+      res.source = 'draw';
+      return res;
+    }
+
+    function endPadStroke() {
+      if (!padDrawing) return;
+      padDrawing = false;
+      padLast = null;
+      if (!padInked) return;
+      var img = exportPadImage();
+      if (img) {
+        sigImage = img;
+        sigRev++;
+        renderUi();
+      }
+    }
+
+    function clearSigPad() {
+      if (!padCtx) return;
+      padCtx.save();
+      padCtx.setTransform(1, 0, 0, 1, 0, 0);
+      padCtx.clearRect(0, 0, sigPadEl.width, sigPadEl.height);
+      padCtx.restore();
+      padInked = false;
+      padDrawing = false;
+      padLast = null;
+      if (sigImage && sigImage.source === 'draw') {
+        sigImage = null;
+        sigRev++;
+        renderUi();
+      }
+    }
+
+    if (sigPadEl) {
+      sigPadEl.addEventListener('pointerdown', function (ev) {
+        if (!padCtx) return;
+        ev.preventDefault();
+        try { sigPadEl.setPointerCapture(ev.pointerId); } catch (e) {}
+        var p = padPos(ev);
+        padDrawing = true; padInked = true; padLast = p;
+        padCtx.beginPath();
+        padCtx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+        padCtx.fill();
+      });
+      sigPadEl.addEventListener('pointermove', function (ev) {
+        if (!padDrawing || !padCtx) return;
+        ev.preventDefault();
+        var p = padPos(ev);
+        padCtx.beginPath();
+        padCtx.moveTo(padLast.x, padLast.y);
+        padCtx.lineTo(p.x, p.y);
+        padCtx.stroke();
+        padLast = p;
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (name) {
+        sigPadEl.addEventListener(name, endPadStroke);
+      });
+      sigPadClearBtn.addEventListener('click', clearSigPad);
+    }
+
+    window.addEventListener('resize', function () {
+      if (sigMode === 'draw' && sigPaneEls.draw && !sigPaneEls.draw.hidden) initSigPad();
+    });
+
+    function processUploadedImage(img) {
+      var maxDim = 900;
+      var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      var scale = Math.min(1, maxDim / Math.max(iw, ih));
+      var w = Math.max(1, Math.round(iw * scale)), h = Math.max(1, Math.round(ih * scale));
+      var work = document.createElement('canvas');
+      work.width = w; work.height = h;
+      var ctx = work.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      var id = ctx.getImageData(0, 0, w, h);
+      var d = id.data;
+      // photo/scan of ink on paper -> keep only dark strokes as solid ink, drop paper/background
+      var minX = w, minY = h, maxX = -1, maxY = -1;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var i = (y * w + x) * 4;
+          var oa = d[i + 3] / 255;
+          var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          lum = 255 - (255 - lum) * oa; // composite over white so transparent pixels count as paper
+          var a = lum >= 228 ? 0 : Math.min(255, Math.round((228 - lum) * 3.2));
+          if (a <= 0) {
+            d[i + 3] = 0;
+          } else {
+            d[i] = 20; d[i + 1] = 17; d[i + 2] = 14; d[i + 3] = a;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX) return null;
+      ctx.putImageData(id, 0, 0);
+      var margin = 6;
+      minX = Math.max(0, minX - margin); minY = Math.max(0, minY - margin);
+      maxX = Math.min(w - 1, maxX + margin); maxY = Math.min(h - 1, maxY + margin);
+      var res = cropToDataUrl(work, minX, minY, maxX - minX + 1, maxY - minY + 1, 560, 240);
+      res.source = 'upload';
+      return res;
+    }
+
+    if (sigFileEl) {
+      sigFileEl.addEventListener('change', function () {
+        setNotice(sigFileNotice, '', '');
+        var file = sigFileEl.files && sigFileEl.files[0];
+        if (!file) return;
+        if (!/^image\//.test(file.type)) {
+          setNotice(sigFileNotice, 'Please choose a PNG, JPG or WebP image of your signature.', 'err');
+          sigFileEl.value = '';
+          return;
+        }
+        if (file.size > 12 * 1024 * 1024) {
+          setNotice(sigFileNotice, 'That image is larger than 12 MB. Please choose a smaller photo or scan.', 'err');
+          sigFileEl.value = '';
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var res = processUploadedImage(img);
+              if (!res) {
+                setNotice(sigFileNotice, 'No signature ink was detected in that image. Use a clear photo or scan of dark ink on light paper.', 'warn');
+                return;
+              }
+              sigImage = res;
+              sigRev++;
+              setNotice(sigFileNotice, 'Signature image processed in your browser (background removed) and ready to embed.', 'ok');
+              renderUi();
+            } catch (err) {
+              setNotice(sigFileNotice, 'Could not process that image: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+            }
+          };
+          img.onerror = function () {
+            setNotice(sigFileNotice, 'That file could not be read as an image.', 'err');
+          };
+          img.src = reader.result;
+        };
+        reader.onerror = function () {
+          setNotice(sigFileNotice, 'Could not read that file.', 'err');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    Object.keys(sigTabEls).forEach(function (k) {
+      if (sigTabEls[k]) sigTabEls[k].addEventListener('click', function () { setSigMode(k); });
+    });
+
     /* ============================================================
        9. PDF generation (pdf-lib, all local)
        ============================================================ */
     function snapshotKey(s) {
-      return JSON.stringify({ v: s.v, t: s.t, signTime: signTime, pk: passkey.at, pm: passkey.method });
+      return JSON.stringify({ v: s.v, t: s.t, signTime: signTime, pk: passkey.at, pm: passkey.method, sm: sigMode, sr: sigRev });
+    }
+
+    function dataUrlToBytes(dataUrl) {
+      var m = /^data:image\/(png|jpe?g);base64,([\s\S]+)$/i.exec(String(dataUrl || ''));
+      if (!m) return null;
+      var bin = atob(m[2]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return { mime: m[1].toLowerCase(), bytes: bytes };
     }
 
     async function generateAgreementPdf(snap) {
@@ -1098,6 +1454,24 @@
       doc.setCreator('Brandynx Sign');
       doc.setCreationDate(nowDate);
       doc.setModificationDate(nowDate);
+
+      async function embedDataUrl(dataUrl) {
+        var d = dataUrlToBytes(dataUrl);
+        if (!d) return null;
+        try {
+          return /jpe?g/.test(d.mime) ? await doc.embedJpg(d.bytes) : await doc.embedPng(d.bytes);
+        } catch (e) { return null; }
+      }
+      var clientSigImg = snap.sigMode !== 'type' && snap.sigImage ? await embedDataUrl(snap.sigImage.dataUrl) : null;
+      var clientTyped = snap.sigMode === 'type' ? String(v.signature || '').trim() : '';
+      var sigMethodLabel = snap.sigMode === 'draw' ? 'Hand-drawn signature' : snap.sigMode === 'upload' ? 'Uploaded signature image' : 'Typed signature';
+      var providerSigImg = await embedDataUrl(PROVIDER.signImage);
+      var providerStampImg = await embedDataUrl(PROVIDER.stamp);
+      var providerSigned = !!providerSigImg;
+      var providerDate = PROVIDER.signDate ? fmtDate(PROVIDER.signDate) : fmtDate(snap.signTime.slice(0, 10));
+      var providerCert = providerSigned ? ('Signed for the Service Provider · ' + (PROVIDER.tradingName || 'Brandynx') + ' · ' + providerDate) : null;
+      var clientCert = 'Digitally signed by ' + v.signatoryName + (v.clientEmail ? ' <' + v.clientEmail + '>' : '') + ' · ' + fmtUtc(snap.signTime) + ' · Access code + WebAuthn passkey (user verification) · ' + sigMethodLabel;
+      var clientDate = fmtDate(snap.signTime.slice(0, 10));
 
       var F = {
         body: await doc.embedFont(StandardFonts.Helvetica),
@@ -1313,7 +1687,8 @@
         // measure
         var lines = 0;
         var measured = o.rows.map(function (r) { var ls = wrap(clean(r[1] || '—', 'body'), F.body, 9.4, valW); lines += Math.max(ls.length, 1); return ls; });
-        var blockH = 30 + lines * 13.5 + o.rows.length * 6 + 74;
+        var certLines = o.cert ? wrap(clean(o.cert, 'body'), F.body, 6.8, CW - padX * 2).slice(0, 2) : [];
+        var blockH = 30 + lines * 13.5 + o.rows.length * 6 + 74 + (certLines.length ? certLines.length * 9 + 5 : 0);
         ensure(blockH + 6);
         var by = H - top - blockH;
         page.drawRectangle({ x: M, y: by, width: CW, height: blockH, borderColor: C.line, borderWidth: 0.8, color: C.soft });
@@ -1337,7 +1712,14 @@
         // signature row
         yy += 8;
         page.drawText('Signature / date', { x: innerX, y: H - yy - 7.5, size: 7.5, font: F.bold, color: C.muted });
-        if (o.signature) {
+        if (o.sigImage) {
+          var sc = Math.min(200 / o.sigImage.width, 40 / o.sigImage.height);
+          var dw = o.sigImage.width * sc, dh = o.sigImage.height * sc;
+          page.drawImage(o.sigImage, { x: valX, y: H - yy - 24 - dh + 1, width: dw, height: dh });
+          var sw2 = Math.min(Math.max(dw + 8, 120), 210);
+          page.drawLine({ start: { x: valX, y: H - yy - 25 }, end: { x: valX + sw2, y: H - yy - 25 }, thickness: 0.7, color: C.ink });
+          writeOne('Date: ' + o.date, valX + 225, yy + 4, { size: 9, color: 'ink' });
+        } else if (o.signature) {
           var sigTxt = clean(o.signature, 'italic');
           page.drawText(sigTxt, { x: valX, y: H - yy - 17, size: 21, font: F.italic, color: C.ink });
           var sw = Math.min(F.italic.widthOfTextAtSize(sigTxt, 21) + 8, 200);
@@ -1347,6 +1729,11 @@
           page.drawLine({ start: { x: valX, y: H - yy - 18 }, end: { x: valX + 190, y: H - yy - 18 }, thickness: 0.7, color: C.muted });
           page.drawText('Date:', { x: valX + 220, y: H - yy, size: 9, font: F.body, color: C.muted });
           page.drawLine({ start: { x: valX + 252, y: H - yy - 4 }, end: { x: valX + 330, y: H - yy - 4 }, thickness: 0.7, color: C.muted });
+        }
+        if (certLines.length) {
+          for (var cli = 0; cli < certLines.length; cli++) {
+            page.drawText(certLines[cli], { x: innerX, y: by + 5 + (certLines.length - 1 - cli) * 9, size: 6.8, font: F.body, color: C.muted });
+          }
         }
         top += blockH + 12;
       }
@@ -1372,7 +1759,7 @@
           ['Client email', v.clientEmail],
           ['Service provider', (PROVIDER.legalName || '') + (PROVIDER.tradingName ? ' (trading as ' + PROVIDER.tradingName + ')' : '')],
           ['Executed on (UTC)', fmtUtc(snap.signTime)],
-          ['Document status', 'Electronically signed by the Client — pending Service Provider countersignature and stamp']
+          ['Document status', providerSigned ? 'Electronically signed by the Client and the Service Provider — countersigned and stamped' : 'Electronically signed by the Client — pending Service Provider countersignature and stamp']
         ], { labelWidth: 152 });
 
         top += 6;
@@ -1422,13 +1809,13 @@
       sectionBanner('15 | SIGNATURES', 'Signatures', 'By signing below, the parties agree to the Master Service Agreement, the Client Quotation and the Scope of Work. The Service Provider countersigns and stamps the returned copy.');
       sigBlock({
         heading: 'For the Service Provider',
-        tag: 'PENDING COUNTERSIGNATURE',
-        signed: false,
+        tag: providerSigned ? 'SIGNED — SERVICE PROVIDER' : 'PENDING COUNTERSIGNATURE',
+        signed: providerSigned,
         rows: [
           ['Legal name', PROVIDER.legalName],
           ['Authorised signatory name and capacity', (PROVIDER.signatoryName || '') + (PROVIDER.signatoryCapacity ? ', ' + PROVIDER.signatoryCapacity : '')]
         ],
-        signature: null, date: null
+        signature: null, sigImage: providerSigImg, date: providerSigned ? providerDate : null, cert: providerCert
       });
       sigBlock({
         heading: 'For the Client',
@@ -1438,7 +1825,7 @@
           ['Legal name', v.clientLegalName],
           ['Authorised signatory name and capacity', v.signatoryName + ', ' + v.signatoryCapacity]
         ],
-        signature: v.signature, date: fmtDate(snap.signTime.slice(0, 10))
+        signature: clientTyped || null, sigImage: clientSigImg, date: clientDate, cert: clientCert
       });
 
       /* witnesses */
@@ -1462,12 +1849,22 @@
       top += 12;
       var sbW = 176, sbH = 68;
       ensure(sbH + 8);
-      page.drawRectangle({ x: M, y: H - top - sbH, width: sbW, height: sbH, borderColor: C.gold, borderWidth: 1, borderDashArray: [4, 3] });
-      var st1 = 'OFFICIAL STAMP / SEAL';
-      var st2 = 'Affix stamp here';
-      page.drawText(st1, { x: M + sbW / 2 - F.bold.widthOfTextAtSize(st1, 7.5) / 2, y: H - top - 22, size: 7.5, font: F.bold, color: C.gold });
-      page.drawText(st2, { x: M + sbW / 2 - F.body.widthOfTextAtSize(st2, 8.5) / 2, y: H - top - sbH / 2 - 4, size: 8.5, font: F.body, color: C.muted });
-      var stampNoteLines = wrap(clean('(For the Service Provider, if applicable. The brand name "Brandynx" is a trade name; the legal contracting party is identified above.)', 'body'), F.body, 7.6, CW - sbW - 20);
+      var stampNoteTxt;
+      if (providerStampImg) {
+        page.drawRectangle({ x: M, y: H - top - sbH, width: sbW, height: sbH, color: rgb(1, 1, 1), borderColor: C.line, borderWidth: 0.8 });
+        var stScale = Math.min((sbW - 12) / providerStampImg.width, (sbH - 12) / providerStampImg.height);
+        var stW = providerStampImg.width * stScale, stH = providerStampImg.height * stScale;
+        page.drawImage(providerStampImg, { x: M + (sbW - stW) / 2, y: H - top - sbH + (sbH - stH) / 2, width: stW, height: stH });
+        stampNoteTxt = '(Service Provider stamp / seal — affixed by ' + (PROVIDER.tradingName || 'Brandynx') + '. The brand name "Brandynx" is a trade name; the legal contracting party is identified above.)';
+      } else {
+        page.drawRectangle({ x: M, y: H - top - sbH, width: sbW, height: sbH, borderColor: C.gold, borderWidth: 1, borderDashArray: [4, 3] });
+        var st1 = 'OFFICIAL STAMP / SEAL';
+        var st2 = 'Affix stamp here';
+        page.drawText(st1, { x: M + sbW / 2 - F.bold.widthOfTextAtSize(st1, 7.5) / 2, y: H - top - 22, size: 7.5, font: F.bold, color: C.gold });
+        page.drawText(st2, { x: M + sbW / 2 - F.body.widthOfTextAtSize(st2, 8.5) / 2, y: H - top - sbH / 2 - 4, size: 8.5, font: F.body, color: C.muted });
+        stampNoteTxt = '(For the Service Provider, if applicable. The brand name "Brandynx" is a trade name; the legal contracting party is identified above.)';
+      }
+      var stampNoteLines = wrap(clean(stampNoteTxt, 'body'), F.body, 7.6, CW - sbW - 20);
       for (var snl = 0; snl < stampNoteLines.length; snl++) {
         page.drawText(stampNoteLines[snl], { x: M + sbW + 16, y: H - top - 22 - snl * 10.6, size: 7.6, font: F.body, color: C.muted });
       }
@@ -1511,14 +1908,14 @@
         tag: 'ACCEPTED ELECTRONICALLY',
         signed: true,
         rows: [['Client authorised name / title', v.signatoryName + ', ' + v.signatoryCapacity]],
-        signature: v.signature, date: fmtDate(snap.signTime.slice(0, 10))
+        signature: clientTyped || null, sigImage: clientSigImg, date: clientDate, cert: clientCert
       });
       sigBlock({
         heading: 'Service Provider acceptance',
-        tag: 'PENDING COUNTERSIGNATURE',
-        signed: false,
+        tag: providerSigned ? 'SIGNED — SERVICE PROVIDER' : 'PENDING COUNTERSIGNATURE',
+        signed: providerSigned,
         rows: [['Service Provider authorised name', (PROVIDER.signatoryName || '') + (PROVIDER.signatoryCapacity ? ', ' + PROVIDER.signatoryCapacity : '')]],
-        signature: null, date: null
+        signature: null, sigImage: providerSigImg, date: providerSigned ? providerDate : null, cert: providerCert
       });
 
       /* ======================= 03 SOW ======================= */
@@ -1584,30 +1981,30 @@
         tag: 'SIGNED ELECTRONICALLY',
         signed: true,
         rows: [['Client authorised name / title', v.signatoryName + ', ' + v.signatoryCapacity]],
-        signature: v.signature, date: fmtDate(snap.signTime.slice(0, 10))
+        signature: clientTyped || null, sigImage: clientSigImg, date: clientDate, cert: clientCert
       });
       sigBlock({
         heading: 'Service Provider sign-off',
-        tag: 'PENDING COUNTERSIGNATURE',
-        signed: false,
+        tag: providerSigned ? 'SIGNED — SERVICE PROVIDER' : 'PENDING COUNTERSIGNATURE',
+        signed: providerSigned,
         rows: [['Service Provider authorised name', (PROVIDER.signatoryName || '') + (PROVIDER.signatoryCapacity ? ', ' + PROVIDER.signatoryCapacity : '')]],
-        signature: null, date: null
+        signature: null, sigImage: providerSigImg, date: providerSigned ? providerDate : null, cert: providerCert
       });
 
       /* ======================= 04 INVOICE APPENDIX ======================= */
       newPage('Invoice & Payment Record');
       sectionBanner('04 | INVOICE & PAYMENT RECORD', 'Invoice & Payment Record', 'Appendix — use the invoice issued by the actual legal service provider and include all legally required invoice particulars. Confirm GST registration and tax treatment with a qualified accountant; do not add a GSTIN unless one has actually been allotted.');
       kvList([
-        ['Invoice number / date', 'To be issued by the Service Provider'],
+        ['Invoice number / date / due date', (v.invoiceNumber || 'To be issued by the Service Provider') + (v.invoiceDate ? ' — ' + fmtDate(v.invoiceDate) : '') + ' · Due ' + (v.invoiceDueDate ? fmtDate(v.invoiceDueDate) : 'as stated in the quotation')],
         ['Service Provider legal name / address', (PROVIDER.legalName || '') + ' — ' + (PROVIDER.legalStatusAddress || '')],
+        ['Service Provider GSTIN', v.providerGstin || 'Not provided — add GSTIN only if actually allotted'],
         ['Client legal name / address', v.clientLegalName + ' — ' + v.clientAddress],
         ['Related quotation / SOW reference', v.quoteNumber + ' / ' + v.sowNumber],
         ['Description of service', v.packageName + (v.additionalDesc ? '; ' + v.additionalDesc : '')],
         ['Service period', fmtDate(v.servicePeriodFrom) + ' to ' + fmtDate(v.servicePeriodTo)],
         ['Tax details (if applicable)', 'Tax / GST @ ' + t.taxRate + '% — ' + fmtMoney(t.tax, cur)],
         ['Subtotal / tax / total', fmtMoney(t.subtotal, cur) + ' / ' + fmtMoney(t.tax, cur) + ' / ' + fmtMoney(t.total, cur)],
-        ['Amount received / balance due', 'Received: ____________    Advance due on acceptance: ' + fmtMoney(t.advance, cur) + '    Balance: ' + fmtMoney(t.balance, cur)],
-        ['Due date / payment reference', 'As stated in the Client Quotation']
+        ['Amount received / balance due', 'Received: ____________    Advance due on acceptance: ' + fmtMoney(t.advance, cur) + '    Balance: ' + fmtMoney(t.balance, cur)]
       ]);
       h3('Payment tracking');
       (function paymentTable() {
@@ -1651,12 +2048,17 @@
       newPage('Audit Record');
       sectionBanner('EXECUTION RECORD', 'Audit Record', 'Electronically generated record of the signing session — retain this page with the signed agreement.');
       var pkMethod = snap.passkeyMethod === 'assertion' ? 'existing device passkey verified' : 'new device passkey registered and verified';
+      var sigRecord = snap.sigMode === 'draw'
+        ? 'Hand-drawn signature — drawn on screen in the browser signature pad and embedded as an image in the signature blocks'
+        : snap.sigMode === 'upload'
+          ? 'Uploaded signature image — photo/scan of a handwritten signature processed in the browser (background removed) and embedded as an image in the signature blocks'
+          : 'Typed signature "' + v.signature + '" — printed in Times Italic in the signature blocks';
       kvList([
         ['Agreement reference', v.agreementRef],
         ['Client legal name', v.clientLegalName],
         ['Client email', v.clientEmail],
         ['Execution timestamp (UTC)', fmtUtc(snap.signTime)],
-        ['Typed signature', '"' + v.signature + '"  (printed in Times Italic in the signature blocks)'],
+        ['Signature record', sigRecord],
         ['Signatory name / capacity', v.signatoryName + ', ' + v.signatoryCapacity],
         ['Identity — access code', 'Verified — SHA-256 hash of the entered code matched the access hash embedded in this portal'],
         ['Identity — device passkey', 'Verified — WebAuthn platform passkey, userVerification: required (' + pkMethod + ') at ' + fmtUtc(snap.passkeyAt)],
@@ -1665,6 +2067,18 @@
         ['Generated by', 'Brandynx Sign (client-side static page) — ' + (snap.origin || '')],
         ['User agent', snap.userAgent, { size: 8.2 }]
       ]);
+
+      /* digital signature certificate */
+      var certId = toHex(sha256Bytes(new TextEncoder().encode([docHash, v.signatoryName, v.clientEmail, snap.signTime, snap.sigMode || 'type'].join('|')))).slice(0, 16).toUpperCase().replace(/(.{4})(?=.)/g, '$1-');
+      ensure(80);
+      var cbH = 66;
+      page.drawRectangle({ x: M, y: H - top - cbH, width: CW, height: cbH, color: C.soft, borderColor: C.green, borderWidth: 1 });
+      page.drawText('DIGITAL SIGNATURE CERTIFICATE', { x: M + 14, y: H - top - 15, size: 7.4, font: F.bold, color: C.green });
+      page.drawText(clean('Digitally signed by ' + v.signatoryName + (v.clientEmail ? ' <' + v.clientEmail + '>' : ''), 'bold'), { x: M + 14, y: H - top - 27.5, size: 8.6, font: F.bold, color: C.ink });
+      page.drawText(clean('Signed at ' + fmtUtc(snap.signTime) + ' · Method: ' + sigMethodLabel, 'body'), { x: M + 14, y: H - top - 39, size: 7.6, font: F.body, color: C.brown });
+      page.drawText(clean('Identity: access code verified (SHA-256) · device passkey verified (WebAuthn, userVerification: required)', 'body'), { x: M + 14, y: H - top - 49.5, size: 7.6, font: F.body, color: C.brown });
+      page.drawText(clean('Certificate ID ' + certId + ' · Fingerprint SHA-256 ' + docHash.slice(0, 24) + '...', 'mono'), { x: M + 14, y: H - top - 61, size: 7, font: F.mono, color: C.muted });
+      top += cbH + 10;
 
       /* document hash block */
       ensure(76);
@@ -1701,10 +2115,358 @@
       };
     }
 
+    async function generateInvoicePdf(snap) {
+      var PDFLib = window.PDFLib;
+      if (!PDFLib) throw new Error('PDF engine not loaded');
+      var PDFDocument = PDFLib.PDFDocument, StandardFonts = PDFLib.StandardFonts, rgb = PDFLib.rgb;
+      var doc = await PDFDocument.create();
+      var W = 595.28, H = 841.89, M = 48, CW = W - M * 2;
+      var v = snap.v, t = snap.t;
+      var cur = v.currency || 'INR';
+      var nowDate = new Date(snap.signTime);
+      var invNo = v.invoiceNumber || ('INV-' + (v.agreementRef || 'DRAFT'));
+      var invDate = fmtDate(v.invoiceDate || snap.signTime.slice(0, 10));
+      var dueDate = v.invoiceDueDate ? fmtDate(v.invoiceDueDate) : 'On receipt / as stated in the quotation';
+
+      doc.setTitle('Brandynx Tax Invoice ' + invNo + ' — ' + (v.clientLegalName || 'Client'));
+      doc.setAuthor('Brandynx');
+      doc.setSubject('Tax Invoice for ' + (v.packageName || 'services'));
+      doc.setKeywords(['Brandynx', 'Tax Invoice', invNo]);
+      doc.setProducer('Brandynx Sign');
+      doc.setCreator('Brandynx Sign');
+      doc.setCreationDate(nowDate);
+      doc.setModificationDate(nowDate);
+
+      var F = {
+        body: await doc.embedFont(StandardFonts.Helvetica),
+        bold: await doc.embedFont(StandardFonts.HelveticaBold),
+        italic: await doc.embedFont(StandardFonts.TimesRomanItalic),
+        serif: await doc.embedFont(StandardFonts.TimesRoman),
+        mono: await doc.embedFont(StandardFonts.Courier)
+      };
+      var CS = {};
+      Object.keys(F).forEach(function (k) { CS[k] = new Set(F[k].getCharacterSet()); });
+      function clean(str, fontKey) {
+        var set = CS[fontKey || 'body'];
+        var s = String(str == null ? '' : str), out = '';
+        for (var i = 0; i < s.length; i++) {
+          var ch = s[i];
+          var cp = s.codePointAt(i);
+          if (cp > 0xFFFF) { i++; out += '?'; continue; }
+          if (cp === 10) { out += '\n'; continue; }
+          if (cp === 9 || cp === 13) { out += ' '; continue; }
+          out += set.has(cp) ? ch : '?';
+        }
+        return out;
+      }
+      var C = {
+        ink: rgb(0.129, 0.114, 0.098),
+        brown: rgb(0.286, 0.231, 0.188),
+        muted: rgb(0.51, 0.463, 0.416),
+        gold: rgb(0.706, 0.545, 0.357),
+        line: rgb(0.91, 0.875, 0.83),
+        cream: rgb(0.957, 0.933, 0.898),
+        green: rgb(0.157, 0.451, 0.302),
+        soft: rgb(0.965, 0.945, 0.92)
+      };
+
+      async function embedDataUrl(dataUrl) {
+        var d = dataUrlToBytes(dataUrl);
+        if (!d) return null;
+        try {
+          return /jpe?g/.test(d.mime) ? await doc.embedJpg(d.bytes) : await doc.embedPng(d.bytes);
+        } catch (e) { return null; }
+      }
+      var providerSigImg = await embedDataUrl(PROVIDER.signImage);
+      var providerStampImg = await embedDataUrl(PROVIDER.stamp);
+      var providerSigned = !!providerSigImg;
+
+      var pages = [], page = null, top = 0;
+
+      function wrap(text, font, size, maxW) {
+        var out = [];
+        var paras = String(text).split('\n');
+        for (var pi = 0; pi < paras.length; pi++) {
+          var words = paras[pi].split(/\s+/).filter(Boolean);
+          if (!words.length) { out.push(''); continue; }
+          var line = '';
+          for (var wi = 0; wi < words.length; wi++) {
+            var w = words[wi];
+            var cand = line ? line + ' ' + w : w;
+            if (font.widthOfTextAtSize(cand, size) <= maxW) { line = cand; continue; }
+            if (line) { out.push(line); line = ''; }
+            while (font.widthOfTextAtSize(w, size) > maxW && w.length > 1) {
+              var i = 1;
+              while (i < w.length && font.widthOfTextAtSize(w.slice(0, i + 1), size) <= maxW) i++;
+              out.push(w.slice(0, i));
+              w = w.slice(i);
+            }
+            line = w;
+          }
+          if (line) out.push(line);
+        }
+        return out.length ? out : [''];
+      }
+
+      function drawHeader(p) {
+        p.drawText('BRANDYNX', { x: M, y: H - 36, size: 11, font: F.bold, color: C.ink });
+        var bw = F.bold.widthOfTextAtSize('BRANDYNX', 11);
+        p.drawText('.', { x: M + bw + 0.5, y: H - 36, size: 11, font: F.bold, color: C.gold });
+        var tag = clean('TAX INVOICE  ·  ' + invNo, 'body');
+        p.drawText(tag, { x: W - M - F.body.widthOfTextAtSize(tag, 7), y: H - 34.5, size: 7, font: F.body, color: C.muted });
+        p.drawLine({ start: { x: M, y: H - 45 }, end: { x: W - M, y: H - 45 }, thickness: 0.7, color: C.line });
+      }
+
+      function newPage() {
+        page = doc.addPage([W, H]);
+        top = 62;
+        drawHeader(page);
+        pages.push(page);
+      }
+      function ensure(h) {
+        if (!page || top + h > H - 62) newPage();
+      }
+      function write(str, opts) {
+        opts = opts || {};
+        var size = opts.size || 9.2;
+        var fontKey = opts.font || 'body';
+        var f = F[fontKey];
+        var x = opts.x != null ? opts.x : M;
+        var maxW = opts.w != null ? opts.w : CW;
+        var lh = opts.lh || 1.42;
+        var lines = wrap(clean(str, fontKey), f, size, maxW);
+        for (var i = 0; i < lines.length; i++) {
+          ensure(size * lh + 2);
+          page.drawText(lines[i], { x: x, y: H - top - size, size: size, font: f, color: C[opts.color || 'ink'] });
+          top += size * lh;
+        }
+        top += opts.after || 0;
+        return lines.length;
+      }
+      function writeOne(str, x, yTop, opts) {
+        opts = opts || {};
+        var size = opts.size || 9;
+        var fontKey = opts.font || 'body';
+        page.drawText(clean(str, fontKey), { x: x, y: H - yTop - size, size: size, font: F[fontKey], color: C[opts.color || 'ink'] });
+      }
+      function h3(text) {
+        ensure(52);
+        top += 6;
+        write(text, { size: 11.5, font: 'serif', color: 'brown', lh: 1.3, after: 3 });
+      }
+      function kvList(rows, opts) {
+        opts = opts || {};
+        var lw = opts.labelWidth || 136;
+        var valSize = opts.valSize || 8.9;
+        for (var r = 0; r < rows.length; r++) {
+          var lab = rows[r][0], val = rows[r][1], o = rows[r][2] || {};
+          var valFontKey = o.font || 'body';
+          var valText = (val == null || String(val).trim() === '') ? '—' : String(val);
+          var valLines = wrap(clean(valText, valFontKey), F[valFontKey], valSize, CW - lw - 4);
+          var rowH = Math.max(valLines.length * (valSize * 1.38), 12) + 10;
+          ensure(rowH);
+          writeOne(lab, M, top + (valSize - 8), { size: 8, font: 'bold', color: 'muted' });
+          var yy = top;
+          for (var li = 0; li < valLines.length; li++) {
+            page.drawText(valLines[li], { x: M + lw, y: H - yy - valSize, size: valSize, font: F[valFontKey], color: C.ink });
+            yy += valSize * 1.38;
+          }
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 4 }, end: { x: W - M, y: H - top + 4 }, thickness: 0.4, color: C.line });
+        }
+        top += 8;
+      }
+
+      /* two side-by-side info boxes: [{ title, rows: [[label, value], ...] }] */
+      function infoCols(cols) {
+        var gap = 12;
+        var boxW = (CW - gap) / 2;
+        var innerW = boxW - 20;
+        var heights = cols.map(function (col) {
+          var h = 24;
+          col.rows.forEach(function (row) {
+            var vl = wrap(clean(row[1] || '—', 'body'), F.body, 8.4, innerW);
+            h += 10 + vl.length * 11.2 + 3;
+          });
+          return h + 8;
+        });
+        var boxH = Math.max.apply(null, heights);
+        ensure(boxH + 8);
+        var by = H - top - boxH;
+        for (var ci = 0; ci < cols.length; ci++) {
+          var bx = M + ci * (boxW + gap);
+          page.drawRectangle({ x: bx, y: by, width: boxW, height: boxH, color: C.soft, borderColor: C.line, borderWidth: 0.8 });
+          page.drawText(clean(cols[ci].title, 'bold'), { x: bx + 10, y: H - top - 15, size: 8.4, font: F.bold, color: C.brown });
+          var yy = top + 24;
+          for (var ri = 0; ri < cols[ci].rows.length; ri++) {
+            var lab = cols[ci].rows[ri][0], val = cols[ci].rows[ri][1];
+            page.drawText(clean(lab, 'bold'), { x: bx + 10, y: H - yy - 6.8, size: 6.8, font: F.bold, color: C.muted });
+            yy += 10;
+            var vl = wrap(clean(val == null || String(val).trim() === '' ? '—' : String(val), 'body'), F.body, 8.4, innerW);
+            for (var li = 0; li < vl.length; li++) {
+              page.drawText(vl[li], { x: bx + 10, y: H - yy - 8.4, size: 8.4, font: F.body, color: C.ink });
+              yy += 11.2;
+            }
+            yy += 3;
+          }
+        }
+        top += boxH + 12;
+      }
+
+      function chargesTable(rows) {
+        var colDesc = M + 140, colAmt = W - M;
+        var descW = colAmt - colDesc - 112;
+        ensure(26);
+        writeOne('Charge', M, top, { size: 7.5, font: 'bold', color: 'muted' });
+        writeOne('Description', colDesc, top, { size: 7.5, font: 'bold', color: 'muted' });
+        var amtHead = 'Amount (' + cur + ')';
+        page.drawText(clean(amtHead), { x: colAmt - F.bold.widthOfTextAtSize(amtHead, 7.5), y: H - top - 7.5, size: 7.5, font: F.bold, color: C.muted });
+        top += 13;
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.5, color: C.line });
+        top += 6;
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var fontKey = row.strong ? 'bold' : 'body';
+          var size = row.strong ? 10 : 9.2;
+          var descLines = wrap(clean(row.desc || '—', 'body'), F.body, 9, descW);
+          var rowH = Math.max(descLines.length * 12.4, 13) + 8;
+          ensure(rowH);
+          var isTotal = row.total;
+          if (isTotal) page.drawRectangle({ x: M - 6, y: H - top - rowH + 2, width: CW + 12, height: rowH - 2, color: C.soft });
+          writeOne(row.item, M, top, { size: size, font: fontKey, color: 'ink' });
+          var yy = top;
+          for (var li = 0; li < descLines.length; li++) {
+            page.drawText(descLines[li], { x: colDesc, y: H - yy - 9, size: 9, font: F.body, color: C.muted });
+            yy += 12.4;
+          }
+          var amt = clean(row.amount, fontKey);
+          page.drawText(amt, { x: colAmt - F[fontKey].widthOfTextAtSize(amt, size + (isTotal ? 1 : 0)), y: H - top - size, size: size + (isTotal ? 1 : 0), font: F[fontKey], color: C.ink });
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 3 }, end: { x: W - M, y: H - top + 3 }, thickness: 0.4, color: C.line });
+          top += 2;
+        }
+        top += 8;
+      }
+
+      /* ======================= PAGE 1 ======================= */
+      newPage();
+      write('05 | TAX INVOICE', { size: 8, font: 'bold', color: 'gold', after: 2 });
+      write('Tax Invoice', { size: 24, font: 'serif', color: 'ink', lh: 1.2, after: 4 });
+      write('Standalone tax invoice issued under the Master Service Agreement and Client Quotation identified below. GST / tax is shown separately at the agreed rate.', { size: 8.8, color: 'muted', lh: 1.5, after: 4 });
+      ensure(12);
+      page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.8, color: C.line });
+      top += 14;
+      kvList([
+        ['Invoice number', invNo],
+        ['Invoice date', invDate],
+        ['Due date', dueDate],
+        ['Related quotation / MSA', v.quoteNumber + ' / ' + v.agreementRef],
+        ['Service period', fmtDate(v.servicePeriodFrom) + ' to ' + fmtDate(v.servicePeriodTo)]
+      ]);
+      infoCols([
+        {
+          title: 'SERVICE PROVIDER',
+          rows: [
+            ['Legal name', PROVIDER.legalName],
+            ['Trading / brand name', PROVIDER.tradingName || 'Brandynx'],
+            ['Legal status and address', PROVIDER.legalStatusAddress],
+            ['GSTIN', v.providerGstin || 'Not provided (GSTIN not registered / to be added)'],
+            ['Email / web / social', (PROVIDER.email || '') + (PROVIDER.website ? ' · ' + PROVIDER.website : '') + (PROVIDER.instagram ? ' · ' + PROVIDER.instagram : '')]
+          ]
+        },
+        {
+          title: 'BILL TO',
+          rows: [
+            ['Client legal name', v.clientLegalName],
+            ['Address and contact', v.clientAddress],
+            ['Email', v.clientEmail],
+            ['Phone', v.clientPhone || '—'],
+            ['Authorised signatory', v.signatoryName + (v.signatoryCapacity ? ', ' + v.signatoryCapacity : '')]
+          ]
+        }
+      ]);
+      h3('Services and charges');
+      chargesTable([
+        { item: 'Package', desc: v.packageName, amount: fmtMoney(t.pkg, cur) },
+        { item: 'Additional services', desc: v.additionalDesc || '—', amount: fmtMoney(t.additional, cur) },
+        { item: 'Discount', desc: v.discountDesc || '—', amount: '-' + fmtMoney(t.discount, cur) },
+        { item: 'Subtotal', desc: 'Package + additional services - discount', amount: fmtMoney(t.subtotal, cur), strong: true },
+        { item: 'GST / Tax', desc: 'GST / applicable taxes @ ' + t.taxRate + '%' + (v.providerGstin ? ' · GSTIN ' + v.providerGstin : ''), amount: fmtMoney(t.tax, cur) },
+        { item: 'Total payable', desc: 'Total amount payable by the Client', amount: fmtMoney(t.total, cur), strong: true, total: true },
+        { item: 'Advance due', desc: 'Due on acceptance (' + t.advancePercent + '%)', amount: fmtMoney(t.advance, cur) },
+        { item: 'Balance due', desc: 'On the agreed milestone or billing schedule', amount: fmtMoney(t.balance, cur) }
+      ]);
+      write('Amount in words: ' + amountInWords(t.total, cur), { size: 9.4, font: 'bold', color: 'ink', lh: 1.45, after: 4 });
+      h3('Payment terms');
+      kvList([
+        ['Payment method / details', v.paymentMethod],
+        ['Advance / balance', fmtMoney(t.advance, cur) + ' (' + t.advancePercent + '%) on acceptance · ' + fmtMoney(t.balance, cur) + ' on the agreed milestone or billing schedule'],
+        ['Tax treatment', 'GST / tax is computed at ' + t.taxRate + '% on the subtotal. Confirm the Service Provider\'s GST registration, place of supply, SAC code and applicable tax treatment with a qualified accountant before issuing this invoice.' + (v.providerGstin ? '' : ' No GSTIN is printed because none has been provided.')]
+      ]);
+      if (v.commercialNotes) {
+        h3('Notes');
+        write(v.commercialNotes, { size: 9, lh: 1.45, after: 4 });
+      }
+
+      h3('Declaration & authorisation');
+      write('We certify that the services described in this invoice are provided as per the agreed Scope of Work and quotation, and that the particulars given above are true and correct. This is a computer-generated invoice issued under the Master Service Agreement identified above.', { size: 8.8, lh: 1.45, after: 6 });
+
+      /* signature + stamp */
+      ensure(118);
+      var sigTop = top + 4;
+      writeOne('For ' + (PROVIDER.tradingName || 'Brandynx'), M, sigTop, { size: 8.6, font: 'bold', color: 'brown' });
+      if (providerSigImg) {
+        var sc = Math.min(170 / providerSigImg.width, 40 / providerSigImg.height);
+        var dw = providerSigImg.width * sc, dh = providerSigImg.height * sc;
+        page.drawImage(providerSigImg, { x: M, y: H - sigTop - 14 - dh - 4, width: dw, height: dh });
+      }
+      page.drawLine({ start: { x: M, y: H - sigTop - 60 }, end: { x: M + 190, y: H - sigTop - 60 }, thickness: 0.7, color: C.ink });
+      writeOne((PROVIDER.signatoryName || 'Authorised Signatory') + (PROVIDER.signatoryCapacity ? ', ' + PROVIDER.signatoryCapacity : ''), M, sigTop + 64, { size: 8.4, font: 'bold', color: 'ink' });
+      writeOne('Authorised signatory · Date: ' + invDate, M, sigTop + 75, { size: 8, color: 'muted' });
+      var stx = W - M - 150, sty = sigTop, stW = 150, stH = 68;
+      if (providerStampImg) {
+        page.drawRectangle({ x: stx, y: H - sty - stH, width: stW, height: stH, color: rgb(1, 1, 1), borderColor: C.line, borderWidth: 0.8 });
+        var stsc = Math.min((stW - 12) / providerStampImg.width, (stH - 12) / providerStampImg.height);
+        var sw = providerStampImg.width * stsc, sh = providerStampImg.height * stsc;
+        page.drawImage(providerStampImg, { x: stx + (stW - sw) / 2, y: H - sty - stH + (stH - sh) / 2, width: sw, height: sh });
+      } else {
+        page.drawRectangle({ x: stx, y: H - sty - stH, width: stW, height: stH, borderColor: C.gold, borderWidth: 1, borderDashArray: [4, 3] });
+        var s1 = 'OFFICIAL STAMP / SEAL';
+        page.drawText(s1, { x: stx + stW / 2 - F.bold.widthOfTextAtSize(s1, 7) / 2, y: H - sty - stH / 2 - 2, size: 7, font: F.bold, color: C.gold });
+      }
+      top = sigTop + 96;
+
+      write('This invoice is a drafting template generated from the signed agreement details and is not legal or tax advice. Verify invoice particulars under the applicable GST law before issuing it to the Client.', { size: 7.6, color: 'muted', lh: 1.5, after: 0 });
+
+      /* footers */
+      var invRef = clean(invNo, 'body');
+      for (var fi = 0; fi < pages.length; fi++) {
+        var p = pages[fi];
+        p.drawLine({ start: { x: M, y: 44 }, end: { x: W - M, y: 44 }, thickness: 0.6, color: C.line });
+        p.drawText(clean('BRANDYNX  ·  Tax Invoice' + (providerSigned ? '  ·  Electronically signed' : ''), 'body'), { x: M, y: 31, size: 7, font: F.body, color: C.muted });
+        if (invRef) p.drawText(invRef, { x: W / 2 - F.body.widthOfTextAtSize(invRef, 7) / 2, y: 31, size: 7, font: F.body, color: C.muted });
+        var pg = 'Page ' + (fi + 1) + ' of ' + pages.length;
+        p.drawText(pg, { x: W - M - F.body.widthOfTextAtSize(pg, 7.5), y: 31, size: 7.5, font: F.body, color: C.muted });
+      }
+
+      var finalBytes = await doc.save({ useObjectStreams: false });
+      var invSafe = String(invNo).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Invoice';
+      var nameSafe = String(v.clientLegalName || 'Client').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'Client';
+      return {
+        bytes: finalBytes,
+        filename: 'Brandynx_Invoice_' + invSafe + '_' + nameSafe + '.pdf',
+        pages: pages.length,
+        invNo: invNo,
+        at: snap.signTime
+      };
+    }
+
     function buildSnap(s) {
       return {
         v: s.v, t: s.t,
         signTime: signTime,
+        sigMode: sigMode,
+        sigImage: sigImage ? { dataUrl: sigImage.dataUrl, source: sigImage.source } : null,
         passkeyAt: passkey.at, passkeyMethod: passkey.method,
         origin: location.origin,
         userAgent: navigator.userAgent
@@ -1797,6 +2559,22 @@
       } else {
         triggerDownload(pdf);
         setNotice(pdfNotice, 'Direct file sharing is not supported in this browser. The PDF was downloaded instead — attach it to WhatsApp manually.', 'info');
+      }
+    });
+
+    invoiceBtn.addEventListener('click', async function () {
+      setNotice(pdfNotice, '', '');
+      invoiceBtn.disabled = true;
+      try {
+        var s = evaluate();
+        if (!s.allOk) { setNotice(pdfNotice, 'Complete all three milestones before generating the invoice.', 'warn'); return; }
+        var inv = await generateInvoicePdf(buildSnap(s));
+        triggerDownload(inv);
+        setNotice(pdfNotice, 'Separate invoice PDF generated: ' + inv.filename, 'ok');
+      } catch (err) {
+        setNotice(pdfNotice, 'Invoice generation failed: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+      } finally {
+        invoiceBtn.disabled = !evaluate().allOk;
       }
     });
 
