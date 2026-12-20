@@ -149,6 +149,23 @@ try {
   const dialInit = await page.evaluate(() => { const s = document.getElementById('f_clientPhone_cc'); return { val: s ? s.value : null, first: s ? s.options[0].textContent : '', count: s ? s.options.length : 0, uk: s ? Array.from(s.options).some((o) => o.value === '+44') : false, us: s ? Array.from(s.options).some((o) => o.value === '+1') : false }; });
   check(dialInit.val === '+91' && dialInit.first === '+91 India' && dialInit.count >= 30 && dialInit.uk && dialInit.us, 'client phone has a country code selector defaulting to +91 India with other countries', JSON.stringify(dialInit));
   check(await page.locator('#geoBtn').isVisible(), 'client address has a Use current location button');
+  const hlInit = await page.evaluate(() => ({
+    nameBlank: document.getElementById('f_clientLegalName').classList.contains('needs-fill'),
+    nameWrap: !!document.getElementById('f_clientLegalName').closest('.field').classList.contains('missing-field'),
+    refBlank: document.getElementById('f_agreementRef').classList.contains('needs-fill'),
+    phoneBlank: document.getElementById('f_clientPhone').classList.contains('needs-fill'),
+    count: document.querySelectorAll('#appView .needs-fill').length,
+    legend: document.getElementById('missingLegendText').textContent,
+    legendOk: document.getElementById('missingLegend').classList.contains('all-ok')
+  }));
+  check(hlInit.nameBlank && hlInit.nameWrap && hlInit.count > 0 && !hlInit.legendOk && /\d+ essential fields? (is|are) still blank/.test(hlInit.legend), 'blank essential fields are highlighted and counted in the legend', JSON.stringify(hlInit));
+  check(!hlInit.refBlank && !hlInit.phoneBlank, 'auto-filled serial and optional phone are not highlighted');
+  const hlStyle = await page.evaluate(() => { const c = getComputedStyle(document.getElementById('f_clientLegalName')); return { bg: c.backgroundColor, bc: c.borderTopColor }; });
+  check(hlStyle.bg === 'rgb(246, 236, 225)' && hlStyle.bc === 'rgb(200, 162, 122)', 'blank essential field shows a light brown background and tan border', JSON.stringify(hlStyle));
+  await page.fill('#f_clientLegalName', 'Acme Interiors Pvt Ltd');
+  check(!(await page.evaluate(() => document.getElementById('f_clientLegalName').classList.contains('needs-fill'))), 'typing in a highlighted field clears the highlight');
+  await page.fill('#f_clientLegalName', '');
+  check(await page.evaluate(() => document.getElementById('f_clientLegalName').classList.contains('needs-fill')), 'clearing an essential field brings the light brown highlight back');
   for (const id of ['providerGstin', 'invoiceNumber', 'invoiceDate', 'invoiceDueDate']) {
     check(await page.locator('#f_' + id).count() === 1, 'field #f_' + id + ' exists');
   }
@@ -288,6 +305,8 @@ try {
   st = await state();
   check(st.m1 && st.missing.length === 0, 'milestone 1 complete after all required fields + valid email');
   check(await page.locator('#ms1').evaluate((el) => el.classList.contains('done')), 'milestone 1 marked done');
+  const hlAfter = await page.evaluate(() => ({ count: document.querySelectorAll('#appView .needs-fill').length, legend: document.getElementById('missingLegendText').textContent, ok: document.getElementById('missingLegend').classList.contains('all-ok') }));
+  check(hlAfter.count === 0 && hlAfter.ok && hlAfter.legend === 'All essential fields are filled.', 'no highlights remain once all essential fields are filled', JSON.stringify(hlAfter));
   check((await page.inputValue('#f_quoteClientName')) === FILL.clientLegalName, 'quote client name auto-synced');
   check((await page.inputValue('#f_relatedMsaRef')) === FILL.agreementRef, 'related MSA ref auto-synced');
   check((await page.inputValue('#f_sowProject')) === FILL.projectName, 'SOW project auto-synced');
