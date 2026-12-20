@@ -1,0 +1,82 @@
+TEST PROVIDER.                                                                    TAX INVOICE · BRX/INV/2026/002
+
+05 | TAX INVOICE
+
+Tax Invoice
+
+Standalone tax invoice issued under the Master Service Agreement and Client Quotation identified below. GST / tax is shown
+separately at the agreed rate.
+
+Invoice number            BRX/INV/2026/002
+Invoice date              19 Dec 2026
+Due date                  On receipt / as stated in the quotation
+Related quotation / MSA   BRX/Q/2026/002 v1 / BRX/MSA/2026/002
+Service period            1 Jan 2027 to 31 Mar 2027
+
+USER                                                 BILL TO
+
+Legal name                                           Client legal name
+
+Test Provider Private Limited                        Acme Interiors Pvt Ltd
+
+Trading / brand name                                 Address and contact
+
+Test Provider                                        12 MG Road, Indore, Madhya Pradesh 452001
+
+Legal status and address                             Email
+
+Private limited company, Indore, Madhya Pradesh      priya@acmeinteriors.example
+
+GSTIN                                                Phone
+
+Not provided (GSTIN not registered / to be added)    +91 98765 43210
+
+Authorised signatory                                 Authorised signatory
+
+Authorised Signatory, Director                       Priya Sharma, Managing Director
+
+Services and charges      Description                                                      Amount (INR)
+
+Charge                    Social Media Growth Retainer — monthly content package     INR 45,000.00
+                          —                                                                  INR 0.00
+Package                   —                                                                 -INR 0.00
+Additional services       Package + additional services - discount
+Discount                  GST / applicable taxes @ 18%                             INR 45,000.00
+Subtotal                  Total amount payable by the Client                           INR 8,100.00
+GST / Tax                 Due on acceptance (50%)
+Total payable             On the agreed milestone or billing schedule             INR 53,100.00
+Advance due
+Balance due                                                                          INR 26,550.00
+                                                                                     INR 26,550.00
+
+Amount in words: Indian Rupees Fifty Three Thousand One Hundred Only
+
+Payment terms             Bank transfer (NEFT / IMPS) or UPI — invoice details are issued by Test Provider
+
+Payment method / details  INR 26,550.00 (50%) on acceptance · INR 26,550.00 on the agreed milestone or billing
+                          schedule
+Advance / balance
+
+TEST PROVIDER · Tax Invoice · Electronically signed  BRX/INV/2026/002                           Page 1 of 2
+TEST PROVIDER.                                                                                                              TAX INVOICE · BRX/INV/2026/002
+
+Tax treatment   GST / tax is computed at 18% on the subtotal. Confirm the User's GST registration, place
+                of supply, SAC code and applicable tax treatment with a qualified accountant before issuing
+                this invoice. No GSTIN is printed because none has been provided.
+
+Declaration & authorisation
+
+We certify that the services described in this invoice are provided as per the agreed Scope of Work and quotation, and that the
+particulars given above are true and correct. This is a computer-generated invoice issued under the Master Service Agreement
+identified above.
+
+For Test Provider
+
+Authorised Signatory, Director
+Authorised signatory · Date: 19 Dec 2026
+
+This invoice is a drafting template generated from the signed agreement details and is not legal or tax advice. Verify invoice particulars under the
+applicable GST law before issuing it to the Client.
+
+TEST PROVIDER · Tax Invoice · Electronically signed  BRX/INV/2026/002  Page 2 of 2
+

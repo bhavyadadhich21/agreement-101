@@ -1,0 +1,85 @@
+BRANDYNX.                                                                         TAX INVOICE · BRX/INV/2026/001
+
+05 | TAX INVOICE
+
+Tax Invoice
+
+Standalone tax invoice issued under the Master Service Agreement and Client Quotation identified below. GST / tax is shown
+separately at the agreed rate.
+
+Invoice number            BRX/INV/2026/001
+Invoice date              19 Dec 2026
+Due date                  2 Jan 2027
+Related quotation / MSA   BRX/Q/2026/001 v1 / BRX/MSA/2026/001
+Service period            1 Jan 2027 to 31 Mar 2027
+
+USER                                                       BILL TO
+
+Legal name                                                 Client legal name
+
+Brandynx — legal contracting party to be confirmed         Acme Interiors Pvt Ltd
+
+Trading / brand name                                       Address and contact
+
+Brandynx                                                   12 MG Road, Indore, Madhya Pradesh 452001 — Contact:
+                                                           Priya Sharma
+Legal status and address
+                                                           Email
+Trade name (not a registered company). Legal name, status
+and address of the contracting party to be confirmed by    priya@acmeinteriors.example
+Brandynx before real use.
+                                                           Phone
+GSTIN
+                                                           +91 98765 43210
+27ABCDE1234F1Z5
+                                                           Authorised signatory
+Authorised signatory
+                                                           Priya Sharma, Managing Director
+Authorised Signatory, Brandynx
+
+Services and charges      Description                                                Amount (USD)
+
+Charge                    Social Media Growth Retainer — monthly content package     USD 511.36
+                          One-off brand shoot edit                                   USD 100.00
+Package                   10% — Launch offer                                         -USD 61.14
+Additional services       Package + additional services - discount                 USD 550.22
+Discount                  GST / applicable taxes @ 18% · GSTIN 27ABCDE1234F1Z5
+Subtotal                  Total amount payable by the Client                          USD 99.04
+GST / Tax                 Due on acceptance (50%)
+Total payable             On the agreed milestone or billing schedule             USD 649.26
+Advance due
+Balance due                                                                          USD 324.63
+                                                                                     USD 324.63
+
+Amount in words: US Dollars Six Hundred Forty Nine and 26 Cents Only
+
+Payment terms             Bank transfer (NEFT / IMPS) or UPI — invoice and payment details are issued by
+                          Brandynx
+Payment method / details
+
+BRANDYNX · Tax Invoice · Electronically signed  BRX/INV/2026/001                                          Page 1 of 2
+BRANDYNX.                                                                                                                      TAX INVOICE · BRX/INV/2026/001
+
+Advance / balance  USD 324.63 (50%) on acceptance · USD 324.63 on the agreed milestone or billing
+Tax treatment      schedule
+
+                   GST / tax is computed at 18% on the subtotal. Confirm the User's GST registration, place
+                   of supply, SAC code and applicable tax treatment with a qualified accountant before issuing
+                   this invoice.
+
+Declaration & authorisation
+
+We certify that the services described in this invoice are provided as per the agreed Scope of Work and quotation, and that the
+particulars given above are true and correct. This is a computer-generated invoice issued under the Master Service Agreement
+identified above.
+
+For Brandynx
+
+Authorised Signatory, Brandynx
+Authorised signatory · Date: 19 Dec 2026
+
+This invoice is a drafting template generated from the signed agreement details and is not legal or tax advice. Verify invoice particulars under the
+applicable GST law before issuing it to the Client.
+
+BRANDYNX · Tax Invoice · Electronically signed  BRX/INV/2026/001  Page 2 of 2
+

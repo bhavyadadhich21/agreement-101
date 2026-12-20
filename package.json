@@ -1,0 +1,17 @@
+{
+  "name": "brandynx-sign",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "new-client": "node tools/new-client.mjs",
+    "test": "node tests/e2e.mjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.66.1"
+  }
+}

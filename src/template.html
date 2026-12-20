@@ -1,0 +1,3374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#211d19" />
+  <title>Brandynx Sign | Private Agreement Portal</title>
+  <style>
+    :root{
+      --ink:#211d19; --brown:#493b30; --muted:#82766a; --cream:#f4eee5; --paper:#fffdf9;
+      --line:#e8dfd4; --gold:#b48b5b; --green:#28734d; --amber:#986e37; --red:#a5412f;
+      --shadow:0 18px 50px rgba(43,32,23,.09);
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:#f6f2ec;color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    [hidden]{display:none !important}
+    .topbar{background:var(--ink);color:#f8f1e8;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;letter-spacing:.18em;font-size:17px;line-height:1}
+    .brand span{color:#c6a47c}
+    .tagline{font-size:11px;color:#cbbdad;letter-spacing:.16em;text-transform:uppercase}
+    .wrap{max-width:1120px;margin:36px auto;padding:0 22px 50px}
+    .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,5vw,52px);font-weight:500;line-height:1.08;margin:10px 0}
+    .intro{max-width:680px;color:var(--muted);margin:0 0 26px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.78fr);gap:22px;align-items:start}
+    .col-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+    .card-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .card-head h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:500;margin:0}
+    .card-head .sub{font-size:11px;color:var(--muted);margin-top:2px}
+    .pill{border-radius:99px;padding:5px 11px;background:#f3eadc;color:#755a3c;font-size:11px;font-weight:750;white-space:nowrap}
+    .pill.ok{background:#e4f1e8;color:var(--green)}
+    .card-body{padding:22px 24px 24px}
+    .note{font-size:12px;color:var(--muted);margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px}
+    .field{margin-bottom:14px;min-width:0}
+    .field.w-full{grid-column:span 6}
+    .field.w-half{grid-column:span 3}
+    .field.w-third{grid-column:span 2}
+    label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px;line-height:1.3}
+    .req{color:var(--gold);font-weight:800}
+    .lock-badge{margin-left:auto;font-size:9px;letter-spacing:.08em;background:#f3eadc;color:#8a6a45;border-radius:99px;padding:2px 7px;font-weight:800;text-transform:uppercase}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none;min-height:42px}
+    textarea{resize:vertical;line-height:1.45;min-height:64px}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b48b5b22}
+    input.locked,select.locked,textarea.locked{background:#f7f2ea;color:#5d5146;border-color:#e9dfd1;cursor:not-allowed}
+    input::placeholder,textarea::placeholder{color:#b3a89b}
+    .subhead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:8px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+    .subhead:first-child{border-top:0;padding-top:0;margin-top:0}
+
+    /* Legal terms viewer */
+    .legal{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#fbf8f3;overflow:hidden}
+    .legal summary{cursor:pointer;padding:14px 16px;font-weight:750;font-size:13px;color:var(--brown);list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .legal summary::-webkit-details-marker{display:none}
+    .legal summary .chev{transition:transform .2s;color:var(--gold);font-size:12px}
+    .legal[open] summary .chev{transform:rotate(180deg)}
+    .legal .doc{padding:4px 18px 18px;border-top:1px solid var(--line);max-height:420px;overflow:auto}
+    .doc h3{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:500;margin:16px 0 4px}
+    .doc .doc-meta{font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+    .doc h4{font-size:12px;margin:16px 0 4px;color:var(--ink)}
+    .doc p{font-size:12px;color:#6f655b;margin:0 0 8px;line-height:1.55}
+
+    /* Deliverables */
+    .deliv{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+    .deliv-row{display:grid;grid-template-columns:minmax(150px,1.05fr) minmax(0,1fr) minmax(0,1.1fr);gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:center}
+    .deliv-row:last-child{border-bottom:0}
+    .deliv-row.head{background:#faf6ef;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+    .deliv-row .dname{font-size:12.5px;font-weight:650;color:var(--ink)}
+    .deliv-row input{padding:8px 10px;min-height:36px;font-size:13px;border-radius:8px}
+    .deliv-cell-lab{display:none}
+
+    /* Totals */
+    .totals{margin-top:6px;border:1px solid #eadfce;border-radius:14px;background:#fbf7f1;padding:16px 18px}
+    .totals-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+    .totals-row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:13px;color:#5d5146}
+    .totals-row.sub{border-top:1px dashed #e4d8c6;margin-top:4px;padding-top:10px;font-weight:700;color:var(--ink)}
+    .totals-row.total{border-top:1px solid #dccdb8;margin-top:4px;padding-top:10px;font-size:17px;font-weight:800;color:var(--ink)}
+    .totals-row.soft{font-size:12px;color:var(--muted)}
+
+    /* Signature */
+    .sig-preview{margin:2px 0 6px;border:1px dashed #cbbba8;border-radius:12px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:2px;min-height:86px;justify-content:center}
+    .sig-preview-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+    .sig-preview-meta{font-size:11.5px;color:var(--muted)}
+    .sig-preview-meta.ok{color:var(--green);font-weight:700}
+    .sig-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+    .sig-tab{border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:750}
+    .sig-tab.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+    .sig-pane[hidden]{display:none}
+    .sig-pad{width:100%;height:150px;display:block;border:1px dashed #cbbba8;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+    .sig-pad-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .sig-pad-tools .hint{margin:0}
+    .sig-file{width:100%;padding:10px;border:1px dashed #cbbba8;border-radius:12px;background:#fff;font-size:12px}
+    .sig-preview-img{max-width:100%;max-height:96px;object-fit:contain;align-self:flex-start;display:block}
+    .sig-preview-img[hidden]{display:none}
+    .sig-pane .hint{margin:6px 0 0}
+    .lock-badge.soft{background:#eef3f0;color:#4c6a5c}
+    .lock-badge.unlocked{background:#e4f1e8;color:var(--green)}
+    .phone-row{display:flex;gap:8px;align-items:stretch}
+    .phone-row select{flex:0 0 138px;width:138px;padding:11px 8px}
+    .phone-row input{flex:1;min-width:0}
+    .addr-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .addr-tools .hint{margin:0;flex:1;min-width:180px}
+
+    /* Unlock box + package info */
+    .unlock-box{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbf8f3}
+    .unlock-box .hint{margin:8px 0 0}
+    .pkg-info{margin:0 0 14px;border:1px solid #eadfce;border-radius:14px;background:#fbf7f1;padding:14px 16px}
+    .pkg-info-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:6px}
+    .pkg-info-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 12px;font-size:12.5px;color:#5d5146;padding:3px 0;line-height:1.45}
+    .pkg-info-row b{color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding-top:1px}
+    .checkline{display:flex;gap:11px;align-items:flex-start;flex-wrap:nowrap;font-size:12.5px;color:#5d5146;margin:14px 0 0;line-height:1.5;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
+    .checkline span{flex:1;min-width:0}
+    .checkline input{width:18px;height:18px;min-height:0;flex:none;margin-top:1px;accent-color:var(--green);padding:0}
+
+    /* Buttons */
+    .btn{border:0;border-radius:11px;padding:13px 16px;font-weight:750;transition:.15s}
+    .btn-primary{background:var(--brown);color:#fff;width:100%}
+    .btn-primary:hover:not(:disabled){background:#30261f}
+    .btn-secondary{background:#f2ece4;color:var(--brown);border:1px solid var(--line);width:100%}
+    .btn-secondary:hover:not(:disabled){background:#eae2d6}
+    .btn-compact{padding:10px 14px;width:auto;flex:none;border-radius:10px}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn.busy{opacity:.7}
+
+    /* Sidebar */
+    .side{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px}
+    .side .card-head{padding:18px 20px}
+    .side .card-head h2{font-size:18px}
+    .side .card-body{padding:18px 20px 20px}
+    .milestones{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+    .ms{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.2s}
+    .ms-dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;background:#f1e8db;color:#8a6a45;border:1px solid #e3d4bf;margin-top:1px}
+    .ms strong{display:block;font-size:13px;line-height:1.3}
+    .ms-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+    .ms.done{background:#f3f9f4;border-color:#cfe5d5}
+    .ms.done .ms-dot{background:var(--green);border-color:var(--green);color:#fff}
+    .ms.done .ms-sub{color:#4b7a5c}
+    .progress{height:7px;background:#eee7de;border-radius:99px;overflow:hidden;margin:14px 0 5px}
+    .progress span{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+    .hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+    .auth-block{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+    .auth-block h3,.auth-box h3{font-size:13.5px;margin:0 0 8px}
+    .access-row{display:flex;gap:8px}
+    .access-row input{flex:1;min-width:0;letter-spacing:.04em}
+    .auth-box{background:#f6f1e9;border:1px solid #e9ddcc;border-radius:14px;padding:18px;text-align:center;margin:14px 0 0}
+    .face-icon{width:54px;height:54px;border:1.5px solid #b99b78;border-radius:16px;display:grid;place-items:center;margin:0 auto 10px;color:var(--brown)}
+    .face-icon svg{width:28px;height:28px}
+    .auth-box p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    .notice{display:none;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px;line-height:1.45;text-align:left}
+    .notice.show{display:block}
+    .notice.info{background:#edf3f8;color:#35556e}
+    .notice.warn{background:#fbf1df;color:#805d27}
+    .notice.ok{background:#eaf4ed;color:#286343}
+    .notice.err{background:#f9eae6;color:#8e3626}
+    .deliver{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:9px}
+    .smallprint{font-size:11px;color:var(--muted);line-height:1.55;margin:0;padding:0 4px}
+    footer{text-align:center;color:#95897d;font-size:11px;padding:22px 12px 34px;line-height:1.6}
+    .hash-out{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;color:var(--ink);min-height:44px}
+    code{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1eae0;padding:1px 5px;border-radius:5px}
+
+    @media(max-width:900px){
+      .layout{grid-template-columns:1fr}
+      .side{position:static}
+      .wrap{margin:26px auto;padding:0 16px 40px}
+      .topbar{padding:14px 18px}
+    }
+    @media(max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .field.w-full,.field.w-half,.field.w-third{grid-column:auto}
+      .card-body{padding:18px 16px 20px}
+      .card-head{padding:16px 18px}
+      .tagline{display:none}
+      .deliv-row{grid-template-columns:1fr;gap:6px;padding:11px 12px}
+      .deliv-row.head{display:none}
+      .deliv-cell-lab{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:3px}
+      .sig-preview-img{max-height:80px}
+      .pkg-info-row{grid-template-columns:1fr;gap:1px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">BRANDYNX<span>.</span></div>
+    <div class="tagline">ATTRACT · ENGAGE · CONVERT</div>
+  </header>
+
+  <!-- ===================== SIGNING PORTAL ===================== -->
+  <main id="appView" class="wrap">
+    <div class="eyebrow">Brandynx Sign · Private agreement portal</div>
+    <h1>Your agreement,<br>ready for review.</h1>
+    <p class="intro">Complete the agreement details below. Verify your identity with the private access code and a passkey protected by Face ID, fingerprint or device PIN, then add your consent and signature to generate the final PDF.</p>
+    <div id="linkNotice" class="notice warn" role="status" style="max-width:680px"></div>
+
+    <div class="layout">
+      <div class="col-main">
+
+        <!-- 01 MASTER SERVICE AGREEMENT -->
+        <section class="card" id="sec-msa">
+          <div class="card-head">
+            <div><h2>Master Service Agreement</h2><div class="sub">Section 01 · Parties and general terms</div></div>
+            <span class="pill" id="pill-msa">Details</span>
+          </div>
+          <div class="card-body">
+            <p class="note">Reusable template — completed once for the contracting parties, then read together with the Client Quotation and Scope of Work for this engagement.</p>
+            <div class="grid" id="fields-msa"></div>
+            <details class="legal" id="legalBox">
+              <summary><span>Review the full Master Service Agreement terms <span id="legalCount"></span></span><span class="chev">▾</span></summary>
+              <div class="doc" id="legalDoc"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 02 CLIENT QUOTATION -->
+        <section class="card" id="sec-quotation">
+          <div class="card-head">
+            <div><h2>Client Quotation</h2><div class="sub">Section 02 · Package, pricing and payment schedule</div></div>
+            <span class="pill" id="pill-quotation">Details</span>
+          </div>
+          <div class="card-body">
+            <p class="note">Essential values are tagged <strong>Locked</strong> so they match the quotation. Enter the edit password below to unlock and change them in this session.</p>
+            <div class="unlock-box" id="unlockBox">
+              <div class="access-row">
+                <input id="editCodeInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Edit password for locked fields" aria-label="Edit password for locked fields" />
+                <button class="btn btn-secondary btn-compact" id="editUnlockBtn" type="button">Unlock editing</button>
+              </div>
+              <div class="hint" id="editHint">User identity, package, price, scope, process and payment terms are locked in every section. Unlock with the edit password to change them for this situation, then lock again.</div>
+              <div id="editNotice" class="notice" role="status"></div>
+            </div>
+            <div class="grid" id="fields-quotation"></div>
+            <div id="packageInfo" class="pkg-info" hidden></div>
+            <div class="totals" id="totalsBox">
+              <div class="totals-title">Live summary</div>
+              <div class="totals-row"><span>Package</span><span id="tPkg">—</span></div>
+              <div class="totals-row"><span>Additional services</span><span id="tAdd">—</span></div>
+              <div class="totals-row"><span>Discount</span><span id="tDisc">—</span></div>
+              <div class="totals-row sub"><span>Subtotal</span><span id="tSub">—</span></div>
+              <div class="totals-row"><span>Tax (<span id="tRate">0</span>%)</span><span id="tTax">—</span></div>
+              <div class="totals-row total"><span>Total payable</span><span id="tTotal">—</span></div>
+              <div class="totals-row soft"><span>Advance (<span id="tAdvPct">0</span>%)</span><span id="tAdv">—</span></div>
+              <div class="totals-row soft"><span>Balance</span><span id="tBal">—</span></div>
+              <div class="notice warn" id="totalNotice" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 SCOPE OF WORK -->
+        <section class="card" id="sec-sow">
+          <div class="card-head">
+            <div><h2>Scope of Work</h2><div class="sub">Section 03 · Deliverables, timeline and revisions</div></div>
+            <span class="pill" id="pill-sow">Details</span>
+          </div>
+          <div class="card-body">
+            <p class="note">This section defines exactly what will be delivered: quantities, formats, timelines and boundaries.</p>
+            <div class="grid" id="fields-sow"></div>
+          </div>
+        </section>
+
+        <!-- CONSENT & SIGNATURE -->
+        <section class="card" id="sec-sign">
+          <div class="card-head">
+            <div><h2>Consent &amp; signature</h2><div class="sub">Final step · Draw or upload your signature</div></div>
+            <span class="pill" id="pill-sign">Awaiting</span>
+          </div>
+          <div class="card-body">
+            <div class="grid">
+              <div class="field w-half">
+                <label for="signatoryName">Authorised signatory name <span class="req">*</span></label>
+                <input id="signatoryName" type="text" autocomplete="name" placeholder="Full name of the person signing" />
+              </div>
+              <div class="field w-half">
+                <label for="signatoryCapacity">Capacity / title <span class="req">*</span></label>
+                <input id="signatoryCapacity" type="text" placeholder="e.g. Director / Proprietor" />
+              </div>
+              <div class="field w-full">
+                <label>Signature <span class="req">*</span></label>
+                <div class="sig-tabs" role="tablist" aria-label="Signature method">
+                  <button type="button" class="sig-tab active" id="sigTabDraw" role="tab" aria-selected="true">Draw</button>
+                  <button type="button" class="sig-tab" id="sigTabUpload" role="tab" aria-selected="false">Upload photo</button>
+                </div>
+                <div class="sig-pane" id="sigPaneDraw">
+                  <canvas id="sigPad" class="sig-pad" aria-label="Draw your signature"></canvas>
+                  <div class="sig-pad-tools">
+                    <button type="button" class="btn btn-secondary btn-compact" id="sigPadClear">Clear</button>
+                    <span class="hint">Draw your signature with your finger, stylus or mouse.</span>
+                  </div>
+                </div>
+                <div class="sig-pane" id="sigPaneUpload" hidden>
+                  <input type="file" id="sigFile" class="sig-file" accept="image/png,image/jpeg,image/webp" />
+                  <div class="hint">Upload a photo or scan of your handwritten signature (PNG/JPG). The white background is removed automatically in your browser — nothing is uploaded anywhere.</div>
+                  <div id="sigFileNotice" class="notice" role="status"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sig-preview">
+              <span class="sig-preview-label">Signature preview · embedded in the final PDF</span>
+              <img id="sigPreviewImg" class="sig-preview-img" alt="Signature preview" hidden />
+              <span class="sig-preview-meta" id="sigMeta">Draw or upload your signature to preview it here.</span>
+            </div>
+
+            <label class="checkline" for="consentAge">
+              <input type="checkbox" id="consentAge" />
+              <span>I confirm that I am at least 18 years of age and am duly authorised to enter into this agreement on behalf of the Client.</span>
+            </label>
+            <label class="checkline" for="consentTerms">
+              <input type="checkbox" id="consentTerms" />
+              <span>I have read and agree to the Master Service Agreement, the Client Quotation and the Scope of Work set out above.</span>
+            </label>
+            <div id="signNotice" class="notice" role="status"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="side">
+        <section class="card">
+          <div class="card-head"><h2>Signing progress</h2><span class="pill" id="overallPill">0 of 3</span></div>
+          <div class="card-body">
+            <ol class="milestones">
+              <li class="ms" id="ms1">
+                <span class="ms-dot" id="ms1Dot">1</span>
+                <div><strong>Agreement details</strong><span class="ms-sub" id="ms1Sub">Complete all required fields</span></div>
+              </li>
+              <li class="ms" id="ms2">
+                <span class="ms-dot" id="ms2Dot">2</span>
+                <div><strong>Identity verified</strong><span class="ms-sub" id="ms2Sub">Access code pending · Passkey pending</span></div>
+              </li>
+              <li class="ms" id="ms3">
+                <span class="ms-dot" id="ms3Dot">3</span>
+                <div><strong>Consent &amp; signature</strong><span class="ms-sub" id="ms3Sub">Consent pending · Signature pending</span></div>
+              </li>
+            </ol>
+            <div class="progress"><span id="progressBar"></span></div>
+            <div class="hint" id="progressText">0 of 3 signing milestones complete</div>
+
+            <div class="auth-block">
+              <h3>Access code</h3>
+              <div class="access-row">
+                <input id="accessCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Private access code" aria-label="Private access code" />
+                <button class="btn btn-primary btn-compact" id="codeBtn" type="button">Verify</button>
+              </div>
+              <div id="codeNotice" class="notice" role="status"></div>
+            </div>
+
+            <div class="auth-box">
+              <div class="face-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M3 17v2a2 2 0 0 0 2 2h2M21 17v2a2 2 0 0 1-2 2h-2"/>
+                  <path d="M8 10v1m8-1v1M9 16c1.8 1.2 4.2 1.2 6 0"/>
+                </svg>
+              </div>
+              <h3>Verify with your device</h3>
+              <p>Use a passkey protected by Face ID, Touch ID, fingerprint or your device PIN, depending on your device. No biometric data reaches this page.</p>
+              <button class="btn btn-primary" id="passkeyBtn" type="button">Verify with passkey</button>
+              <div class="hint" id="passkeyHint">Verify the access code first.</div>
+              <div id="passkeyNotice" class="notice" role="status"></div>
+            </div>
+
+            <div class="deliver">
+              <button class="btn btn-primary" id="downloadBtn" type="button" disabled>Download final PDF</button>
+              <button class="btn btn-secondary" id="shareBtn" type="button" disabled>Share PDF on WhatsApp</button>
+              <button class="btn btn-secondary" id="invoiceBtn" type="button" disabled>Download separate invoice PDF</button>
+              <div class="hint" id="pdfHint">Available once all three milestones are complete.</div>
+              <div id="pdfNotice" class="notice" role="status"></div>
+            </div>
+          </div>
+        </section>
+        <p class="smallprint"><strong>Security note:</strong> This page never collects face images, fingerprints or biometric templates — the passkey prompt is handled entirely by your device. The User countersigns and stamps the signed agreement.</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================== ADMIN · CREATE CLIENT LINK (#admin) ===================== -->
+  <main id="adminView" class="wrap" hidden>
+    <div class="eyebrow">Admin · Link generator</div>
+    <h1>Create a client link.</h1>
+    <p class="intro">Enter the user, client and package details. A unique access code and a private signing link are generated in this browser — nothing is uploaded or stored. Send the link and the access code to the client <strong>separately</strong>.</p>
+    <div class="layout">
+      <div class="col-main">
+        <section class="card">
+          <div class="card-head"><div><h2>User &amp; client</h2><div class="sub">Details written into the generated link</div></div><span class="pill">#admin</span></div>
+          <div class="card-body">
+            <div class="subhead">User — the service side</div>
+            <div class="grid">
+              <div class="field w-half"><label for="admProviderLegalName">User's full legal name</label><input id="admProviderLegalName" type="text" /></div>
+              <div class="field w-half"><label for="admProviderTradingName">Trading / brand name</label><input id="admProviderTradingName" type="text" /></div>
+              <div class="field w-full"><label for="admProviderLegalStatus">Legal status and address</label><textarea id="admProviderLegalStatus" rows="2"></textarea></div>
+              <div class="field w-half"><label for="admProviderSignatoryName">Authorised signatory name</label><input id="admProviderSignatoryName" type="text" /></div>
+              <div class="field w-half"><label for="admProviderSignatoryCapacity">Signatory capacity / title</label><input id="admProviderSignatoryCapacity" type="text" /></div>
+            </div>
+            <div class="subhead">Client</div>
+            <div class="grid">
+              <div class="field w-half"><label for="admClientLegalName">Client's full legal name / entity</label><input id="admClientLegalName" type="text" placeholder="Full legal name of the client" /></div>
+              <div class="field w-half"><label for="admClientEmail">Client email</label><input id="admClientEmail" type="email" placeholder="name@company.com" /></div>
+              <div class="field w-half">
+                <label for="admAgreementRef">Agreement reference (auto serial)</label>
+                <input id="admAgreementRef" type="text" />
+                <div class="hint">BRX/MSA/&lt;year&gt;/001, 002, … — increments per client and restarts at 001 each year (stored in this browser).</div>
+              </div>
+              <div class="field w-half">
+                <label for="admClientPhone">Client phone</label>
+                <div class="phone-row">
+                  <select id="admClientPhoneCc" aria-label="Client phone country code"></select>
+                  <input id="admClientPhone" type="tel" placeholder="Phone number" />
+                </div>
+              </div>
+              <div class="field w-half"><label for="admClientAddress">Client address and authorised contact</label><input id="admClientAddress" type="text" placeholder="Address and contact person" /></div>
+              <div class="field w-half"><label for="admProjectName">Project / campaign name</label><input id="admProjectName" type="text" placeholder="e.g. Instagram growth — Q1 2027" /></div>
+              <div class="field w-half"><label for="admPackage">Package option</label><select id="admPackage"></select></div>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2>Access code</h2><div class="sub">Generated fresh for this client — send it separately from the link</div></div><span class="pill ok" id="admCodeState">Generated</span></div>
+          <div class="card-body">
+            <div class="access-row">
+              <input id="admCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Generated access code" />
+              <button class="btn btn-secondary btn-compact" id="admNewCode" type="button">New code</button>
+              <button class="btn btn-secondary btn-compact" id="admCopyCode" type="button">Copy</button>
+            </div>
+            <div class="hint">Only the SHA-256 hash of this code is written into the link (inside the part after <code>#</code>, which never leaves the browser). The code itself is not stored anywhere — copy it before closing this page.</div>
+            <div id="admNotice" class="notice" role="status"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2>Edit password</h2><div class="sub">Unlocks the locked essential fields on the client's page when shared</div></div><span class="pill">Optional</span></div>
+          <div class="card-body">
+            <div class="access-row">
+              <input id="admEditCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Edit password" />
+              <button class="btn btn-secondary btn-compact" id="admNewEditCode" type="button">New password</button>
+              <button class="btn btn-secondary btn-compact" id="admCopyEditCode" type="button">Copy</button>
+            </div>
+            <div class="hint">Generate a fresh edit password for this client. Only its SHA-256 hash is written into the link. Share it with the client only when they are allowed to change locked fields (package, price, scope, process, payment terms); otherwise keep it with the User. Clear the field to fall back to the page's default edit password.</div>
+          </div>
+        </section>
+      </div>
+      <aside class="side">
+        <section class="card">
+          <div class="card-head"><h2>Private signing link</h2><span class="pill">#u=</span></div>
+          <div class="card-body">
+            <textarea id="admLink" class="hash-out" rows="5" readonly aria-label="Generated signing link" style="resize:vertical"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn btn-primary btn-compact" id="admCopyLink" type="button">Copy link</button>
+              <button class="btn btn-secondary btn-compact" id="admOpen" type="button">Open link</button>
+              <button class="btn btn-secondary btn-compact" id="admReset" type="button">New client</button>
+            </div>
+            <div class="hint" id="admLinkInfo">Send the link and the code in two separate messages.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="pageFooter">BRANDYNX SIGN · PRIVATE AGREEMENT PORTAL · ATTRACT · ENGAGE · CONVERT</footer>
+
+  <script>/*__PDFLIB__*/</script>
+  <script>
+  window.__BRANDYNX_CONFIG__ = __APP_CONFIG__;
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var CFG = window.__BRANDYNX_CONFIG__ || {};
+    var PROVIDER = CFG.provider || {};
+    var PREFILL = CFG.prefill || {};
+    var PACKAGES = Array.isArray(CFG.packages) ? CFG.packages : [];
+    var ACCESS_HASH = String(CFG.accessHash || '').toLowerCase();
+    var EDIT_HASH = String(CFG.editHash || '').toLowerCase();
+    var LOCKED = {};
+    (Array.isArray(CFG.locked) ? CFG.locked : []).forEach(function (k) { LOCKED[k] = true; });
+    var FX_CFG = parseFloat(CFG.fxRate);
+    var FX_INR_PER_USD = (isFinite(FX_CFG) && FX_CFG > 0) ? FX_CFG : 88; // INR per 1 USD, used when switching currency
+    var DIAL_CODES = [
+      { code: '+91', name: 'India' }, { code: '+1', name: 'USA / Canada' }, { code: '+44', name: 'UK' },
+      { code: '+61', name: 'Australia' }, { code: '+971', name: 'UAE' }, { code: '+966', name: 'Saudi Arabia' },
+      { code: '+65', name: 'Singapore' }, { code: '+60', name: 'Malaysia' }, { code: '+880', name: 'Bangladesh' },
+      { code: '+977', name: 'Nepal' }, { code: '+94', name: 'Sri Lanka' }, { code: '+92', name: 'Pakistan' },
+      { code: '+86', name: 'China' }, { code: '+81', name: 'Japan' }, { code: '+82', name: 'South Korea' },
+      { code: '+852', name: 'Hong Kong' }, { code: '+49', name: 'Germany' }, { code: '+33', name: 'France' },
+      { code: '+39', name: 'Italy' }, { code: '+34', name: 'Spain' }, { code: '+31', name: 'Netherlands' },
+      { code: '+41', name: 'Switzerland' }, { code: '+46', name: 'Sweden' }, { code: '+7', name: 'Russia' },
+      { code: '+90', name: 'Turkey' }, { code: '+27', name: 'South Africa' }, { code: '+234', name: 'Nigeria' },
+      { code: '+254', name: 'Kenya' }, { code: '+20', name: 'Egypt' }, { code: '+55', name: 'Brazil' },
+      { code: '+52', name: 'Mexico' }, { code: '+64', name: 'New Zealand' }, { code: '+63', name: 'Philippines' },
+      { code: '+66', name: 'Thailand' }, { code: '+84', name: 'Vietnam' }, { code: '+62', name: 'Indonesia' },
+      { code: '+974', name: 'Qatar' }, { code: '+965', name: 'Kuwait' }, { code: '+968', name: 'Oman' },
+      { code: '+973', name: 'Bahrain' }, { code: '+353', name: 'Ireland' }
+    ];
+
+    /* ============================================================
+       1. SHA-256 (pure JS, UTF-8 -> lowercase hex)
+       ============================================================ */
+    var K256 = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+    function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    function sha256Bytes(data) {
+      var H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+      var len = data.length;
+      var total = ((len + 9 + 63) >> 6) << 6;
+      var buf = new Uint8Array(total);
+      buf.set(data);
+      buf[len] = 0x80;
+      var bits = len * 8;
+      var hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
+      buf[total - 8] = (hi >>> 24) & 255; buf[total - 7] = (hi >>> 16) & 255; buf[total - 6] = (hi >>> 8) & 255; buf[total - 5] = hi & 255;
+      buf[total - 4] = (lo >>> 24) & 255; buf[total - 3] = (lo >>> 16) & 255; buf[total - 2] = (lo >>> 8) & 255; buf[total - 1] = lo & 255;
+      var W = new Uint32Array(64);
+      for (var off = 0; off < total; off += 64) {
+        var i;
+        for (i = 0; i < 16; i++) W[i] = ((buf[off + i * 4] << 24) | (buf[off + i * 4 + 1] << 16) | (buf[off + i * 4 + 2] << 8) | buf[off + i * 4 + 3]) >>> 0;
+        for (i = 16; i < 64; i++) {
+          var s0 = (rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3)) >>> 0;
+          var s1 = (rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10)) >>> 0;
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+          var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          var ch = ((e & f) ^ (~e & g)) >>> 0;
+          var t1 = (h + S1 + ch + K256[i] + W[i]) >>> 0;
+          var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+          var t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = new Uint8Array(32);
+      for (var j = 0; j < 8; j++) {
+        out[j * 4] = (H[j] >>> 24) & 255; out[j * 4 + 1] = (H[j] >>> 16) & 255; out[j * 4 + 2] = (H[j] >>> 8) & 255; out[j * 4 + 3] = H[j] & 255;
+      }
+      return out;
+    }
+    function toHex(bytes) {
+      var s = '';
+      for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+      return s;
+    }
+    function sha256Hex(str) { return toHex(sha256Bytes(new TextEncoder().encode(String(str)))); }
+
+    /* ============================================================
+       2. Master Service Agreement clauses (full wording, reference pp. 3-5)
+       ============================================================ */
+    var MSA_CLAUSES = [
+      { n: 1, t: 'Appointment and documents', p: 'The Client appoints the User to provide the services described in the quotation and Scope of Work (SOW) attached to or approved under this Agreement. The MSA contains the general terms. The quotation contains project-specific fees and payment details. The SOW contains project-specific deliverables, platforms, schedule and responsibilities.' },
+      { n: 2, t: 'Services and changes', p: 'The User will perform only the services and deliverables expressly listed in the approved SOW. Any additional work, change in volume, platform, deadline or deliverable must be recorded in a written change request and may involve additional fees or a revised timeline.' },
+      { n: 3, t: 'Client responsibilities', p: 'The Client will provide accurate information, brand assets, access, approvals, feedback and other materials reasonably required to perform the services. The Client is responsible for ensuring it has rights to materials it supplies and for reviewing content, claims, offers and factual information before publication.' },
+      { n: 4, t: 'Fees, taxes and payment', p: 'Fees, currency, instalments, due dates and any applicable taxes will be stated in the approved quotation and invoice. Unless the quotation states otherwise, the proposed payment structure is 50% advance and 50% according to the agreed milestone or billing schedule. Work may be paused for overdue amounts after written notice. Third-party costs and advertising spend are excluded unless expressly included.' },
+      { n: 5, t: 'Revisions and approvals', p: 'The included number of revision rounds will be stated in the SOW. A revision means reasonable changes to an existing direction; a new concept, new brief, additional deliverable or change after approval may be chargeable. Client delays in providing feedback or approvals may shift delivery dates.' },
+      { n: 6, t: 'Timelines and dependencies', p: 'The timeline begins when the agreed start conditions are met, including signature, required advance payment and receipt of necessary materials/access. Dates are estimates where they depend on Client responses, platforms or third parties.' },
+      { n: 7, t: 'Advertising and platform outcomes', p: 'Unless expressly stated in the SOW, ad spend, influencer fees, stock assets, subscriptions, printing, travel, models, locations and production expenses are not included. No specific follower count, reach, leads, sales, ranking or return on ad spend is guaranteed.' },
+      { n: 8, t: 'Intellectual property and portfolio use', p: 'Ownership, licence, transfer timing and any restrictions for final approved deliverables must be specified in the SOW or quotation. Until all undisputed fees are paid, the User may withhold final editable/source files and any agreed transfer or licence. Each party retains ownership of its pre-existing materials. Portfolio display requires the Client\'s written consent or a clearly agreed permission.' },
+      { n: 9, t: 'Confidentiality and data', p: 'Each party will use the other party\'s confidential information only for this engagement and take reasonable steps to protect it. Each party will handle personal data and account access responsibly and only as required for the services and applicable law.' },
+      { n: 10, t: 'Third-party platforms', p: 'The Client understands that social networks, advertising platforms, hosting providers and other third parties control their own services, policies, availability and decisions. The User is not responsible for platform outages, policy changes, account restrictions or decisions outside its reasonable control.' },
+      { n: 11, t: 'Term, suspension and termination', p: 'The engagement term and any minimum commitment will be stated in the quotation/SOW. Either party may terminate for a material breach not remedied within [15] days after written notice. Either party may terminate as otherwise stated in the SOW. The Client must pay for work completed, approved expenses and non-cancellable commitments up to the effective termination date. Any refund or prepaid balance treatment must be stated in the quotation/SOW and comply with applicable law.' },
+      { n: 12, t: 'Liability and indemnity', p: 'The parties should have an Indian lawyer tailor any liability cap, exclusions, indemnities and remedies to the engagement, the parties\' status and applicable law. Do not insert a cap or exclusion without legal review.' },
+      { n: 13, t: 'Notices and dispute resolution', p: 'Formal notices will be sent to the email and postal addresses stated above, or to updated details notified in writing. Governing law, jurisdiction, dispute escalation and any arbitration arrangement must be completed by an Indian lawyer for the parties\' actual circumstances.' },
+      { n: 14, t: 'Entire agreement and order of precedence', p: 'This MSA, the signed quotation, the SOW and any signed change requests form the agreement for the engagement. For project-specific scope or pricing, the latest signed quotation/SOW/change request will prevail over an earlier project document. The MSA governs general legal terms unless the parties expressly amend it in a signed writing.' },
+      { n: 15, t: 'Signatures', p: 'the parties execute this Agreement in the signature blocks below: the User (legal name, authorised signatory and capacity), the Client (legal name, authorised signatory and capacity), two witnesses, and the stamp/seal box where applicable.' }
+    ];
+
+    /* ============================================================
+       3. Field definitions (form is generated from this array)
+       ============================================================ */
+    var DELIVERABLES = [
+      { key: 'Reels', label: 'Short-form videos / reels' },
+      { key: 'Posts', label: 'Static posts / graphics' },
+      { key: 'Carousels', label: 'Carousels' },
+      { key: 'Stories', label: 'Stories' },
+      { key: 'Captions', label: 'Captions / copywriting' },
+      { key: 'Strategy', label: 'Strategy / calendar' },
+      { key: 'Reporting', label: 'Reporting / meetings' },
+      { key: 'Other', label: 'Other' }
+    ];
+
+    var FIELDS = [
+      /* --- MSA: parties --- */
+      { id: 'agreementRef', sec: 'msa', label: 'Agreement reference', type: 'text', required: true, width: 'half', ph: 'e.g. BRX/MSA/2026/001' },
+      { id: 'effectiveDate', sec: 'msa', label: 'Effective date', type: 'date', required: true, width: 'half' },
+      { id: 'providerLegalName', sec: 'msa', label: 'User\'s full legal name', type: 'text', required: true, width: 'half' },
+      { id: 'providerTradingName', sec: 'msa', label: 'Trading / brand name', type: 'text', required: true, width: 'half' },
+      { id: 'providerLegalStatus', sec: 'msa', label: 'Legal status and address', type: 'textarea', rows: 2, required: true, width: 'full' },
+      { id: 'providerSignatoryName', sec: 'msa', label: 'User authorised signatory name', type: 'text', required: true, width: 'half', ph: 'Name of the person signing for the User' },
+      { id: 'providerSignatoryCapacity', sec: 'msa', label: 'User signatory capacity / title', type: 'text', required: true, width: 'half', ph: 'e.g. Proprietor / Director' },
+      { id: 'clientLegalName', sec: 'msa', label: 'Client\'s full legal name / entity', type: 'text', required: true, width: 'half', ph: 'Full legal name of the client' },
+      { id: 'clientAddress', sec: 'msa', label: 'Client address and authorised contact', type: 'textarea', rows: 2, required: true, width: 'half', ph: 'Address and contact person' },
+      { id: 'clientEmail', sec: 'msa', label: 'Client email', type: 'email', required: true, width: 'half', ph: 'name@company.com' },
+      { id: 'clientPhone', sec: 'msa', label: 'Client phone', type: 'phone', required: false, width: 'half', ph: '98765 43210' },
+
+      /* --- Quotation --- */
+      { id: 'quoteNumber', sec: 'quotation', label: 'Quotation number / version', type: 'text', required: true, width: 'third', ph: 'e.g. BRX/Q/2026/001 v1' },
+      { id: 'quoteIssueDate', sec: 'quotation', label: 'Issue date', type: 'date', required: true, width: 'third' },
+      { id: 'quoteValidUntil', sec: 'quotation', label: 'Valid until', type: 'date', required: true, width: 'third' },
+      { id: 'quoteClientName', sec: 'quotation', label: 'Client / company name', type: 'text', required: true, width: 'half' },
+      { id: 'quoteClientContact', sec: 'quotation', label: 'Client contact / email', type: 'text', required: false, width: 'half' },
+      { id: 'projectName', sec: 'quotation', label: 'Project / campaign name', type: 'text', required: true, width: 'half', ph: 'e.g. Instagram growth — Q1' },
+      { id: 'relatedMsaRef', sec: 'quotation', label: 'Related MSA reference', type: 'text', required: false, width: 'half' },
+      { id: 'servicePeriodFrom', sec: 'quotation', label: 'Service period from', type: 'date', required: true, width: 'half' },
+      { id: 'servicePeriodTo', sec: 'quotation', label: 'Service period to', type: 'date', required: true, width: 'half' },
+      { id: 'packagePreset', sec: 'quotation', label: 'Package option', type: 'select', options: [], required: false, width: 'half', hint: 'Choosing a package fills its price, deliverables and process fields below.' },
+      { id: 'packageName', sec: 'quotation', label: 'Selected package', type: 'text', required: true, width: 'full', ph: 'Package description' },
+      { id: 'packageAmount', sec: 'quotation', label: 'Package amount', type: 'number', required: true, width: 'third', min: 0, step: '0.01', ph: '0.00' },
+      { id: 'currency', sec: 'quotation', label: 'Currency', type: 'select', options: ['INR', 'USD'], required: true, width: 'third' },
+      { id: 'taxRate', sec: 'quotation', label: 'Tax / GST rate (%)', type: 'number', required: true, width: 'third', min: 0, max: 100, step: '0.01', def: 18 },
+      { id: 'additionalDesc', sec: 'quotation', label: 'Additional services', type: 'text', required: false, width: 'half', ph: 'Description of add-ons (optional)' },
+      { id: 'additionalAmount', sec: 'quotation', label: 'Additional services amount', type: 'number', required: false, width: 'half', min: 0, step: '0.01', def: 0, ph: '0.00' },
+      { id: 'discountType', sec: 'quotation', label: 'Discount type', type: 'select', options: ['Amount', 'Percentage'], required: false, width: 'third', def: 'Amount' },
+      { id: 'discountAmount', sec: 'quotation', label: 'Discount (amount or %)', type: 'number', required: false, width: 'third', min: 0, step: '0.01', def: 0, ph: '0.00' },
+      { id: 'discountDesc', sec: 'quotation', label: 'Discount reason (if any)', type: 'text', required: false, width: 'third', ph: 'Reason for discount (optional)' },
+      { id: 'advancePercent', sec: 'quotation', label: 'Advance (%)', type: 'number', required: true, width: 'third', min: 0, max: 100, step: '1', def: 50 },
+      { id: 'adSpend', sec: 'quotation', label: 'Ad spend / third-party costs', type: 'select', options: ['Excluded', 'Included', 'As stated in notes'], required: true, width: 'third', def: 'Excluded' },
+      { id: 'adSpendNotes', sec: 'quotation', label: 'Ad spend notes', type: 'text', required: false, width: 'third', ph: 'Optional' },
+      { id: 'paymentMethod', sec: 'quotation', label: 'Payment method / details', type: 'text', required: true, width: 'full', ph: 'e.g. Bank transfer / UPI — invoice details issued by the User' },
+      { id: 'commercialNotes', sec: 'quotation', label: 'Special commercial notes', type: 'textarea', rows: 2, required: false, width: 'full', ph: 'Optional' },
+      { id: 'providerGstin', sec: 'quotation', label: 'User GSTIN (for invoice)', type: 'text', required: false, width: 'half', ph: 'e.g. 22AAAAA0000A1Z5 — leave blank if not registered' },
+      { id: 'invoiceNumber', sec: 'quotation', label: 'Invoice number', type: 'text', required: false, width: 'half', ph: 'e.g. BRX/INV/2026/001' },
+      { id: 'invoiceDate', sec: 'quotation', label: 'Invoice date', type: 'date', required: false, width: 'half' },
+      { id: 'invoiceDueDate', sec: 'quotation', label: 'Invoice due date', type: 'date', required: false, width: 'half' },
+
+      /* --- SOW --- */
+      { id: 'sowNumber', sec: 'sow', label: 'SOW number / version', type: 'text', required: true, width: 'third', ph: 'e.g. BRX/SOW/2026/001 v1' },
+      { id: 'sowStartDate', sec: 'sow', label: 'Start date', type: 'date', required: true, width: 'third' },
+      { id: 'sowEndDate', sec: 'sow', label: 'End date', type: 'date', required: true, width: 'third' },
+      { id: 'sowProject', sec: 'sow', label: 'Client / project', type: 'text', required: true, width: 'half' },
+      { id: 'sowRelatedRefs', sec: 'sow', label: 'Related MSA and quotation', type: 'text', required: false, width: 'half' },
+      { id: 'sowContact', sec: 'sow', label: 'Primary point of contact', type: 'text', required: true, width: 'half', ph: 'Name, role, email / phone' },
+      { id: 'sowPlatforms', sec: 'sow', label: 'Platforms / channels', type: 'text', required: true, width: 'half', ph: 'e.g. Instagram, Facebook, YouTube' },
+      { id: 'sowObjective', sec: 'sow', label: 'Primary objective', type: 'text', required: true, width: 'full', ph: 'e.g. Grow qualified enquiries through consistent short-form content' },
+      { slot: 'deliverables' },
+      { id: 'tlBriefDue', sec: 'sow', label: 'Content plan / brief due', type: 'date', required: false, width: 'half' },
+      { id: 'tlFirstDraft', sec: 'sow', label: 'First draft delivery', type: 'date', required: false, width: 'half' },
+      { id: 'tlFeedbackWindow', sec: 'sow', label: 'Client feedback window', type: 'text', required: false, width: 'half', ph: 'e.g. 3 business days' },
+      { id: 'tlFinalDelivery', sec: 'sow', label: 'Final delivery / publishing dates', type: 'text', required: false, width: 'half', ph: 'e.g. 15 Jan 2027 onwards' },
+      { id: 'tlApprovalChannel', sec: 'sow', label: 'Approval channel', type: 'select', options: ['Email', 'WhatsApp', 'Instagram', 'Facebook', 'TikTok', 'Project tool'], required: true, width: 'half', def: 'WhatsApp' },
+      { id: 'tlApprovalDetails', sec: 'sow', label: 'Approval channel details', type: 'text', required: false, width: 'half', ph: 'e.g. WhatsApp group / email address' },
+      { id: 'sowRevisionRounds', sec: 'sow', label: 'Included revision rounds', type: 'number', required: true, width: 'half', min: 0, step: '1', def: 2 },
+      { id: 'sowExtraRate', sec: 'sow', label: 'Extra revision / out-of-scope rate', type: 'text', required: true, width: 'half', ph: 'e.g. INR 1,500 per extra revision' },
+      { id: 'sowExcluded', sec: 'sow', label: 'Excluded services / costs', type: 'textarea', rows: 2, required: true, width: 'full', ph: 'What is not included' },
+      { id: 'sowClientAssets', sec: 'sow', label: 'Client-provided assets / access', type: 'textarea', rows: 2, required: true, width: 'half', ph: 'Logo, product photos, account access, brand guidelines' },
+      { id: 'sowClientApproval', sec: 'sow', label: 'Client approval responsibility', type: 'textarea', rows: 2, required: true, width: 'half', ph: 'Client reviews claims, offers and facts before publishing' },
+      { id: 'sowAssumptions', sec: 'sow', label: 'Other assumptions', type: 'textarea', rows: 2, required: false, width: 'full', ph: 'Optional' }
+    ];
+
+    DELIVERABLES.forEach(function (d) {
+      FIELDS.push({ id: 'del' + d.key + 'Qty', sec: 'sow', group: 'deliverables', deliverable: d.label, col: 'qty', label: d.label + ' — quantity / format', type: 'text', required: false, width: 'half' });
+      FIELDS.push({ id: 'del' + d.key + 'Notes', sec: 'sow', group: 'deliverables', deliverable: d.label, col: 'notes', label: d.label + ' — platform / notes', type: 'text', required: false, width: 'half' });
+    });
+
+    var SYNC = [
+      ['clientLegalName', 'quoteClientName'],
+      ['clientEmail', 'quoteClientContact'],
+      ['agreementRef', 'relatedMsaRef'],
+      ['projectName', 'sowProject']
+    ];
+
+    /* ============================================================
+       4. Helpers
+       ============================================================ */
+    function $(id) { return document.getElementById(id); }
+    function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
+    function norm(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').toLowerCase(); }
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function fmtDate(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+      if (!m) return String(iso || '—');
+      var d = parseInt(m[3], 10), mo = parseInt(m[2], 10) - 1;
+      if (mo < 0 || mo > 11) return String(iso);
+      return d + ' ' + MONTHS[mo] + ' ' + m[1];
+    }
+    function fmtUtc(iso) {
+      var d = iso ? new Date(iso) : new Date();
+      function p(n) { return n < 10 ? '0' + n : '' + n; }
+      return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds()) + ' UTC';
+    }
+    function fmtBytes(n) { return n < 1024 ? n + ' B' : (n / 1024).toFixed(n < 102400 ? 1 : 0) + ' KB'; }
+    function fmtMoney(n, cur) {
+      var loc = cur === 'INR' ? 'en-IN' : 'en-US';
+      var v = isFinite(n) ? n : 0;
+      try { return cur + ' ' + new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v); }
+      catch (e) { return cur + ' ' + v.toFixed(2); }
+    }
+    function round2(n) { return Math.round((n + 1e-9) * 100) / 100; }
+    function convertCurrencyAmount(n, fromCur, toCur) {
+      if (!isFinite(n) || fromCur === toCur) return n;
+      if (fromCur === 'INR' && toCur === 'USD') return round2(n / FX_INR_PER_USD);
+      if (fromCur === 'USD' && toCur === 'INR') return round2(n * FX_INR_PER_USD);
+      return n;
+    }
+    function fmtAmountInput(n) { var r = round2(n); return r === 0 ? '0' : String(r); }
+    function currencyLabelAmount(n, cur) {
+      try { return cur + ' ' + new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : 'en-US', { maximumFractionDigits: 2 }).format(n); }
+      catch (e) { return cur + ' ' + n; }
+    }
+    function convertRateText(text, fromCur, toCur) {
+      var s = String(text == null ? '' : text);
+      if (!s) return s;
+      var re = new RegExp('\\b' + fromCur + '\\s*([\\d,]+(?:\\.\\d+)?)');
+      return s.replace(re, function (m, amt) {
+        var val = num(amt);
+        return currencyLabelAmount(convertCurrencyAmount(val, fromCur, toCur), toCur);
+      });
+    }
+    function discountDescText(v, t) {
+      var d = String(v && v.discountDesc || '').trim();
+      if (t && t.discountType === 'Percentage' && t.discountInput > 0) return t.discountInput + '%' + (d ? ' — ' + d : '');
+      return d;
+    }
+    function joinPhone(cc, number) {
+      var n = String(number == null ? '' : number).trim();
+      if (!n) return '';
+      if (n.charAt(0) === '+') return n;
+      return (cc || '+91') + ' ' + n;
+    }
+    function splitPhone(full) {
+      var s = String(full == null ? '' : full).trim();
+      if (!s) return { cc: '+91', num: '' };
+      if (s.charAt(0) !== '+') return { cc: '+91', num: s };
+      var best = '';
+      DIAL_CODES.forEach(function (c) { if (s.indexOf(c.code) === 0 && c.code.length > best.length) best = c.code; });
+      if (best) return { cc: best, num: s.slice(best.length).replace(/^[\s-]+/, '') };
+      return { cc: '+91', num: s };
+    }
+    /* Agreement reference serial: BRX/MSA/<year>/001, 002, … — counter kept per year in this browser. */
+    var SERIAL_KEY_PREFIX = 'brandynx:msaSerial:';
+    function msaSerialRead(year) {
+      try { var n = parseInt(localStorage.getItem(SERIAL_KEY_PREFIX + year) || '0', 10); return isFinite(n) && n > 0 ? n : 0; }
+      catch (e) { return 0; }
+    }
+    function msaSerialWrite(year, n) { try { localStorage.setItem(SERIAL_KEY_PREFIX + year, String(n)); } catch (e) {} }
+    function pad3(n) { var s = String(n); while (s.length < 3) s = '0' + s; return s; }
+    function msaRef(year, seq) { return 'BRX/MSA/' + year + '/' + pad3(seq); }
+    function msaNextRef(commit) {
+      var y = new Date().getFullYear();
+      var n = msaSerialRead(y) + 1;
+      if (commit) msaSerialWrite(y, n);
+      return msaRef(y, n);
+    }
+    function numberToWords(n, intl) {
+      var ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      function below100(x) { return x < 20 ? ones[x] : (tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : '')); }
+      function below1000(x) { var s = ''; if (x >= 100) { s += ones[Math.floor(x / 100)] + ' Hundred'; x %= 100; if (x) s += ' '; } if (x) s += below100(x); return s; }
+      n = Math.floor(n);
+      if (n === 0) return 'Zero';
+      var parts = [];
+      if (intl) {
+        var bn = Math.floor(n / 1e9); n %= 1e9;
+        var mn = Math.floor(n / 1e6); n %= 1e6;
+        var th = Math.floor(n / 1000); n %= 1000;
+        if (bn) parts.push(below1000(bn) + ' Billion');
+        if (mn) parts.push(below1000(mn) + ' Million');
+        if (th) parts.push(below1000(th) + ' Thousand');
+        if (n) parts.push(below1000(n));
+      } else {
+        var cr = Math.floor(n / 10000000); n %= 10000000;
+        var lk = Math.floor(n / 100000); n %= 100000;
+        var t2 = Math.floor(n / 1000); n %= 1000;
+        if (cr) parts.push(below1000(cr) + ' Crore');
+        if (lk) parts.push(below100(lk) + ' Lakh');
+        if (t2) parts.push(below100(t2) + ' Thousand');
+        if (n) parts.push(below1000(n));
+      }
+      return parts.join(' ');
+    }
+    function amountInWords(amount, cur) {
+      var whole = Math.floor(amount + 1e-9);
+      var frac = Math.round((amount - whole) * 100);
+      var unit = cur === 'USD' ? 'US Dollars' : (cur === 'INR' ? 'Indian Rupees' : cur);
+      var sub = cur === 'USD' ? 'Cents' : 'Paise';
+      var words = numberToWords(whole, cur !== 'INR') + ' Only';
+      if (frac > 0) return unit + ' ' + numberToWords(whole, cur !== 'INR') + ' and ' + frac + ' ' + sub + ' Only';
+      return unit + ' ' + words;
+    }
+
+    /* ============================================================
+       5. DOM references + field rendering
+       ============================================================ */
+    var els = {};        // field id -> input/select/textarea
+    var phoneCcEls = {}; // field id -> country-code select (type 'phone')
+    var autoSet = {};    // sync target -> last auto-populated value
+    var codeTried = false;
+    var passkey = { ok: false, at: null, method: null, id: null, rawId: null };
+    var signTime = null;
+    var lastOkKey = null;
+    var pdfCache = null; // { snapKey, bytes, filename, pages, hash, at }
+    var genToken = 0;
+    var genTimer = null;
+
+    var accessEl = $('accessCode'), codeBtn = $('codeBtn'), codeNotice = $('codeNotice');
+    var passkeyBtn = $('passkeyBtn'), passkeyHint = $('passkeyHint'), passkeyNotice = $('passkeyNotice');
+    var signatoryNameEl = $('signatoryName'), signatoryCapacityEl = $('signatoryCapacity');
+    var consentAgeEl = $('consentAge'), consentTermsEl = $('consentTerms');
+    var sigPreviewImgEl = $('sigPreviewImg'), sigMetaEl = $('sigMeta'), signNotice = $('signNotice');
+    var sigTabEls = { draw: $('sigTabDraw'), upload: $('sigTabUpload') };
+    var sigPaneEls = { draw: $('sigPaneDraw'), upload: $('sigPaneUpload') };
+    var sigPadEl = $('sigPad'), sigPadClearBtn = $('sigPadClear'), sigFileEl = $('sigFile'), sigFileNotice = $('sigFileNotice');
+    var invoiceBtn = $('invoiceBtn');
+    var downloadBtn = $('downloadBtn'), shareBtn = $('shareBtn'), pdfHint = $('pdfHint'), pdfNotice = $('pdfNotice');
+    var sigMode = 'draw';
+    var sigImage = null; // { dataUrl, w, h, source: 'draw' | 'upload' }
+    var sigRev = 0;
+    var padCtx = null, padInked = false, padDrawing = false, padLast = null;
+    var padCssW = 260, padCssH = 150, padStrokes = []; // strokes kept in normalized 0..1 pad coords so resizing preserves the drawn signature
+    var editCodeEl = $('editCodeInput'), editUnlockBtn = $('editUnlockBtn'), editNotice = $('editNotice');
+    var editUnlocked = false;
+
+    function setNotice(el, msg, kind) {
+      if (!msg) { el.className = 'notice'; el.textContent = ''; return; }
+      el.className = 'notice show ' + (kind || 'info');
+      el.textContent = msg;
+    }
+
+    var effectivePrefill = {};
+    function computeEffectivePrefill() {
+      effectivePrefill = {};
+      Object.keys(PREFILL).forEach(function (k) { effectivePrefill[k] = PREFILL[k]; });
+    }
+
+    function isLocked(id) {
+      return !!LOCKED[id];
+    }
+
+    /* Locked essentials can be unlocked in-session with the edit password. */
+    function setLockedFieldState() {
+      FIELDS.forEach(function (f) {
+        if (!f.id || !isLocked(f.id)) return;
+        var el = els[f.id];
+        if (!el) return;
+        if (editUnlocked) {
+          if (el.tagName === 'SELECT') el.disabled = false; else el.readOnly = false;
+          el.classList.remove('locked');
+          el.removeAttribute('tabindex');
+        } else {
+          if (el.tagName === 'SELECT') el.disabled = true; else el.readOnly = true;
+          el.classList.add('locked');
+          el.tabIndex = -1;
+        }
+      });
+      var badges = document.querySelectorAll('#appView .lock-badge:not(.soft)');
+      for (var i = 0; i < badges.length; i++) {
+        badges[i].textContent = editUnlocked ? 'Unlocked' : 'Locked';
+        badges[i].classList.toggle('unlocked', editUnlocked);
+      }
+    }
+    function tryUnlockEdit() {
+      if (!EDIT_HASH) { setNotice(editNotice, 'Editing locked fields is not enabled for this page.', 'warn'); return; }
+      var code = editCodeEl.value.trim();
+      if (code && sha256Hex(code) === EDIT_HASH) {
+        editUnlocked = true;
+        editCodeEl.value = '';
+        setLockedFieldState();
+        editUnlockBtn.textContent = 'Lock again';
+        setNotice(editNotice, 'Locked fields are now editable in this session. Change the package, price, scope, process or terms as needed, then lock again before signing.', 'ok');
+        renderUi();
+      } else {
+        setNotice(editNotice, 'Incorrect edit password. The locked fields stay read-only.', 'err');
+      }
+    }
+    editUnlockBtn.addEventListener('click', function () {
+      if (editUnlocked) {
+        editUnlocked = false;
+        setLockedFieldState();
+        editUnlockBtn.textContent = 'Unlock editing';
+        setNotice(editNotice, 'Locked fields are read-only again.', 'info');
+        renderUi();
+        return;
+      }
+      tryUnlockEdit();
+    });
+    editCodeEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); tryUnlockEdit(); }
+    });
+
+    /* Package presets: pick one to fill package name, amount, deliverables and process fields. */
+    var PACKAGE_PROCESS_LABELS = {
+      sowPlatforms: 'Platforms / channels',
+      tlFeedbackWindow: 'Client feedback window',
+      tlFinalDelivery: 'Final delivery / publishing dates',
+      sowRevisionRounds: 'Included revision rounds',
+      sowAssumptions: 'Other assumptions'
+    };
+    var PACKAGE_PROCESS_IDS = Object.keys(PACKAGE_PROCESS_LABELS);
+    function isPackageManaged(id) {
+      return /^(packageName|packageAmount|del)/.test(id) || PACKAGE_PROCESS_IDS.indexOf(id) >= 0;
+    }
+    function pkgId(p, i) {
+      return String((p && (p.id || p.name || p.label)) || ('pkg' + i));
+    }
+    function pkgLabel(p, i) {
+      return String((p && (p.label || p.name)) || (p && p.id) || ('Package ' + (i + 1)));
+    }
+    function packageOptions() {
+      var out = [{ value: 'custom', label: 'Custom' }];
+      PACKAGES.forEach(function (p, i) { out.push({ value: pkgId(p, i), label: pkgLabel(p, i) }); });
+      return out;
+    }
+    function packageById(id) {
+      for (var i = 0; i < PACKAGES.length; i++) {
+        if (pkgId(PACKAGES[i], i) === String(id)) return PACKAGES[i];
+      }
+      return null;
+    }
+    function prefillConflicts(p) {
+      var dl = p.deliverables || {}, pf = p.fields || {}, k;
+      for (k in pf) {
+        if (!Object.prototype.hasOwnProperty.call(effectivePrefill, k)) continue;
+        if (String(effectivePrefill[k] == null ? '' : effectivePrefill[k]).trim() !== String(pf[k] == null ? '' : pf[k]).trim()) return true;
+      }
+      for (k in dl) {
+        if (!Object.prototype.hasOwnProperty.call(effectivePrefill, k)) continue;
+        if (String(effectivePrefill[k] == null ? '' : effectivePrefill[k]).trim() !== String(dl[k] == null ? '' : dl[k]).trim()) return true;
+      }
+      return false;
+    }
+    function currentCurrency() { return (els.currency && els.currency.value === 'USD') ? 'USD' : 'INR'; }
+    function presetAmount(p, cur) { return convertCurrencyAmount(num(p && p.amount), 'INR', cur === 'USD' ? 'USD' : 'INR'); }
+    var fxMemo = {};
+    var lastCurrency = null;
+    function handleCurrencyChange() {
+      var cur = currentCurrency();
+      if (lastCurrency === null) { lastCurrency = cur; return; }
+      if (cur === lastCurrency) return;
+      var from = lastCurrency, to = cur;
+      lastCurrency = to;
+      ['packageAmount', 'additionalAmount', 'discountAmount'].forEach(function (id) {
+        var el = els[id];
+        if (!el) return;
+        if (id === 'discountAmount' && els.discountType && els.discountType.value === 'Percentage') return;
+        var raw = String(el.value || '').trim();
+        if (raw === '') return;
+        var memo = fxMemo[id];
+        if (memo && memo.from === to && memo.to === from && memo.converted === raw) {
+          setFieldValue(id, memo.original, true);
+          delete fxMemo[id];
+          return;
+        }
+        var str = fmtAmountInput(convertCurrencyAmount(num(raw), from, to));
+        setFieldValue(id, str, true);
+        fxMemo[id] = { from: from, to: to, original: raw, converted: str };
+      });
+      var rateEl = els.sowExtraRate;
+      if (rateEl) {
+        var rraw = String(rateEl.value || '').trim();
+        if (rraw) {
+          var rmemo = fxMemo.sowExtraRate;
+          if (rmemo && rmemo.from === to && rmemo.to === from && rmemo.converted === rraw) {
+            setFieldValue('sowExtraRate', rmemo.original, true);
+            delete fxMemo.sowExtraRate;
+          } else {
+            var rstr = convertRateText(rraw, from, to);
+            if (rstr !== rraw) {
+              setFieldValue('sowExtraRate', rstr, true);
+              fxMemo.sowExtraRate = { from: from, to: to, original: rraw, converted: rstr };
+            }
+          }
+        }
+      }
+    }
+    function findPresetForPrefill() {
+      var name = norm(effectivePrefill.packageName), amt = num(effectivePrefill.packageAmount);
+      var pcur = effectivePrefill.currency === 'USD' ? 'USD' : 'INR';
+      for (var i = 0; i < PACKAGES.length; i++) {
+        var p = PACKAGES[i];
+        if (norm(p.name) === name && Math.abs(presetAmount(p, pcur) - amt) < 0.005 && !prefillConflicts(p)) return pkgId(p, i);
+      }
+      return 'custom';
+    }
+    function setFieldValue(id, val, force) {
+      var el = els[id];
+      if (!el || ((el.readOnly || el.disabled) && !force)) return;
+      el.value = val == null ? '' : String(val);
+    }
+    function applyPackagePreset(id) {
+      var p = packageById(id);
+      if (!p) return;
+      setFieldValue('packageName', p.name != null ? p.name : '', true);
+      setFieldValue('packageAmount', fmtAmountInput(presetAmount(p, currentCurrency())), true);
+      var dl = p.deliverables || {};
+      DELIVERABLES.forEach(function (d) {
+        ['Qty', 'Notes'].forEach(function (col) {
+          var fid = 'del' + d.key + col;
+          setFieldValue(fid, Object.prototype.hasOwnProperty.call(dl, fid) ? dl[fid] : '', true);
+        });
+      });
+      var pf = p.fields || {};
+      Object.keys(pf).forEach(function (fid) {
+        if (els[fid]) setFieldValue(fid, pf[fid], true);
+      });
+      delete fxMemo.packageAmount;
+      delete fxMemo.sowExtraRate;
+    }
+    function presetMatchesFields(p) {
+      if (norm(els.packageName.value) !== norm(p.name)) return false;
+      if (Math.abs(num(els.packageAmount.value) - presetAmount(p, currentCurrency())) > 0.005) return false;
+      var dl = p.deliverables || {};
+      for (var i = 0; i < DELIVERABLES.length; i++) {
+        var d = DELIVERABLES[i];
+        for (var c = 0; c < 2; c++) {
+          var fid = 'del' + d.key + (c ? 'Notes' : 'Qty');
+          var want = Object.prototype.hasOwnProperty.call(dl, fid) ? String(dl[fid] == null ? '' : dl[fid]).trim() : '';
+          if (String(els[fid] ? els[fid].value : '').trim() !== want) return false;
+        }
+      }
+      var pf = p.fields || {};
+      for (var k in pf) {
+        if (!els[k]) continue;
+        if (String(els[k].value).trim() !== String(pf[k] == null ? '' : pf[k]).trim()) return false;
+      }
+      return true;
+    }
+    function renderPackageInfo() {
+      var box = $('packageInfo');
+      if (!box) return;
+      var p = els.packagePreset && els.packagePreset.value !== 'custom' ? packageById(els.packagePreset.value) : null;
+      if (!p) { box.hidden = true; box.innerHTML = ''; return; }
+      box.innerHTML = '';
+      var title = document.createElement('div');
+      title.className = 'pkg-info-title';
+      title.textContent = 'Package option · ' + pkgLabel(p, PACKAGES.indexOf(p));
+      box.appendChild(title);
+      function row(label, text) {
+        if (!text) return;
+        var r = document.createElement('div'); r.className = 'pkg-info-row';
+        var b = document.createElement('b'); b.textContent = label;
+        var s = document.createElement('span'); s.textContent = text;
+        r.appendChild(b); r.appendChild(s); box.appendChild(r);
+      }
+      var cur = (els.currency && els.currency.value) || 'INR';
+      var amount = presetAmount(p, cur);
+      var rate = num(els.taxRate ? els.taxRate.value : 0);
+      var adv = num(els.advancePercent ? els.advancePercent.value : 0);
+      var tax = amount * rate / 100, total = amount + tax;
+      row('Package', p.name || '—');
+      row('Price', fmtMoney(amount, cur) + ' + ' + rate + '% GST = ' + fmtMoney(total, cur) + ' · ' + adv + '% advance = ' + fmtMoney(total * adv / 100, cur));
+      var dl = p.deliverables || {}, delLines = [];
+      DELIVERABLES.forEach(function (d) {
+        var q = dl['del' + d.key + 'Qty'], n = dl['del' + d.key + 'Notes'];
+        if (q) delLines.push(d.label + ': ' + q + (n ? ' (' + n + ')' : ''));
+      });
+      row('Deliverables', delLines.join('; '));
+      var pf = p.fields || {}, proc = [];
+      PACKAGE_PROCESS_IDS.forEach(function (fid) { if (pf[fid]) proc.push(PACKAGE_PROCESS_LABELS[fid] + ': ' + pf[fid]); });
+      row('Process', proc.join(' · '));
+      box.hidden = false;
+    }
+
+    function buildPhoneControl(f) {
+      var row = document.createElement('div');
+      row.className = 'phone-row';
+      var sel = document.createElement('select');
+      sel.id = 'f_' + f.id + '_cc';
+      sel.setAttribute('aria-label', 'Country code for ' + f.label);
+      DIAL_CODES.forEach(function (c) {
+        var op = document.createElement('option');
+        op.value = c.code; op.textContent = c.code + ' ' + c.name;
+        sel.appendChild(op);
+      });
+      sel.value = '+91';
+      var el = document.createElement('input');
+      el.type = 'tel';
+      el.inputMode = 'tel';
+      el.autocomplete = 'tel';
+      if (f.ph) el.placeholder = f.ph;
+      el.id = 'f_' + f.id;
+      el.dataset.field = f.id;
+      if (f.required) el.setAttribute('aria-required', 'true');
+      row.appendChild(sel);
+      row.appendChild(el);
+      els[f.id] = el;
+      phoneCcEls[f.id] = sel;
+      var locked = isLocked(f.id);
+      if (locked) {
+        el.readOnly = true; sel.disabled = true;
+        el.classList.add('locked'); sel.classList.add('locked');
+        el.tabIndex = -1; sel.tabIndex = -1;
+      }
+      if (Object.prototype.hasOwnProperty.call(effectivePrefill, f.id)) {
+        var parts = splitPhone(effectivePrefill[f.id]);
+        var known = DIAL_CODES.some(function (c) { return c.code === parts.cc; });
+        sel.value = known ? parts.cc : '+91';
+        el.value = parts.num;
+      }
+      sel.addEventListener('change', function () { onFieldChange(f.id); });
+      el.addEventListener('input', function () { onFieldChange(f.id); });
+      el.addEventListener('change', function () { onFieldChange(f.id); });
+      return row;
+    }
+
+    function buildControl(f) {
+      if (f.type === 'phone') return buildPhoneControl(f);
+      var el;
+      if (f.type === 'textarea') {
+        el = document.createElement('textarea');
+        el.rows = f.rows || 2;
+      } else if (f.type === 'select') {
+        el = document.createElement('select');
+        var opts = f.id === 'packagePreset'
+          ? packageOptions()
+          : f.options.map(function (o) { return { value: o, label: o }; });
+        for (var i = 0; i < opts.length; i++) {
+          var op = document.createElement('option');
+          op.value = opts[i].value; op.textContent = opts[i].label;
+          el.appendChild(op);
+        }
+      } else {
+        el = document.createElement('input');
+        el.type = f.type || 'text';
+        if (f.type === 'number') { el.inputMode = 'decimal'; el.step = f.step || 'any'; if (f.min != null) el.min = String(f.min); if (f.max != null) el.max = String(f.max); }
+        if (f.type === 'email') { el.autocomplete = 'email'; el.inputMode = 'email'; }
+        if (f.ph) el.placeholder = f.ph;
+      }
+      el.id = 'f_' + f.id;
+      el.dataset.field = f.id;
+      if (f.required) el.setAttribute('aria-required', 'true');
+      if (f.type === 'textarea' && f.ph) el.placeholder = f.ph;
+      if (f.group === 'deliverables') el.setAttribute('aria-label', f.label);
+
+      var locked = isLocked(f.id);
+      if (locked) {
+        el.value = effectivePrefill[f.id] == null ? '' : String(effectivePrefill[f.id]);
+        if (el.tagName === 'SELECT') el.disabled = true; else el.readOnly = true;
+        el.classList.add('locked');
+        el.tabIndex = -1;
+      } else if (Object.prototype.hasOwnProperty.call(effectivePrefill, f.id)) {
+        el.value = effectivePrefill[f.id] == null ? '' : String(effectivePrefill[f.id]);
+      } else if (f.def !== undefined) {
+        el.value = String(f.def);
+      }
+      els[f.id] = el;
+      el.addEventListener('input', function () { onFieldChange(f.id); });
+      el.addEventListener('change', function () { onFieldChange(f.id); });
+      return el;
+    }
+
+    function renderField(f) {
+      var wrap = document.createElement('div');
+      wrap.className = 'field w-' + (f.width || 'half');
+      var lab = document.createElement('label');
+      lab.htmlFor = 'f_' + f.id;
+      lab.appendChild(document.createTextNode(f.label));
+      if (f.required) { var r = document.createElement('span'); r.className = 'req'; r.textContent = '*'; lab.appendChild(r); }
+      if (isLocked(f.id)) {
+        var b = document.createElement('span'); b.className = 'lock-badge'; b.textContent = 'Locked'; lab.appendChild(b);
+      } else if (Object.prototype.hasOwnProperty.call(effectivePrefill, f.id)) {
+        var b2 = document.createElement('span'); b2.className = 'lock-badge soft'; b2.textContent = 'Prefilled · editable'; lab.appendChild(b2);
+      }
+      wrap.appendChild(lab);
+      wrap.appendChild(buildControl(f));
+      if (f.hint) { var hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = f.hint; wrap.appendChild(hint); }
+      if (f.id === 'clientAddress') {
+        var tools = document.createElement('div');
+        tools.className = 'addr-tools';
+        var gb = document.createElement('button');
+        gb.type = 'button'; gb.className = 'btn btn-secondary btn-compact'; gb.id = 'geoBtn'; gb.textContent = 'Use current location';
+        var gh = document.createElement('span');
+        gh.className = 'hint'; gh.textContent = 'Gets your device location when tapped, looks up the address and adds the GPS pin. Edit it if needed.';
+        tools.appendChild(gb); tools.appendChild(gh);
+        var gn = document.createElement('div');
+        gn.id = 'geoNotice'; gn.className = 'notice'; gn.setAttribute('role', 'status');
+        wrap.appendChild(tools);
+        wrap.appendChild(gn);
+        gb.addEventListener('click', useCurrentLocation);
+      }
+      return wrap;
+    }
+
+    function reverseGeocode(lat, lon) {
+      var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=' + encodeURIComponent(lat.toFixed(6)) + '&lon=' + encodeURIComponent(lon.toFixed(6));
+      return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('lookup failed');
+        return r.json();
+      }).then(function (j) {
+        if (!j) return '';
+        if (j.display_name) return String(j.display_name);
+        var a = j.address || {}, parts = [];
+        ['house_number', 'road', 'neighbourhood', 'suburb', 'city', 'town', 'village', 'district', 'state', 'postcode', 'country'].forEach(function (k) { if (a[k]) parts.push(a[k]); });
+        return parts.join(', ');
+      });
+    }
+    function useCurrentLocation() {
+      var geoBtn = $('geoBtn'), geoNotice = $('geoNotice'), addrEl = els.clientAddress;
+      if (!addrEl || !geoBtn) return;
+      if (!navigator.geolocation) { setNotice(geoNotice, 'Location is not available in this browser. Please type the address.', 'warn'); return; }
+      geoBtn.disabled = true;
+      setNotice(geoNotice, 'Getting your current location…', 'info');
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lon = pos.coords.longitude;
+        var pin = 'GPS pin: ' + lat.toFixed(6) + ', ' + lon.toFixed(6);
+        var maps = 'https://www.google.com/maps?q=' + lat.toFixed(6) + ',' + lon.toFixed(6);
+        setNotice(geoNotice, 'Location found — looking up the address…', 'info');
+        var fill = function (addressText, msg, kind) {
+          var line = addressText ? addressText + ' (' + pin + ')' : 'Current location — ' + pin + ' — ' + maps;
+          var wasLocked = addrEl.readOnly || addrEl.disabled;
+          if (wasLocked) { addrEl.readOnly = false; addrEl.disabled = false; }
+          addrEl.value = line;
+          if (wasLocked) { addrEl.readOnly = true; addrEl.disabled = true; }
+          geoBtn.disabled = false;
+          setNotice(geoNotice, msg, kind);
+          onFieldChange('clientAddress');
+        };
+        reverseGeocode(lat, lon).then(function (addr) {
+          if (addr) fill(addr, 'Address filled from your current location. You can edit it before signing.', 'ok');
+          else fill('', 'Address lookup returned no result — the GPS pin and a map link were filled instead.', 'info');
+        }).catch(function () {
+          fill('', 'Address lookup is unavailable right now — the GPS pin and a map link were filled instead.', 'info');
+        });
+      }, function (err) {
+        geoBtn.disabled = false;
+        var msg = 'Could not get your location. Please type the address.';
+        if (err && err.code === 1) msg = 'Location permission was denied. Allow location access for this page or type the address manually.';
+        else if (err && err.code === 2) msg = 'Your location is currently unavailable. Try again or type the address manually.';
+        else if (err && err.code === 3) msg = 'The location request timed out. Try again or type the address manually.';
+        setNotice(geoNotice, msg, 'warn');
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }
+
+    function buildDeliverablesBlock() {
+      var block = document.createElement('div');
+      block.className = 'field w-full';
+      block.id = 'deliverablesBlock';
+      var lab = document.createElement('div');
+      lab.className = 'subhead';
+      lab.textContent = 'A · Deliverables';
+      block.appendChild(lab);
+      var tbl = document.createElement('div');
+      tbl.className = 'deliv';
+      var head = document.createElement('div');
+      head.className = 'deliv-row head';
+      ['Deliverable', 'Quantity / format', 'Platform / notes'].forEach(function (t) {
+        var c = document.createElement('div'); c.textContent = t; head.appendChild(c);
+      });
+      tbl.appendChild(head);
+      DELIVERABLES.forEach(function (d) {
+        var row = document.createElement('div');
+        row.className = 'deliv-row';
+        var name = document.createElement('div');
+        name.className = 'dname'; name.textContent = d.label;
+        row.appendChild(name);
+        [['Qty', 'Quantity / format'], ['Notes', 'Platform / notes']].forEach(function (pair) {
+          var cell = document.createElement('div');
+          var cl = document.createElement('div'); cl.className = 'deliv-cell-lab'; cl.textContent = pair[1];
+          cell.appendChild(cl);
+          var f = FIELDS.filter(function (x) { return x.id === 'del' + d.key + pair[0]; })[0];
+          cell.appendChild(buildControl(f));
+          row.appendChild(cell);
+        });
+        tbl.appendChild(row);
+      });
+      block.appendChild(tbl);
+      return block;
+    }
+
+    function renderSections() {
+      var delivBlock = null;
+      ['msa', 'quotation', 'sow'].forEach(function (sec) {
+        var host = $('fields-' + sec);
+        FIELDS.filter(function (f) { return f.sec === sec; }).forEach(function (f) {
+          if (f.id === 'packagePreset' && !PACKAGES.length) return;
+          if (f.slot === 'deliverables') {
+            if (!delivBlock) delivBlock = buildDeliverablesBlock();
+            host.appendChild(delivBlock);
+          } else {
+            host.appendChild(renderField(f));
+          }
+        });
+      });
+    }
+
+    function renderLegal() {
+      var doc = $('legalDoc');
+      var head = document.createElement('div');
+      head.className = 'doc-meta';
+      head.textContent = 'MASTER SERVICE AGREEMENT · FULL TERMS';
+      doc.appendChild(head);
+      MSA_CLAUSES.forEach(function (c) {
+        var h = document.createElement('h4'); h.textContent = c.n + '. ' + c.t;
+        var p = document.createElement('p'); p.textContent = c.p;
+        doc.appendChild(h); doc.appendChild(p);
+      });
+      $('legalCount').textContent = '(' + MSA_CLAUSES.length + ' clauses)';
+    }
+
+    /* ============================================================
+       6. State evaluation
+       ============================================================ */
+    function values() {
+      var v = {};
+      for (var i = 0; i < FIELDS.length; i++) {
+        var f = FIELDS[i];
+        if (f.slot) continue;
+        var el = els[f.id];
+        v[f.id] = el ? String(el.value || '').trim() : '';
+      }
+      v.signatoryName = signatoryNameEl.value.trim();
+      v.signatoryCapacity = signatoryCapacityEl.value.trim();
+      if (els.clientPhone) v.clientPhone = joinPhone(phoneCcEls.clientPhone ? phoneCcEls.clientPhone.value : '+91', els.clientPhone.value);
+      return v;
+    }
+
+    function computeTotals(v) {
+      var pkg = num(v.packageAmount);
+      var additional = Math.max(0, num(v.additionalAmount));
+      var discType = v.discountType === 'Percentage' ? 'Percentage' : 'Amount';
+      var discInput = Math.max(0, num(v.discountAmount));
+      var gross = pkg + additional;
+      var discount;
+      if (discType === 'Percentage') discount = round2(gross * Math.min(100, discInput) / 100);
+      else discount = round2(discInput);
+      var rate = Math.max(0, num(v.taxRate));
+      var base = gross - discount;
+      var subtotal = Math.max(0, base);
+      var tax = subtotal * rate / 100;
+      var total = subtotal + tax;
+      var advPct = Math.min(100, Math.max(0, num(v.advancePercent)));
+      var advance = total * advPct / 100;
+      return {
+        currency: v.currency || 'INR', pkg: pkg, additional: additional, gross: gross,
+        discountType: discType, discountInput: discInput, discount: discount,
+        subtotal: subtotal, taxRate: rate, tax: tax, total: total,
+        advancePercent: advPct, advance: advance, balance: total - advance,
+        discountExceeds: discType === 'Percentage' ? discInput > 100 : discount > gross + 1e-9
+      };
+    }
+
+    function evaluate() {
+      var v = values();
+      var t = computeTotals(v);
+
+      var missing = FIELDS.filter(function (f) { return !f.slot && f.required && !(v[f.id] || ''); });
+      var emailOk = EMAIL_RE.test(v.clientEmail || '');
+      var pkgOk = t.pkg > 0;
+      var discountOk = !t.discountExceeds;
+      var detailsOk = missing.length === 0 && emailOk && pkgOk && discountOk;
+
+      var codeOk = !!ACCESS_HASH && sha256Hex(accessEl.value.trim()) === ACCESS_HASH;
+      var passkeyOk = passkey.ok;
+      var consentOk = consentAgeEl.checked && consentTermsEl.checked;
+      var imageSigOk = !!sigImage && !!sigImage.dataUrl;
+      var sigOk = imageSigOk;
+      var capacityOk = v.signatoryCapacity !== '';
+      var m1 = detailsOk;
+      var m2 = codeOk && passkeyOk;
+      var m3 = consentOk && sigOk && capacityOk;
+      var allOk = m1 && m2 && m3;
+
+      return {
+        v: v, t: t, missing: missing, emailOk: emailOk, pkgOk: pkgOk, discountOk: discountOk,
+        detailsOk: detailsOk, codeOk: codeOk, passkeyOk: passkeyOk, consentOk: consentOk,
+        sigOk: sigOk, sigMode: sigMode, capacityOk: capacityOk, m1: m1, m2: m2, m3: m3, allOk: allOk
+      };
+    }
+
+    function applySync(changedId) {
+      SYNC.forEach(function (pair) {
+        if (pair[0] !== changedId) return;
+        var src = els[pair[0]], tgt = els[pair[1]];
+        if (!src || !tgt || tgt.readOnly || tgt.disabled) return;
+        if (tgt.value === '' || autoSet[pair[1]] === tgt.value) {
+          tgt.value = src.value;
+          autoSet[pair[1]] = tgt.value;
+        }
+      });
+      if (changedId === 'agreementRef' || changedId === 'quoteNumber') {
+        var refTgt = els.sowRelatedRefs;
+        if (refTgt && !refTgt.readOnly && !refTgt.disabled && (refTgt.value === '' || autoSet.sowRelatedRefs === refTgt.value)) {
+          refTgt.value = [els.agreementRef.value.trim(), els.quoteNumber.value.trim()].filter(Boolean).join(' / ');
+          autoSet.sowRelatedRefs = refTgt.value;
+        }
+      }
+    }
+
+    /* ============================================================
+       7. UI rendering
+       ============================================================ */
+    function setMilestone(idx, done, subText, dotEl, subEl, itemEl) {
+      itemEl.classList.toggle('done', !!done);
+      dotEl.textContent = done ? '✓' : String(idx);
+      subEl.textContent = subText;
+    }
+
+    function renderUi() {
+      var s = evaluate();
+      var t = s.t;
+      var v = s.v;
+
+      /* totals */
+      var cur = t.currency;
+      $('tPkg').textContent = fmtMoney(t.pkg, cur);
+      $('tAdd').textContent = fmtMoney(t.additional, cur);
+      $('tDisc').textContent = (t.discount > 0 ? '-' : '') + fmtMoney(t.discount, cur) + (t.discountType === 'Percentage' && t.discountInput > 0 ? ' (' + t.discountInput + '%)' : '');
+      $('tSub').textContent = fmtMoney(t.subtotal, cur);
+      $('tRate').textContent = String(t.taxRate);
+      $('tTax').textContent = fmtMoney(t.tax, cur);
+      $('tTotal').textContent = fmtMoney(t.total, cur);
+      $('tAdvPct').textContent = String(t.advancePercent);
+      $('tAdv').textContent = fmtMoney(t.advance, cur);
+      $('tBal').textContent = fmtMoney(t.balance, cur);
+      if (t.discountExceeds) setNotice($('totalNotice'), t.discountType === 'Percentage' ? 'Discount percentage cannot exceed 100%.' : 'Discount cannot exceed package + additional services.', 'warn');
+      else if (!s.pkgOk) setNotice($('totalNotice'), 'Package amount must be above 0 for the quotation to be valid.', 'warn');
+      else setNotice($('totalNotice'), '', '');
+
+      /* access code notice */
+      if (!accessEl.value.trim()) { setNotice(codeNotice, '', ''); }
+      else if (s.codeOk) { setNotice(codeNotice, 'Access code verified.', 'ok'); }
+      else if (codeTried) { setNotice(codeNotice, 'Incorrect access code. Check the code in your invitation and try again.', 'err'); }
+      else { setNotice(codeNotice, '', ''); }
+
+      /* passkey hint */
+      if (!s.codeOk) passkeyHint.textContent = 'Verify the access code first.';
+      else if (!s.passkeyOk) passkeyHint.textContent = 'Access code verified. Continue with your device passkey.';
+      else passkeyHint.textContent = 'Device verified at ' + fmtUtc(passkey.at).slice(11);
+
+      /* milestones */
+      var m1Sub;
+      if (s.missing.length) m1Sub = s.missing.length + ' required field' + (s.missing.length > 1 ? 's' : '') + ' still to complete';
+      else if (!s.emailOk) m1Sub = 'Enter a valid client email';
+      else if (!s.pkgOk) m1Sub = 'Package amount must be above 0';
+      else if (!s.discountOk) m1Sub = t.discountType === 'Percentage' ? 'Discount percentage cannot exceed 100%' : 'Discount exceeds the subtotal';
+      else m1Sub = 'All required details complete';
+      setMilestone(1, s.m1, m1Sub, $('ms1Dot'), $('ms1Sub'), $('ms1'));
+      setMilestone(2, s.m2, 'Access code ' + (s.codeOk ? 'verified' : 'pending') + ' · Passkey ' + (s.passkeyOk ? 'verified' : 'pending'), $('ms2Dot'), $('ms2Sub'), $('ms2'));
+      setMilestone(3, s.m3, 'Consent ' + (s.consentOk ? 'given' : 'pending') + ' · Signature ' + (s.sigOk ? 'added' : 'pending'), $('ms3Dot'), $('ms3Sub'), $('ms3'));
+
+      var done = (s.m1 ? 1 : 0) + (s.m2 ? 1 : 0) + (s.m3 ? 1 : 0);
+      $('progressBar').style.width = (done / 3 * 100) + '%';
+      $('progressText').textContent = done + ' of 3 signing milestones complete';
+      $('overallPill').textContent = done + ' of 3';
+      $('overallPill').classList.toggle('ok', done === 3);
+
+      /* section pills */
+      $('pill-msa').textContent = s.missing.filter(function (f) { return f.sec === 'msa'; }).length === 0 && s.emailOk ? 'Complete' : 'Details';
+      $('pill-quotation').textContent = s.missing.filter(function (f) { return f.sec === 'quotation'; }).length === 0 && s.pkgOk && s.discountOk ? 'Complete' : 'Details';
+      $('pill-sow').textContent = s.missing.filter(function (f) { return f.sec === 'sow'; }).length === 0 ? 'Complete' : 'Details';
+      ['pill-msa', 'pill-quotation', 'pill-sow'].forEach(function (id) { $(id).classList.toggle('ok', $(id).textContent === 'Complete'); });
+      $('pill-sign').textContent = s.m3 ? 'Complete' : 'Awaiting';
+      $('pill-sign').classList.toggle('ok', s.m3);
+
+      /* signature preview */
+      setNotice(signNotice, '', '');
+      if (sigImage) {
+        if (sigPreviewImgEl.getAttribute('src') !== sigImage.dataUrl) sigPreviewImgEl.src = sigImage.dataUrl;
+        sigPreviewImgEl.hidden = false;
+        sigMetaEl.textContent = (sigImage.source === 'draw' ? 'Hand-drawn signature' : 'Uploaded signature image') + ' — will be embedded in the PDF signature blocks.';
+        sigMetaEl.className = 'sig-preview-meta ok';
+      } else {
+        sigPreviewImgEl.hidden = true;
+        sigMetaEl.textContent = sigMode === 'draw' ? 'Draw your signature in the pad above to sign.' : 'Upload a photo or scan of your signature to sign.';
+        sigMetaEl.className = 'sig-preview-meta';
+      }
+
+      renderPackageInfo();
+
+      /* sign time + PDF lifecycle: any change to the signed content starts a fresh signing timestamp */
+      var okKey = JSON.stringify({ v: s.v, t: s.t, pk: passkey.at, pm: passkey.method, sm: sigMode, sr: sigRev });
+      if (!s.allOk) {
+        signTime = null; lastOkKey = null;
+        if (pdfCache) { pdfCache = null; genToken++; }
+      } else if (!signTime || okKey !== lastOkKey) {
+        signTime = new Date().toISOString();
+        lastOkKey = okKey;
+      }
+
+      downloadBtn.disabled = !s.allOk;
+      shareBtn.disabled = !s.allOk;
+      invoiceBtn.disabled = !s.allOk;
+      updatePdfHint(s);
+
+      if (s.allOk) schedulePdf();
+      return s;
+    }
+
+    function updatePdfHint(s) {
+      var s2 = s || evaluate();
+      if (!s2.allOk) { pdfHint.textContent = 'Available once all three milestones are complete.'; return; }
+      if (pdfCache) {
+        pdfHint.textContent = 'Ready · ' + pdfCache.pages + ' pages · ' + fmtBytes(pdfCache.bytes.length) + ' · generated ' + fmtUtc(pdfCache.at).slice(11);
+      } else {
+        pdfHint.textContent = 'Preparing the PDF…';
+      }
+    }
+
+    function onFieldChange(id) {
+      if (id === 'currency') handleCurrencyChange();
+      if (id === 'packagePreset') {
+        applyPackagePreset(els.packagePreset ? els.packagePreset.value : '');
+      } else if (id && els.packagePreset && els.packagePreset.value !== 'custom' && isPackageManaged(id)) {
+        var active = packageById(els.packagePreset.value);
+        if (!active || !presetMatchesFields(active)) els.packagePreset.value = 'custom';
+      }
+      applySync(id);
+      renderUi();
+    }
+
+    /* ============================================================
+       8. Access code + passkey
+       ============================================================ */
+    codeBtn.addEventListener('click', function () {
+      codeTried = true;
+      renderUi();
+      if (evaluate().codeOk) passkeyHint.textContent = 'Access code verified. Continue with your device passkey.';
+    });
+    accessEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); codeBtn.click(); }
+    });
+    accessEl.addEventListener('input', function () {
+      if (codeTried && !evaluate().codeOk) { /* keep showing error */ }
+      onFieldChange('accessCode');
+    });
+
+    function randomBytes(n) {
+      var b = new Uint8Array(n);
+      crypto.getRandomValues(b);
+      return b;
+    }
+    function fixedUserId() {
+      return sha256Bytes(new TextEncoder().encode('brandynx-sign:client:' + location.origin)).slice(0, 16);
+    }
+
+    /* Minimal CBOR decoder — enough for the WebAuthn attestationObject {fmt, attStmt, authData}. */
+    function cborDecode(bytes) {
+      var pos = 0;
+      function decode() {
+        var b = bytes[pos++];
+        var major = b >> 5, ai = b & 31, val = 0, i;
+        if (ai < 24) val = ai;
+        else if (ai === 24) val = bytes[pos++];
+        else if (ai === 25) { val = (bytes[pos] << 8) | bytes[pos + 1]; pos += 2; }
+        else if (ai === 26) { val = ((bytes[pos] << 24) >>> 0) + (bytes[pos + 1] << 16) + (bytes[pos + 2] << 8) + bytes[pos + 3]; pos += 4; }
+        else if (ai === 27) { val = 0; for (i = 0; i < 8; i++) val = val * 256 + bytes[pos++]; }
+        switch (major) {
+          case 0: return val;
+          case 1: return -1 - val;
+          case 2: { var out = bytes.slice(pos, pos + val); pos += val; return out; }
+          case 3: { var str = new TextDecoder().decode(bytes.slice(pos, pos + val)); pos += val; return str; }
+          case 4: { var arr = []; for (i = 0; i < val; i++) arr.push(decode()); return arr; }
+          case 5: { var map = {}; for (i = 0; i < val; i++) { var k = decode(); map[k] = decode(); } return map; }
+          case 7: if (ai === 20) return false; if (ai === 21) return true; if (ai === 22) return null; return undefined;
+        }
+        return undefined;
+      }
+      return decode();
+    }
+
+    function passkeyErrorMessage(err) {
+      var name = err && err.name, msg = err && err.message;
+      if (msg === 'UV_NOT_SET') return 'Your device did not confirm user verification (Face ID / fingerprint / screen lock). Enable device security and try again.';
+      if (name === 'NotAllowedError' || name === 'AbortError') return 'The passkey prompt was cancelled or timed out, or no passkey is available on this device. Please try again.';
+      if (name === 'InvalidStateError') return 'A passkey already exists on this device. Please try verifying again.';
+      if (name === 'SecurityError') return 'Passkeys cannot be used on this address. Open the page over HTTPS (or localhost) in Chrome or Safari.';
+      if (name === 'ConstraintError' || name === 'NotSupportedError') return 'This device or browser does not support a compatible platform passkey. Try Chrome on Android or Safari on iPhone.';
+      return 'Passkey verification failed' + (name ? ' (' + name + ')' : '') + '. Please try again.';
+    }
+
+    passkeyBtn.addEventListener('click', async function () {
+      setNotice(passkeyNotice, '', '');
+      if (!evaluate().codeOk) {
+        setNotice(passkeyNotice, 'Verify the access code first, then continue with your device passkey.', 'warn');
+        passkeyHint.textContent = 'Verify the access code first.';
+        accessEl.focus();
+        return;
+      }
+      if (!window.isSecureContext || !('PublicKeyCredential' in window) || !navigator.credentials) {
+        setNotice(passkeyNotice, 'Passkeys require a secure HTTPS page and a supported browser. Open this link in Chrome or Safari rather than an in-app browser.', 'warn');
+        return;
+      }
+      passkeyBtn.disabled = true;
+      passkeyBtn.classList.add('busy');
+      passkeyBtn.textContent = 'Waiting for your device…';
+      setNotice(passkeyNotice, 'Follow the prompt on your device (Face ID, fingerprint or screen lock).', 'info');
+
+      var v = values();
+      var userName = v.clientEmail && EMAIL_RE.test(v.clientEmail) ? v.clientEmail : 'client@signing.local';
+      var displayName = v.clientLegalName || v.signatoryName || 'Client';
+
+      var wasOk = passkey.ok;
+      function checkFlags(flags) { if (!(flags & 0x04)) throw new Error('UV_NOT_SET'); }
+      try {
+        var verified = false, method = null, credId = null, rawId = null;
+        if (passkey.rawId) {
+          /* re-verify with the credential created in this session */
+          var again = await navigator.credentials.get({
+            publicKey: { challenge: randomBytes(32), allowCredentials: [{ type: 'public-key', id: passkey.rawId }], userVerification: 'required', timeout: 60000 }
+          });
+          checkFlags(new Uint8Array(again.response.authenticatorData)[32]);
+          verified = true; method = 'assertion'; credId = again.id; rawId = again.rawId;
+        } else {
+          try {
+            var cred = await navigator.credentials.create({
+              publicKey: {
+                challenge: randomBytes(32),
+                rp: { name: 'Brandynx Sign' },
+                user: { id: fixedUserId(), name: userName, displayName: displayName },
+                pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+                authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'required', requireResidentKey: true, userVerification: 'required' },
+                timeout: 60000,
+                attestation: 'none'
+              }
+            });
+            var att = cborDecode(new Uint8Array(cred.response.attestationObject));
+            checkFlags(att.authData[32]);
+            verified = true; method = 'registered'; credId = cred.id; rawId = cred.rawId;
+          } catch (err) {
+            if (err && err.name === 'InvalidStateError') {
+              /* passkey already registered on this device in an earlier visit → assert it */
+              var assertion = await navigator.credentials.get({
+                publicKey: { challenge: randomBytes(32), allowCredentials: [], userVerification: 'required', timeout: 60000 }
+              });
+              checkFlags(new Uint8Array(assertion.response.authenticatorData)[32]);
+              verified = true; method = 'assertion'; credId = assertion.id; rawId = assertion.rawId;
+            } else {
+              throw err;
+            }
+          }
+        }
+        if (!verified) throw new Error('UV_NOT_SET');
+        passkey = { ok: true, at: new Date().toISOString(), method: method, id: credId, rawId: rawId };
+        setNotice(passkeyNotice, 'Identity verified on this device. The passkey credential is kept in memory for this session only.', 'ok');
+      } catch (err) {
+        if (!wasOk) passkey = { ok: false, at: null, method: null, id: null, rawId: null };
+        setNotice(passkeyNotice, passkeyErrorMessage(err), 'err');
+      } finally {
+        passkeyBtn.disabled = false;
+        passkeyBtn.classList.remove('busy');
+        passkeyBtn.textContent = evaluate().passkeyOk ? 'Passkey verified ✓' : 'Verify with passkey';
+        renderUi();
+      }
+    });
+
+    [signatoryNameEl, signatoryCapacityEl, consentAgeEl, consentTermsEl].forEach(function (el) {
+      el.addEventListener('input', function () { onFieldChange(); });
+      el.addEventListener('change', function () { onFieldChange(); });
+    });
+
+    /* ---- signature: drawn on the pad or uploaded photo ---- */
+    function setSigMode(mode) {
+      if (mode !== 'draw' && mode !== 'upload') return;
+      var changed = sigMode !== mode;
+      if (changed && sigImage && sigImage.source !== mode) { sigImage = null; sigRev++; }
+      sigMode = mode;
+      Object.keys(sigTabEls).forEach(function (k) {
+        var on = k === mode;
+        sigTabEls[k].classList.toggle('active', on);
+        sigTabEls[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        sigPaneEls[k].hidden = !on;
+      });
+      if (mode === 'draw') {
+        if (changed) clearSigPad();
+        initSigPad();
+      }
+      onFieldChange();
+    }
+
+    function cropToDataUrl(canvas, sx, sy, sw, sh, maxW, maxH) {
+      var scale = Math.min(1, maxW / sw, maxH / sh);
+      var out = document.createElement('canvas');
+      out.width = Math.max(1, Math.round(sw * scale));
+      out.height = Math.max(1, Math.round(sh * scale));
+      var ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
+      return { dataUrl: out.toDataURL('image/png'), w: out.width, h: out.height };
+    }
+
+    function initSigPad() {
+      if (!sigPadEl) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var cw = Math.max(sigPadEl.clientWidth || 0, 260);
+      var ch = 150;
+      var prevW = sigPadEl.width, prevH = sigPadEl.height;
+      sigPadEl.width = Math.round(cw * dpr);
+      sigPadEl.height = Math.round(ch * dpr);
+      padCssW = cw; padCssH = ch;
+      padCtx = sigPadEl.getContext('2d');
+      padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      padCtx.lineWidth = 2.4;
+      padCtx.lineCap = 'round';
+      padCtx.lineJoin = 'round';
+      padCtx.strokeStyle = '#14110e';
+      padCtx.fillStyle = '#14110e';
+      if (prevW !== sigPadEl.width || prevH !== sigPadEl.height) {
+        padDrawing = false;
+        padLast = null;
+        if (!padStrokes.length) padInked = false;
+        else redrawPad();
+      }
+    }
+
+    function redrawPad() {
+      if (!padCtx) return;
+      padCtx.save();
+      padCtx.setTransform(1, 0, 0, 1, 0, 0);
+      padCtx.clearRect(0, 0, sigPadEl.width, sigPadEl.height);
+      padCtx.restore();
+      padCtx.lineWidth = 2.4;
+      padCtx.lineCap = 'round';
+      padCtx.lineJoin = 'round';
+      padCtx.strokeStyle = '#14110e';
+      padCtx.fillStyle = '#14110e';
+      padStrokes.forEach(function (st) {
+        if (!st.length) return;
+        if (st.length === 1) {
+          padCtx.beginPath();
+          padCtx.arc(st[0].ux * padCssW, st[0].uy * padCssH, 1.2, 0, Math.PI * 2);
+          padCtx.fill();
+          return;
+        }
+        padCtx.beginPath();
+        padCtx.moveTo(st[0].ux * padCssW, st[0].uy * padCssH);
+        for (var i = 1; i < st.length; i++) padCtx.lineTo(st[i].ux * padCssW, st[i].uy * padCssH);
+        padCtx.stroke();
+      });
+    }
+
+    function padPos(ev) {
+      var r = sigPadEl.getBoundingClientRect();
+      var ux = r.width ? (ev.clientX - r.left) / r.width : 0;
+      var uy = r.height ? (ev.clientY - r.top) / r.height : 0;
+      return { x: ux * padCssW, y: uy * padCssH, ux: ux, uy: uy };
+    }
+
+    function exportPadImage() {
+      var w = sigPadEl.width, h = sigPadEl.height;
+      var data = padCtx.getImageData(0, 0, w, h).data;
+      var minX = w, minY = h, maxX = -1, maxY = -1;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX) return null;
+      var pad = 8;
+      minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+      maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+      var res = cropToDataUrl(sigPadEl, minX, minY, maxX - minX + 1, maxY - minY + 1, 560, 240);
+      res.source = 'draw';
+      return res;
+    }
+
+    function endPadStroke() {
+      if (!padDrawing) return;
+      padDrawing = false;
+      padLast = null;
+      if (!padInked) return;
+      var img = exportPadImage();
+      if (img) {
+        sigImage = img;
+        sigRev++;
+        renderUi();
+      }
+    }
+
+    function clearSigPad() {
+      padInked = false;
+      padDrawing = false;
+      padLast = null;
+      padStrokes = [];
+      if (padCtx) {
+        padCtx.save();
+        padCtx.setTransform(1, 0, 0, 1, 0, 0);
+        padCtx.clearRect(0, 0, sigPadEl.width, sigPadEl.height);
+        padCtx.restore();
+      }
+      if (sigImage && sigImage.source === 'draw') {
+        sigImage = null;
+        sigRev++;
+        renderUi();
+      }
+    }
+
+    if (sigPadEl) {
+      sigPadEl.addEventListener('pointerdown', function (ev) {
+        if (!padCtx) return;
+        ev.preventDefault();
+        try { sigPadEl.setPointerCapture(ev.pointerId); } catch (e) {}
+        var p = padPos(ev);
+        padDrawing = true; padInked = true; padLast = p;
+        padStrokes.push([{ ux: p.ux, uy: p.uy }]);
+        padCtx.beginPath();
+        padCtx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+        padCtx.fill();
+      });
+      sigPadEl.addEventListener('pointermove', function (ev) {
+        if (!padDrawing || !padCtx) return;
+        ev.preventDefault();
+        var p = padPos(ev);
+        padCtx.beginPath();
+        padCtx.moveTo(padLast.x, padLast.y);
+        padCtx.lineTo(p.x, p.y);
+        padCtx.stroke();
+        padLast = p;
+        var cur = padStrokes[padStrokes.length - 1];
+        if (cur) cur.push({ ux: p.ux, uy: p.uy });
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (name) {
+        sigPadEl.addEventListener(name, endPadStroke);
+      });
+      sigPadClearBtn.addEventListener('click', clearSigPad);
+    }
+
+    window.addEventListener('resize', function () {
+      if (sigMode === 'draw' && sigPaneEls.draw && !sigPaneEls.draw.hidden) initSigPad();
+    });
+
+    function processUploadedImage(img) {
+      var maxDim = 900;
+      var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      var scale = Math.min(1, maxDim / Math.max(iw, ih));
+      var w = Math.max(1, Math.round(iw * scale)), h = Math.max(1, Math.round(ih * scale));
+      var work = document.createElement('canvas');
+      work.width = w; work.height = h;
+      var ctx = work.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      var id = ctx.getImageData(0, 0, w, h);
+      var d = id.data;
+      // photo/scan of ink on paper -> keep only dark strokes as solid ink, drop paper/background
+      var minX = w, minY = h, maxX = -1, maxY = -1;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var i = (y * w + x) * 4;
+          var oa = d[i + 3] / 255;
+          var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          lum = 255 - (255 - lum) * oa; // composite over white so transparent pixels count as paper
+          var a = lum >= 228 ? 0 : Math.min(255, Math.round((228 - lum) * 3.2));
+          if (a <= 0) {
+            d[i + 3] = 0;
+          } else {
+            d[i] = 20; d[i + 1] = 17; d[i + 2] = 14; d[i + 3] = a;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX) return null;
+      ctx.putImageData(id, 0, 0);
+      var margin = 6;
+      minX = Math.max(0, minX - margin); minY = Math.max(0, minY - margin);
+      maxX = Math.min(w - 1, maxX + margin); maxY = Math.min(h - 1, maxY + margin);
+      var res = cropToDataUrl(work, minX, minY, maxX - minX + 1, maxY - minY + 1, 560, 240);
+      res.source = 'upload';
+      return res;
+    }
+
+    if (sigFileEl) {
+      sigFileEl.addEventListener('change', function () {
+        setNotice(sigFileNotice, '', '');
+        var file = sigFileEl.files && sigFileEl.files[0];
+        if (!file) return;
+        if (!/^image\//.test(file.type)) {
+          setNotice(sigFileNotice, 'Please choose a PNG, JPG or WebP image of your signature.', 'err');
+          sigFileEl.value = '';
+          return;
+        }
+        if (file.size > 12 * 1024 * 1024) {
+          setNotice(sigFileNotice, 'That image is larger than 12 MB. Please choose a smaller photo or scan.', 'err');
+          sigFileEl.value = '';
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var res = processUploadedImage(img);
+              if (!res) {
+                setNotice(sigFileNotice, 'No signature ink was detected in that image. Use a clear photo or scan of dark ink on light paper.', 'warn');
+                return;
+              }
+              sigImage = res;
+              sigRev++;
+              setNotice(sigFileNotice, 'Signature image processed in your browser (background removed) and ready to embed.', 'ok');
+              renderUi();
+            } catch (err) {
+              setNotice(sigFileNotice, 'Could not process that image: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+            }
+          };
+          img.onerror = function () {
+            setNotice(sigFileNotice, 'That file could not be read as an image.', 'err');
+          };
+          img.src = reader.result;
+        };
+        reader.onerror = function () {
+          setNotice(sigFileNotice, 'Could not read that file.', 'err');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    Object.keys(sigTabEls).forEach(function (k) {
+      if (sigTabEls[k]) sigTabEls[k].addEventListener('click', function () { setSigMode(k); });
+    });
+
+    /* ============================================================
+       9. PDF generation (pdf-lib, all local)
+       ============================================================ */
+    function snapshotKey(s) {
+      return JSON.stringify({ v: s.v, t: s.t, signTime: signTime, pk: passkey.at, pm: passkey.method, sm: sigMode, sr: sigRev });
+    }
+
+    function dataUrlToBytes(dataUrl) {
+      var m = /^data:image\/(png|jpe?g);base64,([\s\S]+)$/i.exec(String(dataUrl || ''));
+      if (!m) return null;
+      var bin = atob(m[2]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return { mime: m[1].toLowerCase(), bytes: bytes };
+    }
+
+    async function generateAgreementPdf(snap) {
+      var PDFLib = window.PDFLib;
+      if (!PDFLib) throw new Error('PDF engine not loaded');
+      var PDFDocument = PDFLib.PDFDocument, StandardFonts = PDFLib.StandardFonts, rgb = PDFLib.rgb;
+      var doc = await PDFDocument.create();
+      var W = 595.28, H = 841.89, M = 48, CW = W - M * 2;
+      var v = snap.v, t = snap.t;
+
+      /* User = the service side (provider) in this two-party agreement. */
+      var userLegal = String(v.providerLegalName || '');
+      var userTrading = String(v.providerTradingName || '');
+      var userStatus = String(v.providerLegalStatus || '');
+      var userSignName = String(v.providerSignatoryName || '');
+      var userSignCap = String(v.providerSignatoryCapacity || '');
+      var brandShort = userTrading || userLegal || 'User';
+      var brandSafe = String(brandShort).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30) || 'User';
+      function brandUpper() { return String(brandShort || 'User').toUpperCase(); }
+
+      var nowDate = new Date(snap.signTime);
+      doc.setTitle(brandShort + ' Agreement ' + (v.agreementRef || '') + ' — ' + (v.clientLegalName || 'Client'));
+      doc.setAuthor(userLegal || brandShort);
+      doc.setSubject('Master Service Agreement, Client Quotation and Scope of Work');
+      doc.setKeywords([brandShort, 'Master Service Agreement', 'Quotation', 'Scope of Work', 'Agreement']);
+      doc.setProducer('Brandynx Sign');
+      doc.setCreator('Brandynx Sign');
+      doc.setCreationDate(nowDate);
+      doc.setModificationDate(nowDate);
+
+      async function embedDataUrl(dataUrl) {
+        var d = dataUrlToBytes(dataUrl);
+        if (!d) return null;
+        try {
+          return /jpe?g/.test(d.mime) ? await doc.embedJpg(d.bytes) : await doc.embedPng(d.bytes);
+        } catch (e) { return null; }
+      }
+      var clientSigImg = snap.sigImage ? await embedDataUrl(snap.sigImage.dataUrl) : null;
+      var sigMethodLabel = snap.sigMode === 'upload' ? 'Uploaded signature image' : 'Hand-drawn signature';
+      var providerSigImg = await embedDataUrl(PROVIDER.signImage);
+      var providerStampImg = await embedDataUrl(PROVIDER.stamp);
+      var providerSigned = !!providerSigImg;
+      var providerDate = PROVIDER.signDate ? fmtDate(PROVIDER.signDate) : fmtDate(snap.signTime.slice(0, 10));
+      var providerCert = providerSigned ? ('Signed for the User · ' + brandShort + ' · ' + providerDate) : null;
+      var clientCert = 'Digitally signed by ' + v.signatoryName + (v.clientEmail ? ' <' + v.clientEmail + '>' : '') + ' · ' + fmtUtc(snap.signTime) + ' · Access code + WebAuthn passkey (user verification) · ' + sigMethodLabel;
+      var clientDate = fmtDate(snap.signTime.slice(0, 10));
+
+      var F = {
+        body: await doc.embedFont(StandardFonts.Helvetica),
+        bold: await doc.embedFont(StandardFonts.HelveticaBold),
+        serif: await doc.embedFont(StandardFonts.TimesRoman),
+        mono: await doc.embedFont(StandardFonts.Courier),
+        monoBold: await doc.embedFont(StandardFonts.CourierBold)
+      };
+      var CS = {};
+      Object.keys(F).forEach(function (k) { CS[k] = new Set(F[k].getCharacterSet()); });
+      function clean(str, fontKey) {
+        var set = CS[fontKey || 'body'];
+        var s = String(str == null ? '' : str), out = '';
+        for (var i = 0; i < s.length; i++) {
+          var ch = s[i];
+          var cp = s.codePointAt(i);
+          if (cp > 0xFFFF) { i++; out += '?'; continue; }
+          if (cp === 10) { out += '\n'; continue; }
+          if (cp === 9 || cp === 13) { out += ' '; continue; }
+          out += set.has(cp) ? ch : '?';
+        }
+        return out;
+      }
+
+      var C = {
+        ink: rgb(0.129, 0.114, 0.098),
+        brown: rgb(0.286, 0.231, 0.188),
+        muted: rgb(0.51, 0.463, 0.416),
+        gold: rgb(0.706, 0.545, 0.357),
+        line: rgb(0.91, 0.875, 0.83),
+        cream: rgb(0.957, 0.933, 0.898),
+        green: rgb(0.157, 0.451, 0.302),
+        soft: rgb(0.965, 0.945, 0.92)
+      };
+
+      var pages = [];          // { page, section }
+      var page = null, top = 0, section = '';
+      var cur = v.currency || 'INR';
+
+      function wrap(text, font, size, maxW) {
+        var out = [];
+        var paras = String(text).split('\n');
+        for (var pi = 0; pi < paras.length; pi++) {
+          var words = paras[pi].split(/\s+/).filter(Boolean);
+          if (!words.length) { out.push(''); continue; }
+          var line = '';
+          for (var wi = 0; wi < words.length; wi++) {
+            var w = words[wi];
+            var cand = line ? line + ' ' + w : w;
+            if (font.widthOfTextAtSize(cand, size) <= maxW) { line = cand; continue; }
+            if (line) { out.push(line); line = ''; }
+            while (font.widthOfTextAtSize(w, size) > maxW && w.length > 1) {
+              var i = 1;
+              while (i < w.length && font.widthOfTextAtSize(w.slice(0, i + 1), size) <= maxW) i++;
+              out.push(w.slice(0, i));
+              w = w.slice(i);
+            }
+            line = w;
+          }
+          if (line) out.push(line);
+        }
+        return out.length ? out : [''];
+      }
+
+      function drawHeader(p) {
+        var braw = clean(brandUpper(), 'bold');
+        var bsz = Math.min(11, 11 * 260 / Math.max(1, F.bold.widthOfTextAtSize(braw, 11)));
+        p.drawText(braw, { x: M, y: H - 36, size: bsz, font: F.bold, color: C.ink });
+        var bw = F.bold.widthOfTextAtSize(braw, bsz);
+        p.drawText('.', { x: M + bw + 0.5, y: H - 36, size: 11, font: F.bold, color: C.gold });
+        var tag = clean(PROVIDER.tagline || '', 'body');
+        if (tag) p.drawText(tag, { x: W - M - F.body.widthOfTextAtSize(tag, 7), y: H - 34.5, size: 7, font: F.body, color: C.muted });
+        p.drawLine({ start: { x: M, y: H - 45 }, end: { x: W - M, y: H - 45 }, thickness: 0.7, color: C.line });
+      }
+
+      function newPage(sec) {
+        var p = doc.addPage([W, H]);
+        section = sec; page = p; top = 62;
+        drawHeader(p);
+        pages.push({ page: p, section: sec });
+        return p;
+      }
+
+      function ensure(h) {
+        if (!page || top + h > H - 62) newPage(section);
+      }
+
+      /* wrapped paragraph starting at current cursor; draws `str` with font key */
+      function write(str, opts) {
+        opts = opts || {};
+        var size = opts.size || 9.4;
+        var fontKey = opts.font || 'body';
+        var f = F[fontKey];
+        var x = opts.x != null ? opts.x : M;
+        var maxW = opts.w != null ? opts.w : CW;
+        var lh = opts.lh || 1.42;
+        var color = C[opts.color || 'ink'];
+        var lines = wrap(clean(str, fontKey), f, size, maxW);
+        for (var i = 0; i < lines.length; i++) {
+          ensure(size * lh + 2);
+          page.drawText(lines[i], { x: x, y: H - top - size, size: size, font: f, color: color });
+          top += size * lh;
+        }
+        top += opts.after || 0;
+        return lines.length;
+      }
+
+      function writeOne(str, x, yTop, opts) {
+        opts = opts || {};
+        var size = opts.size || 9;
+        var fontKey = opts.font || 'body';
+        page.drawText(clean(str, fontKey), { x: x, y: H - yTop - size, size: size, font: F[fontKey], color: C[opts.color || 'ink'] });
+      }
+
+      function sectionBanner(label, title, intro) {
+        ensure(96);
+        write(label, { size: 8, font: 'bold', color: 'gold', after: 2 });
+        write(title, { size: 21, font: 'serif', color: 'ink', lh: 1.22, after: 3 });
+        if (intro) write(intro, { size: 8.8, color: 'muted', lh: 1.5, after: 4 });
+        ensure(12);
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.8, color: C.line });
+        top += 14;
+      }
+
+      function h3(text) {
+        ensure(28);
+        top += 4;
+        write(text, { size: 11.5, font: 'serif', color: 'brown', lh: 1.3, after: 3 });
+      }
+
+      /* key-value rows: [label, value, opts?] */
+      function kvList(rows, opts) {
+        opts = opts || {};
+        var lw = opts.labelWidth || 168;
+        for (var r = 0; r < rows.length; r++) {
+          var lab = rows[r][0], val = rows[r][1], o = rows[r][2] || {};
+          var valFontKey = o.font || 'body';
+          var valSize = o.size || 9.4;
+          var valText = (val == null || String(val).trim() === '') ? '—' : String(val);
+          var valLines = wrap(clean(valText, valFontKey), F[valFontKey], valSize, CW - lw - 4);
+          var rowH = Math.max(valLines.length * (valSize * 1.38), 12) + 11;
+          ensure(rowH);
+          writeOne(lab, M, top + (valSize - 8), { size: 8, font: 'bold', color: 'muted' });
+          var yy = top;
+          for (var li = 0; li < valLines.length; li++) {
+            page.drawText(valLines[li], { x: M + lw, y: H - yy - valSize, size: valSize, font: F[valFontKey], color: C.ink });
+            yy += valSize * 1.38;
+          }
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 4 }, end: { x: W - M, y: H - top + 4 }, thickness: 0.4, color: C.line });
+        }
+        top += 8;
+      }
+
+      function clause(n, title, para) {
+        ensure(40);
+        top += 5;
+        write(n + '. ' + title, { size: 10, font: 'bold', color: 'ink', lh: 1.3, after: 2 });
+        write(para, { size: 9.3, color: 'ink', lh: 1.44, after: 3 });
+      }
+
+      function moneyTable(rows) {
+        var colItem = M, colDesc = M + 118, colAmt = W - M;
+        var descW = colAmt - colDesc - 108;
+        ensure(26);
+        writeOne('Item', colItem, top, { size: 7.5, font: 'bold', color: 'muted' });
+        writeOne('Description / quantity', colDesc, top, { size: 7.5, font: 'bold', color: 'muted' });
+        var amtHead = 'Amount (' + cur + ')';
+        page.drawText(clean(amtHead), { x: colAmt - F.bold.widthOfTextAtSize(amtHead, 7.5), y: H - top - 7.5, size: 7.5, font: F.bold, color: C.muted });
+        top += 13;
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.5, color: C.line });
+        top += 6;
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var fontKey = row.strong ? 'bold' : 'body';
+          var size = row.strong ? 10 : 9.3;
+          var descLines = wrap(clean(row.desc || '—', 'body'), F.body, 9.2, descW);
+          var rowH = Math.max(descLines.length * 12.6, 13) + 8;
+          ensure(rowH);
+          var isTotal = row.total;
+          if (isTotal) {
+            page.drawRectangle({ x: M - 6, y: H - top - rowH + 2, width: CW + 12, height: rowH - 2, color: C.soft });
+          }
+          writeOne(row.item, colItem, top, { size: size, font: fontKey, color: 'ink' });
+          var yy = top;
+          for (var li = 0; li < descLines.length; li++) {
+            page.drawText(descLines[li], { x: colDesc, y: H - yy - 9.2, size: 9.2, font: F.body, color: C.muted });
+            yy += 12.6;
+          }
+          var amt = clean(row.amount, fontKey);
+          page.drawText(amt, { x: colAmt - F[fontKey].widthOfTextAtSize(amt, size + (isTotal ? 1 : 0)), y: H - top - size, size: size + (isTotal ? 1 : 0), font: F[fontKey], color: C.ink });
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 3 }, end: { x: W - M, y: H - top + 3 }, thickness: 0.4, color: C.line });
+          top += 2;
+        }
+        top += 8;
+      }
+
+      /* ---- page footers (drawn once per page, after total count is known) ---- */
+      function footerFor(p, index, total) {
+        p.drawLine({ start: { x: M, y: 44 }, end: { x: W - M, y: 44 }, thickness: 0.6, color: C.line });
+        var left = clean(brandUpper() + '  ·  ' + pages[index].section, 'body');
+        p.drawText(left, { x: M, y: 31, size: 7, font: F.body, color: C.muted });
+        var refTxt = clean(v.agreementRef || '', 'body');
+        if (refTxt) p.drawText(refTxt, { x: W / 2 - F.body.widthOfTextAtSize(refTxt, 7) / 2, y: 31, size: 7, font: F.body, color: C.muted });
+        var pg = 'Page ' + (index + 1) + ' of ' + total;
+        p.drawText(pg, { x: W - M - F.body.widthOfTextAtSize(pg, 7.5), y: 31, size: 7.5, font: F.body, color: C.muted });
+      }
+
+      /* ---------- signature block helper ---------- */
+      function sigBlock(o) {
+        var padX = 14, innerX = M + padX, valX = M + 170;
+        var valW = CW - 170 - padX;
+        // measure
+        var lines = 0;
+        var measured = o.rows.map(function (r) { var ls = wrap(clean(r[1] || '—', 'body'), F.body, 9.4, valW); lines += Math.max(ls.length, 1); return ls; });
+        var certLines = o.cert ? wrap(clean(o.cert, 'body'), F.body, 6.8, CW - padX * 2).slice(0, 2) : [];
+        var sigDw = 0, sigDh = 0;
+        if (o.sigImage) { var ssc = Math.min(200 / o.sigImage.width, 56 / o.sigImage.height); sigDw = o.sigImage.width * ssc; sigDh = o.sigImage.height * ssc; }
+        var blockH = 30 + lines * 13.5 + o.rows.length * 6 + 74 + (sigDh > 40 ? sigDh - 40 : 0) + (certLines.length ? certLines.length * 9 + 5 : 0);
+        ensure(blockH + 6);
+        var by = H - top - blockH;
+        page.drawRectangle({ x: M, y: by, width: CW, height: blockH, borderColor: C.line, borderWidth: 0.8, color: C.soft });
+        // heading
+        page.drawRectangle({ x: M, y: by + blockH - 3, width: CW, height: 3, color: o.signed ? C.green : C.gold });
+        page.drawText(clean(o.heading, 'bold'), { x: innerX, y: H - top - 20, size: 9.5, font: F.bold, color: C.brown });
+        if (o.tag) {
+          var tag = clean(o.tag, 'bold');
+          page.drawText(tag, { x: W - M - padX - F.bold.widthOfTextAtSize(tag, 7.5), y: H - top - 19.5, size: 7.5, font: F.bold, color: o.signed ? C.green : C.gold });
+        }
+        var yy = top + 30;
+        for (var r = 0; r < o.rows.length; r++) {
+          page.drawText(clean(o.rows[r][0], 'bold'), { x: innerX, y: H - yy - 7.5, size: 7.5, font: F.bold, color: C.muted });
+          var ls = measured[r];
+          for (var li = 0; li < ls.length; li++) {
+            page.drawText(ls[li], { x: valX, y: H - yy - 9.4, size: 9.4, font: F.body, color: C.ink });
+            yy += 13.5;
+          }
+          yy += 6;
+        }
+        // signature row
+        yy += 8;
+        page.drawText('Signature / date', { x: innerX, y: H - yy - 7.5, size: 7.5, font: F.bold, color: C.muted });
+        if (o.sigImage) {
+          var dw = sigDw, dh = sigDh;
+          page.drawImage(o.sigImage, { x: valX, y: H - yy - 24 - dh + 1, width: dw, height: dh });
+          var sw2 = Math.min(Math.max(dw + 8, 120), 210);
+          page.drawLine({ start: { x: valX, y: H - yy - 25 }, end: { x: valX + sw2, y: H - yy - 25 }, thickness: 0.7, color: C.ink });
+          writeOne('Date: ' + o.date, valX + 225, yy + 4, { size: 9, color: 'ink' });
+        } else {
+          page.drawLine({ start: { x: valX, y: H - yy - 18 }, end: { x: valX + 190, y: H - yy - 18 }, thickness: 0.7, color: C.muted });
+          page.drawText('Date:', { x: valX + 220, y: H - yy, size: 9, font: F.body, color: C.muted });
+          page.drawLine({ start: { x: valX + 252, y: H - yy - 4 }, end: { x: valX + 330, y: H - yy - 4 }, thickness: 0.7, color: C.muted });
+        }
+        if (certLines.length) {
+          for (var cli = 0; cli < certLines.length; cli++) {
+            page.drawText(certLines[cli], { x: innerX, y: by + 5 + (certLines.length - 1 - cli) * 9, size: 6.8, font: F.body, color: C.muted });
+          }
+        }
+        top += blockH + 12;
+      }
+
+      /* ======================= COVER ======================= */
+      (function cover() {
+        newPage('Client Documentation System');
+        top = 112;
+        write('CLIENT DOCUMENTATION SYSTEM', { size: 8.5, font: 'bold', color: 'gold', after: 12 });
+        var covBrand = clean(brandUpper(), 'bold');
+        var covSize = Math.min(40, 40 * (CW - 16) / Math.max(1, F.bold.widthOfTextAtSize(covBrand, 40)));
+        var covY = H - top - 38 + (40 - covSize) * 0.72;
+        page.drawText(covBrand, { x: M - 1, y: covY, size: covSize, font: F.bold, color: C.ink });
+        var bw = F.bold.widthOfTextAtSize(covBrand, covSize);
+        page.drawText('.', { x: M + bw + 1, y: covY, size: covSize, font: F.bold, color: C.gold });
+        top += 56;
+        write('Master Service Agreement, Client Quotation & Scope of Work', { size: 17, font: 'serif', color: 'brown', lh: 1.3, after: 6 });
+        write('A reusable framework for client agreements, quotations, scopes of work and payment records — completed and electronically signed for this engagement.', { size: 9.8, color: 'muted', lh: 1.55, after: 8 });
+        ensure(12);
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: M + 72, y: H - top }, thickness: 2, color: C.gold });
+        top += 24;
+        kvList([
+          ['Agreement reference', v.agreementRef],
+          ['Effective date', fmtDate(v.effectiveDate)],
+          ['Client', v.clientLegalName],
+          ['Client email', v.clientEmail],
+          ['User', userLegal + (userTrading ? ' (trading as ' + userTrading + ')' : '')],
+          ['Executed on (UTC)', fmtUtc(snap.signTime)],
+          ['Document status', providerSigned ? 'Electronically signed by the Client and the User — countersigned and stamped' : 'Electronically signed by the Client — pending User countersignature and stamp']
+        ], { labelWidth: 152 });
+
+        top += 6;
+        var items = [
+          ['01', 'Master Service Agreement — parties, 15 clauses, signatures, witnesses and stamp'],
+          ['02', 'Client Quotation — package, pricing, payment schedule and acceptance'],
+          ['03', 'Scope of Work — deliverables, timeline, revisions and sign-off'],
+          ['04', 'Invoice & Payment Record (appendix) — billing record and internal checklist'],
+          ['A', 'Audit Record — execution timestamp, verification method, consent and document hash']
+        ];
+        var boxH = 22 + items.length * 15.5 + 8;
+        ensure(boxH + 10);
+        var by = H - top - boxH;
+        page.drawRectangle({ x: M, y: by, width: CW, height: boxH, color: C.cream, borderColor: C.line, borderWidth: 0.8 });
+        var ly = top + 17;
+        page.drawText('DOCUMENTS IN THIS PACK', { x: M + 16, y: H - ly, size: 7.5, font: F.bold, color: C.gold });
+        ly += 16;
+        for (var i = 0; i < items.length; i++) {
+          page.drawText(items[i][0], { x: M + 16, y: H - ly, size: 8, font: F.bold, color: C.brown });
+          page.drawText(clean(items[i][1], 'body'), { x: M + 42, y: H - ly, size: 8.3, font: F.body, color: C.ink });
+          ly += 15.5;
+        }
+        top += boxH + 12;
+        write('Generated by Brandynx Sign. Identity checks were completed in the Client\'s browser; ' + (providerSigned ? 'the User signature and stamp are applied on the signature pages.' : 'the User countersigns and stamps the returned copy.'), { size: 7.8, color: 'muted', lh: 1.5, after: 0 });
+      })();
+
+      /* ======================= 01 MSA ======================= */
+      newPage('Master Service Agreement');
+      sectionBanner('01 | MASTER SERVICE AGREEMENT', 'Master Service Agreement', 'Reusable template — completed once for the contracting parties, then read together with the separate quotation and Scope of Work for this client engagement.');
+      h3('Parties');
+      kvList([
+        ['Agreement reference', v.agreementRef],
+        ['Effective date', fmtDate(v.effectiveDate)],
+        ['User\'s full legal name', userLegal],
+        ['Trading / brand name', userTrading || '—'],
+        ['Legal status and address', userStatus],
+        ['Client\'s full legal name / entity', v.clientLegalName],
+        ['Client address and authorised contact', v.clientAddress],
+        ['Client email', v.clientEmail],
+        ['Client phone', v.clientPhone || '—']
+      ]);
+      h3('Terms');
+      MSA_CLAUSES.forEach(function (c) { clause(c.n, c.t, c.p); });
+
+      /* ======================= SIGNATURES ======================= */
+      newPage('Master Service Agreement');
+      sectionBanner('15 | SIGNATURES', 'Signatures', 'By signing below, the parties agree to the Master Service Agreement, the Client Quotation and the Scope of Work. ' + (providerSigned ? 'The User has countersigned and stamped the returned copy.' : 'The User countersigns and stamps the returned copy.'));
+      sigBlock({
+        heading: 'For the User',
+        tag: providerSigned ? 'SIGNED — USER' : 'PENDING USER SIGNATURE',
+        signed: providerSigned,
+        rows: [
+          ['Legal name', userLegal],
+          ['Authorised signatory name and capacity', userSignName + (userSignCap ? ', ' + userSignCap : '')]
+        ],
+        signature: null, sigImage: providerSigImg, date: providerSigned ? providerDate : null, cert: providerCert
+      });
+      sigBlock({
+        heading: 'For the Client',
+        tag: 'SIGNED ELECTRONICALLY',
+        signed: true,
+        rows: [
+          ['Legal name', v.clientLegalName],
+          ['Authorised signatory name and capacity', v.signatoryName + ', ' + v.signatoryCapacity]
+        ],
+        sigImage: clientSigImg, date: clientDate, cert: clientCert
+      });
+
+      /* witnesses */
+      ensure(80);
+      h3('Witnesses');
+      var wW = (CW - 20) / 2;
+      for (var wi = 0; wi < 2; wi++) {
+        var wx = M + wi * (wW + 20);
+        writeOne('Witness ' + (wi + 1) + ' — name / signature', wx, top, { size: 7.8, font: 'bold', color: 'muted' });
+        page.drawLine({ start: { x: wx, y: H - top - 30 }, end: { x: wx + wW, y: H - top - 30 }, thickness: 0.7, color: C.ink });
+        writeOne('Name', wx, top + 36, { size: 7.5, font: 'bold', color: 'muted' });
+        page.drawLine({ start: { x: wx + 38, y: H - top - 41 }, end: { x: wx + wW * 0.62, y: H - top - 41 }, thickness: 0.5, color: C.line });
+        writeOne('Date', wx + wW * 0.68, top + 36, { size: 7.5, font: 'bold', color: 'muted' });
+        page.drawLine({ start: { x: wx + wW * 0.68 + 30, y: H - top - 41 }, end: { x: wx + wW, y: H - top - 41 }, thickness: 0.5, color: C.line });
+      }
+      top += 62;
+
+      /* stamp / seal box */
+      ensure(120);
+      writeOne('Stamp / seal (if applicable)', M, top, { size: 7.8, font: 'bold', color: 'muted' });
+      top += 12;
+      var sbW = 176, sbH = 68;
+      if (providerStampImg) {
+        var stAsp = providerStampImg.width / providerStampImg.height;
+        sbW = Math.round(Math.min(176, Math.max(104, 92 * stAsp)));
+        sbH = 96;
+      }
+      ensure(sbH + 8);
+      var stampNoteTxt;
+      if (providerStampImg) {
+        page.drawRectangle({ x: M, y: H - top - sbH, width: sbW, height: sbH, color: rgb(1, 1, 1), borderColor: C.line, borderWidth: 0.8 });
+        var stScale = Math.min((sbW - 12) / providerStampImg.width, (sbH - 12) / providerStampImg.height);
+        var stW = providerStampImg.width * stScale, stH = providerStampImg.height * stScale;
+        page.drawImage(providerStampImg, { x: M + (sbW - stW) / 2, y: H - top - sbH + (sbH - stH) / 2, width: stW, height: stH });
+        stampNoteTxt = '(User stamp / seal — affixed by ' + brandShort + '.)';
+      } else {
+        page.drawRectangle({ x: M, y: H - top - sbH, width: sbW, height: sbH, borderColor: C.gold, borderWidth: 1, borderDashArray: [4, 3] });
+        var st1 = 'OFFICIAL STAMP / SEAL';
+        var st2 = 'Affix stamp here';
+        page.drawText(st1, { x: M + sbW / 2 - F.bold.widthOfTextAtSize(st1, 7.5) / 2, y: H - top - 22, size: 7.5, font: F.bold, color: C.gold });
+        page.drawText(st2, { x: M + sbW / 2 - F.body.widthOfTextAtSize(st2, 8.5) / 2, y: H - top - sbH / 2 - 4, size: 8.5, font: F.body, color: C.muted });
+        stampNoteTxt = '(For the User, if applicable.)';
+      }
+      var stampNoteLines = wrap(clean(stampNoteTxt, 'body'), F.body, 7.6, CW - sbW - 20);
+      for (var snl = 0; snl < stampNoteLines.length; snl++) {
+        page.drawText(stampNoteLines[snl], { x: M + sbW + 16, y: H - top - 22 - snl * 10.6, size: 7.6, font: F.body, color: C.muted });
+      }
+      top += sbH + 10;
+
+      /* ======================= 02 QUOTATION ======================= */
+      newPage('Client Quotation');
+      sectionBanner('02 | CLIENT QUOTATION', 'Client Quotation', 'Completed for this client engagement. The approved Scope of Work is attached and references the Master Service Agreement identified below.');
+      kvList([
+        ['Quotation number / version', v.quoteNumber],
+        ['Issue date / valid until', fmtDate(v.quoteIssueDate) + ' / ' + fmtDate(v.quoteValidUntil)],
+        ['Client / company name', v.quoteClientName],
+        ['Client contact / email', v.quoteClientContact],
+        ['Project / campaign name', v.projectName],
+        ['Related MSA reference', v.relatedMsaRef],
+        ['Service period', fmtDate(v.servicePeriodFrom) + ' to ' + fmtDate(v.servicePeriodTo)]
+      ]);
+      h3('Selected package and commercial details');
+      var discAmt = t.discount > 0 ? '-' + fmtMoney(t.discount, cur) : fmtMoney(0, cur);
+      moneyTable([
+        { item: 'Package', desc: v.packageName, amount: fmtMoney(t.pkg, cur) },
+        { item: 'Additional services', desc: v.additionalDesc || '—', amount: fmtMoney(t.additional, cur) },
+        { item: 'Discount (if any)', desc: discountDescText(v, t) || '—', amount: discAmt },
+        { item: 'Subtotal', desc: 'Package + additional services - discount', amount: fmtMoney(t.subtotal, cur), strong: true },
+        { item: 'Taxes (if applicable)', desc: 'Tax / GST @ ' + t.taxRate + '%', amount: fmtMoney(t.tax, cur) },
+        { item: 'Total payable', desc: 'Total amount payable by the Client', amount: fmtMoney(t.total, cur), strong: true, total: true }
+      ]);
+      var adSpendText = v.adSpend + (v.adSpendNotes ? ' — ' + v.adSpendNotes : '');
+      kvList([
+        ['Currency', cur],
+        ['Advance amount / due date', fmtMoney(t.advance, cur) + ' (' + t.advancePercent + '%) on acceptance'],
+        ['Balance / due date', fmtMoney(t.balance, cur) + ' on the agreed milestone or billing schedule'],
+        ['Payment method / details', v.paymentMethod],
+        ['Ad spend / third-party costs', adSpendText],
+        ['Special commercial notes', v.commercialNotes || '—']
+      ]);
+      h3('Quotation acceptance');
+      write('I/We accept the services, fees, payment schedule and validity terms in this quotation and agree that it forms part of the Master Service Agreement identified above.', { size: 9.2, lh: 1.45, after: 4 });
+      sigBlock({
+        heading: 'Client acceptance',
+        tag: 'ACCEPTED ELECTRONICALLY',
+        signed: true,
+        rows: [['Client authorised name / title', v.signatoryName + ', ' + v.signatoryCapacity]],
+        sigImage: clientSigImg, date: clientDate, cert: clientCert
+      });
+      sigBlock({
+        heading: 'User acceptance',
+        tag: providerSigned ? 'SIGNED — USER' : 'PENDING USER SIGNATURE',
+        signed: providerSigned,
+        rows: [['User authorised name', userSignName + (userSignCap ? ', ' + userSignCap : '')]],
+        signature: null, sigImage: providerSigImg, date: providerSigned ? providerDate : null, cert: providerCert
+      });
+
+      /* ======================= 03 SOW ======================= */
+      newPage('Scope of Work');
+      sectionBanner('03 | SCOPE OF WORK (SOW)', 'Scope of Work', 'This document defines exactly what will be delivered for this client: quantities, formats, timelines and boundaries.');
+      kvList([
+        ['SOW number / version', v.sowNumber],
+        ['Client / project', v.sowProject],
+        ['Related MSA and quotation', v.sowRelatedRefs],
+        ['Start date / end date', fmtDate(v.sowStartDate) + ' / ' + fmtDate(v.sowEndDate)],
+        ['Primary point of contact', v.sowContact],
+        ['Platforms / channels', v.sowPlatforms],
+        ['Primary objective', v.sowObjective]
+      ]);
+      h3('A. Deliverables');
+      (function deliverableTable() {
+        var c1 = M, c2 = M + 150, c3 = M + 315;
+        var w2 = 155, w3 = W - M - c3;
+        ensure(24);
+        writeOne('Deliverable', c1, top, { size: 7.5, font: 'bold', color: 'muted' });
+        writeOne('Quantity / format', c2, top, { size: 7.5, font: 'bold', color: 'muted' });
+        writeOne('Platform / notes', c3, top, { size: 7.5, font: 'bold', color: 'muted' });
+        top += 13;
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.5, color: C.line });
+        top += 4;
+        DELIVERABLES.forEach(function (d) {
+          var q = v['del' + d.key + 'Qty'] || '—';
+          var n = v['del' + d.key + 'Notes'] || '—';
+          var ls2 = wrap(clean(q, 'body'), F.body, 8.9, w2 - 8);
+          var ls3 = wrap(clean(n, 'body'), F.body, 8.9, w3);
+          var rowH = Math.max(ls2.length, ls3.length, 1) * 12 + 7;
+          ensure(rowH);
+          writeOne(d.label, c1, top, { size: 9, font: 'bold', color: 'ink' });
+          for (var i = 0; i < ls2.length; i++) page.drawText(ls2[i], { x: c2, y: H - top - 8.9 - i * 12, size: 8.9, font: F.body, color: C.ink });
+          for (var j = 0; j < ls3.length; j++) page.drawText(ls3[j], { x: c3, y: H - top - 8.9 - j * 12, size: 8.9, font: F.body, color: C.muted });
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 3 }, end: { x: W - M, y: H - top + 3 }, thickness: 0.4, color: C.line });
+          top += 2;
+        });
+        top += 8;
+      })();
+      h3('B. Timeline and workflow');
+      kvList([
+        ['Content plan / brief due', fmtDate(v.tlBriefDue)],
+        ['First draft delivery', fmtDate(v.tlFirstDraft)],
+        ['Client feedback window', v.tlFeedbackWindow || '—'],
+        ['Final delivery / publishing dates', v.tlFinalDelivery || '—'],
+        ['Approval channel', v.tlApprovalChannel + (v.tlApprovalDetails ? ' — ' + v.tlApprovalDetails : '')]
+      ]);
+      h3('C. Revisions, exclusions and assumptions');
+      kvList([
+        ['Included revision rounds', v.sowRevisionRounds],
+        ['Extra revision / out-of-scope rate', v.sowExtraRate],
+        ['Excluded services / costs', v.sowExcluded],
+        ['Client-provided assets / access', v.sowClientAssets],
+        ['Client approval responsibility', v.sowClientApproval],
+        ['Other assumptions', v.sowAssumptions || '—']
+      ]);
+      h3('D. Sign-off');
+      write('By signing below, the parties approve this SOW as the project-specific description of services and deliverables under the Master Service Agreement and quotation.', { size: 9.2, lh: 1.45, after: 4 });
+      sigBlock({
+        heading: 'Client sign-off',
+        tag: 'SIGNED ELECTRONICALLY',
+        signed: true,
+        rows: [['Client authorised name / title', v.signatoryName + ', ' + v.signatoryCapacity]],
+        sigImage: clientSigImg, date: clientDate, cert: clientCert
+      });
+      sigBlock({
+        heading: 'User sign-off',
+        tag: providerSigned ? 'SIGNED — USER' : 'PENDING USER SIGNATURE',
+        signed: providerSigned,
+        rows: [['User authorised name', userSignName + (userSignCap ? ', ' + userSignCap : '')]],
+        signature: null, sigImage: providerSigImg, date: providerSigned ? providerDate : null, cert: providerCert
+      });
+
+      /* ======================= 04 INVOICE APPENDIX ======================= */
+      newPage('Invoice & Payment Record');
+      sectionBanner('04 | INVOICE & PAYMENT RECORD', 'Invoice & Payment Record', 'Appendix — billing record for the invoice issued by the User. Confirm GST registration and tax treatment with a qualified accountant; do not add a GSTIN unless one has actually been allotted.');
+      kvList([
+        ['Invoice number / date / due date', (v.invoiceNumber || 'To be issued by the User') + (v.invoiceDate ? ' — ' + fmtDate(v.invoiceDate) : '') + ' · Due ' + (v.invoiceDueDate ? fmtDate(v.invoiceDueDate) : 'as stated in the quotation')],
+        ['User legal name / address', userLegal + ' — ' + userStatus],
+        ['User GSTIN', v.providerGstin || 'Not provided — add GSTIN only if actually allotted'],
+        ['Client legal name / address', v.clientLegalName + ' — ' + v.clientAddress],
+        ['Related quotation / SOW reference', v.quoteNumber + ' / ' + v.sowNumber],
+        ['Description of service', v.packageName + (v.additionalDesc ? '; ' + v.additionalDesc : '')],
+        ['Service period', fmtDate(v.servicePeriodFrom) + ' to ' + fmtDate(v.servicePeriodTo)],
+        ['Tax details (if applicable)', 'Tax / GST @ ' + t.taxRate + '% — ' + fmtMoney(t.tax, cur)],
+        ['Subtotal / tax / total', fmtMoney(t.subtotal, cur) + ' / ' + fmtMoney(t.tax, cur) + ' / ' + fmtMoney(t.total, cur)],
+        ['Amount received / balance due', 'Received: ____________    Advance due on acceptance: ' + fmtMoney(t.advance, cur) + '    Balance: ' + fmtMoney(t.balance, cur)]
+      ]);
+      h3('Payment tracking');
+      (function paymentTable() {
+        var cols = [M, M + 92, M + 190, W - M - 92];
+        var heads = ['Date', 'Amount', 'Method / reference', 'Recorded by'];
+        ensure(20);
+        for (var h = 0; h < heads.length; h++) writeOne(heads[h], cols[h], top, { size: 7.5, font: 'bold', color: 'muted' });
+        top += 12;
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.5, color: C.line });
+        top += 6;
+        for (var r = 0; r < 3; r++) {
+          ensure(24);
+          for (var c = 0; c < cols.length; c++) {
+            var cw = (c < cols.length - 1 ? cols[c + 1] - cols[c] : W - M - cols[c]) - 10;
+            page.drawLine({ start: { x: cols[c], y: H - top - 13 }, end: { x: cols[c] + cw, y: H - top - 13 }, thickness: 0.5, color: C.line });
+          }
+          top += 21;
+        }
+        top += 4;
+      })();
+      h3('Internal completion checklist');
+      var checklist = ['Quotation sent and accepted', 'SOW completed and accepted', 'MSA reviewed and signed by correctly authorised parties', 'Invoice issued', 'Advance received and recorded', 'Required assets and account access received', 'Project start date confirmed', 'Deliverables and approvals archived'];
+      for (var ci = 0; ci < checklist.length; ci++) {
+        ensure(16);
+        page.drawRectangle({ x: M, y: H - top - 10, width: 9, height: 9, borderColor: C.muted, borderWidth: 0.7 });
+        writeOne(checklist[ci], M + 16, top, { size: 9.2, color: 'ink' });
+        top += 14.5;
+      }
+      top += 4;
+      write('This is an operational drafting template, not legal or tax advice. Have an Indian lawyer review the legal identity and capacity of the contracting parties, enforceability, IP/licensing, liability, termination, dispute resolution, stamp duty and e-signature requirements. Have an accountant confirm invoicing and tax treatment.', { size: 7.8, color: 'muted', lh: 1.5, after: 0 });
+
+      /* ---------- footers on body pages (page total includes the audit page) ---------- */
+      var totalPages = pages.length + 1;
+      for (var fi = 0; fi < pages.length; fi++) footerFor(pages[fi].page, fi, totalPages);
+
+      /* ---------- document hash = SHA-256 of body PDF bytes ---------- */
+      var bodyBytes = await doc.save({ useObjectStreams: false });
+      var docHash = toHex(sha256Bytes(bodyBytes));
+
+      /* ======================= AUDIT PAGE ======================= */
+      newPage('Audit Record');
+      sectionBanner('EXECUTION RECORD', 'Audit Record', 'Electronically generated record of the signing session — retain this page with the signed agreement.');
+      var pkMethod = snap.passkeyMethod === 'assertion' ? 'existing device passkey verified' : 'new device passkey registered and verified';
+      var sigRecord = snap.sigMode === 'upload'
+        ? 'Uploaded signature image — photo/scan of a handwritten signature processed in the browser (background removed) and embedded as an image in the signature blocks'
+        : 'Hand-drawn signature — drawn on screen in the browser signature pad and embedded as an image in the signature blocks';
+      kvList([
+        ['Agreement reference', v.agreementRef],
+        ['Client legal name', v.clientLegalName],
+        ['Client email', v.clientEmail],
+        ['Execution timestamp (UTC)', fmtUtc(snap.signTime)],
+        ['Signature record', sigRecord],
+        ['Signatory name / capacity', v.signatoryName + ', ' + v.signatoryCapacity],
+        ['Identity — access code', 'Verified — SHA-256 hash of the entered code matched the access hash embedded in this portal'],
+        ['Identity — device passkey', 'Verified — WebAuthn platform passkey, userVerification: required (' + pkMethod + ') at ' + fmtUtc(snap.passkeyAt)],
+        ['Consent — age & authority', 'Yes — at least 18 years of age and authorised to sign on behalf of the Client'],
+        ['Consent — documents', 'Yes — agrees to the Master Service Agreement, Client Quotation and Scope of Work'],
+        ['Generated by', 'Brandynx Sign (client-side static page) — ' + (snap.origin || '')],
+        ['User agent', snap.userAgent, { size: 8.2 }]
+      ]);
+
+      /* digital signature certificate */
+      var certId = toHex(sha256Bytes(new TextEncoder().encode([docHash, v.signatoryName, v.clientEmail, snap.signTime, snap.sigMode || 'draw'].join('|')))).slice(0, 16).toUpperCase().replace(/(.{4})(?=.)/g, '$1-');
+      ensure(80);
+      var cbH = 66;
+      page.drawRectangle({ x: M, y: H - top - cbH, width: CW, height: cbH, color: C.soft, borderColor: C.green, borderWidth: 1 });
+      page.drawText('DIGITAL SIGNATURE CERTIFICATE', { x: M + 14, y: H - top - 15, size: 7.4, font: F.bold, color: C.green });
+      page.drawText(clean('Digitally signed by ' + v.signatoryName + (v.clientEmail ? ' <' + v.clientEmail + '>' : ''), 'bold'), { x: M + 14, y: H - top - 27.5, size: 8.6, font: F.bold, color: C.ink });
+      page.drawText(clean('Signed at ' + fmtUtc(snap.signTime) + ' · Method: ' + sigMethodLabel, 'body'), { x: M + 14, y: H - top - 39, size: 7.6, font: F.body, color: C.brown });
+      page.drawText(clean('Identity: access code verified (SHA-256) · device passkey verified (WebAuthn, userVerification: required)', 'body'), { x: M + 14, y: H - top - 49.5, size: 7.6, font: F.body, color: C.brown });
+      page.drawText(clean('Certificate ID ' + certId + ' · Fingerprint SHA-256 ' + docHash.slice(0, 24) + '...', 'mono'), { x: M + 14, y: H - top - 61, size: 7, font: F.mono, color: C.muted });
+      top += cbH + 10;
+
+      /* document hash block */
+      ensure(76);
+      var hbH = 56;
+      page.drawRectangle({ x: M, y: H - top - hbH, width: CW, height: hbH, color: C.cream, borderColor: C.line, borderWidth: 0.7 });
+      page.drawText('DOCUMENT HASH (SHA-256, AGREEMENT PAGES)', { x: M + 14, y: H - top - 16, size: 7.2, font: F.bold, color: C.gold });
+      page.drawText(clean(docHash, 'monoBold'), { x: M + 14, y: H - top - 34, size: 9.2, font: F.monoBold, color: C.ink });
+      page.drawText(clean('SHA-256 of the PDF bytes of the agreement pages as generated, before this audit page was appended.', 'body'), { x: M + 14, y: H - top - 47, size: 7.6, font: F.body, color: C.muted });
+      top += hbH + 12;
+
+      /* verification note box */
+      var noteText = 'Verification note: The access-code check and the passkey prompt were performed in the Client\'s browser. This static page does not operate a server and therefore does not record a server-side WebAuthn attestation. This audit record is supporting evidence of the signing session, not a certified electronic signature. ' + (providerSigned ? 'The User signature and stamp are static images applied by the build, not a cryptographic signature; witness signatures are completed on the returned copy.' : 'The User countersignature, witness signatures and stamp are completed on the returned copy.');
+      var noteLines = wrap(clean(noteText, 'body'), F.body, 8, CW - 28);
+      var noteH = noteLines.length * 11.6 + 22;
+      ensure(noteH + 6);
+      page.drawRectangle({ x: M, y: H - top - noteH, width: CW, height: noteH, color: C.cream, borderColor: C.line, borderWidth: 0.7 });
+      for (var ni = 0; ni < noteLines.length; ni++) {
+        page.drawText(noteLines[ni], { x: M + 14, y: H - top - 16 - ni * 11.6, size: 8, font: F.body, color: C.brown });
+      }
+      top += noteH + 8;
+
+      footerFor(page, pages.length - 1, totalPages);
+
+      var finalBytes = await doc.save({ useObjectStreams: false });
+
+      var refSafe = String(v.agreementRef || 'Agreement').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Agreement';
+      var nameSafe = String(v.clientLegalName || 'Client').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'Client';
+      return {
+        bytes: finalBytes,
+        filename: brandSafe + '_Agreement_' + refSafe + '_' + nameSafe + '_signed.pdf',
+        pages: totalPages,
+        hash: docHash,
+        at: snap.signTime
+      };
+    }
+
+    async function generateInvoicePdf(snap) {
+      var PDFLib = window.PDFLib;
+      if (!PDFLib) throw new Error('PDF engine not loaded');
+      var PDFDocument = PDFLib.PDFDocument, StandardFonts = PDFLib.StandardFonts, rgb = PDFLib.rgb;
+      var doc = await PDFDocument.create();
+      var W = 595.28, H = 841.89, M = 48, CW = W - M * 2;
+      var v = snap.v, t = snap.t;
+      var cur = v.currency || 'INR';
+      var nowDate = new Date(snap.signTime);
+      var invNo = v.invoiceNumber || ('INV-' + (v.agreementRef || 'DRAFT'));
+      var invDate = fmtDate(v.invoiceDate || snap.signTime.slice(0, 10));
+      var dueDate = v.invoiceDueDate ? fmtDate(v.invoiceDueDate) : 'On receipt / as stated in the quotation';
+
+      var userLegal = String(v.providerLegalName || '');
+      var userTrading = String(v.providerTradingName || '');
+      var userStatus = String(v.providerLegalStatus || '');
+      var userSignName = String(v.providerSignatoryName || '');
+      var userSignCap = String(v.providerSignatoryCapacity || '');
+      var brandShort = userTrading || userLegal || 'User';
+      var brandSafe = String(brandShort).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30) || 'User';
+      function brandUpper() { return String(brandShort || 'User').toUpperCase(); }
+
+      doc.setTitle(brandShort + ' Tax Invoice ' + invNo + ' — ' + (v.clientLegalName || 'Client'));
+      doc.setAuthor(userLegal || brandShort);
+      doc.setSubject('Tax Invoice for ' + (v.packageName || 'services'));
+      doc.setKeywords([brandShort, 'Tax Invoice', invNo]);
+      doc.setProducer('Brandynx Sign');
+      doc.setCreator('Brandynx Sign');
+      doc.setCreationDate(nowDate);
+      doc.setModificationDate(nowDate);
+
+      var F = {
+        body: await doc.embedFont(StandardFonts.Helvetica),
+        bold: await doc.embedFont(StandardFonts.HelveticaBold),
+        serif: await doc.embedFont(StandardFonts.TimesRoman),
+        mono: await doc.embedFont(StandardFonts.Courier)
+      };
+      var CS = {};
+      Object.keys(F).forEach(function (k) { CS[k] = new Set(F[k].getCharacterSet()); });
+      function clean(str, fontKey) {
+        var set = CS[fontKey || 'body'];
+        var s = String(str == null ? '' : str), out = '';
+        for (var i = 0; i < s.length; i++) {
+          var ch = s[i];
+          var cp = s.codePointAt(i);
+          if (cp > 0xFFFF) { i++; out += '?'; continue; }
+          if (cp === 10) { out += '\n'; continue; }
+          if (cp === 9 || cp === 13) { out += ' '; continue; }
+          out += set.has(cp) ? ch : '?';
+        }
+        return out;
+      }
+      var C = {
+        ink: rgb(0.129, 0.114, 0.098),
+        brown: rgb(0.286, 0.231, 0.188),
+        muted: rgb(0.51, 0.463, 0.416),
+        gold: rgb(0.706, 0.545, 0.357),
+        line: rgb(0.91, 0.875, 0.83),
+        cream: rgb(0.957, 0.933, 0.898),
+        green: rgb(0.157, 0.451, 0.302),
+        soft: rgb(0.965, 0.945, 0.92)
+      };
+
+      async function embedDataUrl(dataUrl) {
+        var d = dataUrlToBytes(dataUrl);
+        if (!d) return null;
+        try {
+          return /jpe?g/.test(d.mime) ? await doc.embedJpg(d.bytes) : await doc.embedPng(d.bytes);
+        } catch (e) { return null; }
+      }
+      var providerSigImg = await embedDataUrl(PROVIDER.signImage);
+      var providerStampImg = await embedDataUrl(PROVIDER.stamp);
+      var providerSigned = !!providerSigImg;
+
+      var pages = [], page = null, top = 0;
+
+      function wrap(text, font, size, maxW) {
+        var out = [];
+        var paras = String(text).split('\n');
+        for (var pi = 0; pi < paras.length; pi++) {
+          var words = paras[pi].split(/\s+/).filter(Boolean);
+          if (!words.length) { out.push(''); continue; }
+          var line = '';
+          for (var wi = 0; wi < words.length; wi++) {
+            var w = words[wi];
+            var cand = line ? line + ' ' + w : w;
+            if (font.widthOfTextAtSize(cand, size) <= maxW) { line = cand; continue; }
+            if (line) { out.push(line); line = ''; }
+            while (font.widthOfTextAtSize(w, size) > maxW && w.length > 1) {
+              var i = 1;
+              while (i < w.length && font.widthOfTextAtSize(w.slice(0, i + 1), size) <= maxW) i++;
+              out.push(w.slice(0, i));
+              w = w.slice(i);
+            }
+            line = w;
+          }
+          if (line) out.push(line);
+        }
+        return out.length ? out : [''];
+      }
+
+      function drawHeader(p) {
+        var braw = clean(brandUpper(), 'bold');
+        var bsz = Math.min(11, 11 * 260 / Math.max(1, F.bold.widthOfTextAtSize(braw, 11)));
+        p.drawText(braw, { x: M, y: H - 36, size: bsz, font: F.bold, color: C.ink });
+        var bw = F.bold.widthOfTextAtSize(braw, bsz);
+        p.drawText('.', { x: M + bw + 0.5, y: H - 36, size: 11, font: F.bold, color: C.gold });
+        var tag = clean('TAX INVOICE  ·  ' + invNo, 'body');
+        p.drawText(tag, { x: W - M - F.body.widthOfTextAtSize(tag, 7), y: H - 34.5, size: 7, font: F.body, color: C.muted });
+        p.drawLine({ start: { x: M, y: H - 45 }, end: { x: W - M, y: H - 45 }, thickness: 0.7, color: C.line });
+      }
+
+      function newPage() {
+        page = doc.addPage([W, H]);
+        top = 62;
+        drawHeader(page);
+        pages.push(page);
+      }
+      function ensure(h) {
+        if (!page || top + h > H - 62) newPage();
+      }
+      function write(str, opts) {
+        opts = opts || {};
+        var size = opts.size || 9.2;
+        var fontKey = opts.font || 'body';
+        var f = F[fontKey];
+        var x = opts.x != null ? opts.x : M;
+        var maxW = opts.w != null ? opts.w : CW;
+        var lh = opts.lh || 1.42;
+        var lines = wrap(clean(str, fontKey), f, size, maxW);
+        for (var i = 0; i < lines.length; i++) {
+          ensure(size * lh + 2);
+          page.drawText(lines[i], { x: x, y: H - top - size, size: size, font: f, color: C[opts.color || 'ink'] });
+          top += size * lh;
+        }
+        top += opts.after || 0;
+        return lines.length;
+      }
+      function writeOne(str, x, yTop, opts) {
+        opts = opts || {};
+        var size = opts.size || 9;
+        var fontKey = opts.font || 'body';
+        page.drawText(clean(str, fontKey), { x: x, y: H - yTop - size, size: size, font: F[fontKey], color: C[opts.color || 'ink'] });
+      }
+      function h3(text) {
+        ensure(52);
+        top += 6;
+        write(text, { size: 11.5, font: 'serif', color: 'brown', lh: 1.3, after: 3 });
+      }
+      function kvList(rows, opts) {
+        opts = opts || {};
+        var lw = opts.labelWidth || 136;
+        var valSize = opts.valSize || 8.9;
+        for (var r = 0; r < rows.length; r++) {
+          var lab = rows[r][0], val = rows[r][1], o = rows[r][2] || {};
+          var valFontKey = o.font || 'body';
+          var valText = (val == null || String(val).trim() === '') ? '—' : String(val);
+          var valLines = wrap(clean(valText, valFontKey), F[valFontKey], valSize, CW - lw - 4);
+          var rowH = Math.max(valLines.length * (valSize * 1.38), 12) + 10;
+          ensure(rowH);
+          writeOne(lab, M, top + (valSize - 8), { size: 8, font: 'bold', color: 'muted' });
+          var yy = top;
+          for (var li = 0; li < valLines.length; li++) {
+            page.drawText(valLines[li], { x: M + lw, y: H - yy - valSize, size: valSize, font: F[valFontKey], color: C.ink });
+            yy += valSize * 1.38;
+          }
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 4 }, end: { x: W - M, y: H - top + 4 }, thickness: 0.4, color: C.line });
+        }
+        top += 8;
+      }
+
+      /* two side-by-side info boxes: [{ title, rows: [[label, value], ...] }] */
+      function infoCols(cols) {
+        var gap = 12;
+        var boxW = (CW - gap) / 2;
+        var innerW = boxW - 20;
+        var heights = cols.map(function (col) {
+          var h = 24;
+          col.rows.forEach(function (row) {
+            var vl = wrap(clean(row[1] || '—', 'body'), F.body, 8.4, innerW);
+            h += 10 + vl.length * 11.2 + 3;
+          });
+          return h + 8;
+        });
+        var boxH = Math.max.apply(null, heights);
+        ensure(boxH + 8);
+        var by = H - top - boxH;
+        for (var ci = 0; ci < cols.length; ci++) {
+          var bx = M + ci * (boxW + gap);
+          page.drawRectangle({ x: bx, y: by, width: boxW, height: boxH, color: C.soft, borderColor: C.line, borderWidth: 0.8 });
+          page.drawText(clean(cols[ci].title, 'bold'), { x: bx + 10, y: H - top - 15, size: 8.4, font: F.bold, color: C.brown });
+          var yy = top + 24;
+          for (var ri = 0; ri < cols[ci].rows.length; ri++) {
+            var lab = cols[ci].rows[ri][0], val = cols[ci].rows[ri][1];
+            page.drawText(clean(lab, 'bold'), { x: bx + 10, y: H - yy - 6.8, size: 6.8, font: F.bold, color: C.muted });
+            yy += 10;
+            var vl = wrap(clean(val == null || String(val).trim() === '' ? '—' : String(val), 'body'), F.body, 8.4, innerW);
+            for (var li = 0; li < vl.length; li++) {
+              page.drawText(vl[li], { x: bx + 10, y: H - yy - 8.4, size: 8.4, font: F.body, color: C.ink });
+              yy += 11.2;
+            }
+            yy += 3;
+          }
+        }
+        top += boxH + 12;
+      }
+
+      function chargesTable(rows) {
+        var colDesc = M + 140, colAmt = W - M;
+        var descW = colAmt - colDesc - 112;
+        ensure(26);
+        writeOne('Charge', M, top, { size: 7.5, font: 'bold', color: 'muted' });
+        writeOne('Description', colDesc, top, { size: 7.5, font: 'bold', color: 'muted' });
+        var amtHead = 'Amount (' + cur + ')';
+        page.drawText(clean(amtHead), { x: colAmt - F.bold.widthOfTextAtSize(amtHead, 7.5), y: H - top - 7.5, size: 7.5, font: F.bold, color: C.muted });
+        top += 13;
+        page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.5, color: C.line });
+        top += 6;
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var fontKey = row.strong ? 'bold' : 'body';
+          var size = row.strong ? 10 : 9.2;
+          var descLines = wrap(clean(row.desc || '—', 'body'), F.body, 9, descW);
+          var rowH = Math.max(descLines.length * 12.4, 13) + 8;
+          ensure(rowH);
+          var isTotal = row.total;
+          if (isTotal) page.drawRectangle({ x: M - 6, y: H - top - rowH + 2, width: CW + 12, height: rowH - 2, color: C.soft });
+          writeOne(row.item, M, top, { size: size, font: fontKey, color: 'ink' });
+          var yy = top;
+          for (var li = 0; li < descLines.length; li++) {
+            page.drawText(descLines[li], { x: colDesc, y: H - yy - 9, size: 9, font: F.body, color: C.muted });
+            yy += 12.4;
+          }
+          var amt = clean(row.amount, fontKey);
+          page.drawText(amt, { x: colAmt - F[fontKey].widthOfTextAtSize(amt, size + (isTotal ? 1 : 0)), y: H - top - size, size: size + (isTotal ? 1 : 0), font: F[fontKey], color: C.ink });
+          top += rowH;
+          page.drawLine({ start: { x: M, y: H - top + 3 }, end: { x: W - M, y: H - top + 3 }, thickness: 0.4, color: C.line });
+          top += 2;
+        }
+        top += 8;
+      }
+
+      /* ======================= PAGE 1 ======================= */
+      newPage();
+      write('05 | TAX INVOICE', { size: 8, font: 'bold', color: 'gold', after: 2 });
+      write('Tax Invoice', { size: 24, font: 'serif', color: 'ink', lh: 1.2, after: 4 });
+      write('Standalone tax invoice issued under the Master Service Agreement and Client Quotation identified below. GST / tax is shown separately at the agreed rate.', { size: 8.8, color: 'muted', lh: 1.5, after: 4 });
+      ensure(12);
+      page.drawLine({ start: { x: M, y: H - top }, end: { x: W - M, y: H - top }, thickness: 0.8, color: C.line });
+      top += 14;
+      kvList([
+        ['Invoice number', invNo],
+        ['Invoice date', invDate],
+        ['Due date', dueDate],
+        ['Related quotation / MSA', v.quoteNumber + ' / ' + v.agreementRef],
+        ['Service period', fmtDate(v.servicePeriodFrom) + ' to ' + fmtDate(v.servicePeriodTo)]
+      ]);
+      infoCols([
+        {
+          title: 'USER',
+          rows: [
+            ['Legal name', userLegal],
+            ['Trading / brand name', userTrading || '—'],
+            ['Legal status and address', userStatus],
+            ['GSTIN', v.providerGstin || 'Not provided (GSTIN not registered / to be added)'],
+            ['Authorised signatory', userSignName + (userSignCap ? ', ' + userSignCap : '')]
+          ]
+        },
+        {
+          title: 'BILL TO',
+          rows: [
+            ['Client legal name', v.clientLegalName],
+            ['Address and contact', v.clientAddress],
+            ['Email', v.clientEmail],
+            ['Phone', v.clientPhone || '—'],
+            ['Authorised signatory', v.signatoryName + (v.signatoryCapacity ? ', ' + v.signatoryCapacity : '')]
+          ]
+        }
+      ]);
+      h3('Services and charges');
+      chargesTable([
+        { item: 'Package', desc: v.packageName, amount: fmtMoney(t.pkg, cur) },
+        { item: 'Additional services', desc: v.additionalDesc || '—', amount: fmtMoney(t.additional, cur) },
+        { item: 'Discount', desc: discountDescText(v, t) || '—', amount: '-' + fmtMoney(t.discount, cur) },
+        { item: 'Subtotal', desc: 'Package + additional services - discount', amount: fmtMoney(t.subtotal, cur), strong: true },
+        { item: 'GST / Tax', desc: 'GST / applicable taxes @ ' + t.taxRate + '%' + (v.providerGstin ? ' · GSTIN ' + v.providerGstin : ''), amount: fmtMoney(t.tax, cur) },
+        { item: 'Total payable', desc: 'Total amount payable by the Client', amount: fmtMoney(t.total, cur), strong: true, total: true },
+        { item: 'Advance due', desc: 'Due on acceptance (' + t.advancePercent + '%)', amount: fmtMoney(t.advance, cur) },
+        { item: 'Balance due', desc: 'On the agreed milestone or billing schedule', amount: fmtMoney(t.balance, cur) }
+      ]);
+      write('Amount in words: ' + amountInWords(t.total, cur), { size: 9.4, font: 'bold', color: 'ink', lh: 1.45, after: 4 });
+      h3('Payment terms');
+      kvList([
+        ['Payment method / details', v.paymentMethod],
+        ['Advance / balance', fmtMoney(t.advance, cur) + ' (' + t.advancePercent + '%) on acceptance · ' + fmtMoney(t.balance, cur) + ' on the agreed milestone or billing schedule'],
+        ['Tax treatment', 'GST / tax is computed at ' + t.taxRate + '% on the subtotal. Confirm the User\'s GST registration, place of supply, SAC code and applicable tax treatment with a qualified accountant before issuing this invoice.' + (v.providerGstin ? '' : ' No GSTIN is printed because none has been provided.')]
+      ]);
+      if (v.commercialNotes) {
+        h3('Notes');
+        write(v.commercialNotes, { size: 9, lh: 1.45, after: 4 });
+      }
+
+      h3('Declaration & authorisation');
+      write('We certify that the services described in this invoice are provided as per the agreed Scope of Work and quotation, and that the particulars given above are true and correct. This is a computer-generated invoice issued under the Master Service Agreement identified above.', { size: 8.8, lh: 1.45, after: 6 });
+
+      /* signature + stamp */
+      ensure(136);
+      var sigTop = top + 4;
+      writeOne('For ' + brandShort, M, sigTop, { size: 8.6, font: 'bold', color: 'brown' });
+      if (providerSigImg) {
+        var sc = Math.min(190 / providerSigImg.width, 48 / providerSigImg.height);
+        var dw = providerSigImg.width * sc, dh = providerSigImg.height * sc;
+        page.drawImage(providerSigImg, { x: M, y: H - sigTop - 18 - dh, width: dw, height: dh });
+      }
+      page.drawLine({ start: { x: M, y: H - sigTop - 70 }, end: { x: M + 200, y: H - sigTop - 70 }, thickness: 0.7, color: C.ink });
+      writeOne((userSignName || 'Authorised Signatory') + (userSignCap ? ', ' + userSignCap : ''), M, sigTop + 74, { size: 8.4, font: 'bold', color: 'ink' });
+      writeOne('Authorised signatory · Date: ' + invDate, M, sigTop + 85, { size: 8, color: 'muted' });
+      var stW = 150, stH = 68;
+      if (providerStampImg) {
+        var stAsp2 = providerStampImg.width / providerStampImg.height;
+        stW = Math.round(Math.min(160, Math.max(100, 86 * stAsp2)));
+        stH = 96;
+      }
+      var stx = W - M - stW, sty = sigTop;
+      if (providerStampImg) {
+        page.drawRectangle({ x: stx, y: H - sty - stH, width: stW, height: stH, color: rgb(1, 1, 1), borderColor: C.line, borderWidth: 0.8 });
+        var stsc = Math.min((stW - 12) / providerStampImg.width, (stH - 12) / providerStampImg.height);
+        var sw = providerStampImg.width * stsc, sh = providerStampImg.height * stsc;
+        page.drawImage(providerStampImg, { x: stx + (stW - sw) / 2, y: H - sty - stH + (stH - sh) / 2, width: sw, height: sh });
+      } else {
+        page.drawRectangle({ x: stx, y: H - sty - stH, width: stW, height: stH, borderColor: C.gold, borderWidth: 1, borderDashArray: [4, 3] });
+        var s1 = 'OFFICIAL STAMP / SEAL';
+        page.drawText(s1, { x: stx + stW / 2 - F.bold.widthOfTextAtSize(s1, 7) / 2, y: H - sty - stH / 2 - 2, size: 7, font: F.bold, color: C.gold });
+      }
+      top = sigTop + 118;
+
+      write('This invoice is a drafting template generated from the signed agreement details and is not legal or tax advice. Verify invoice particulars under the applicable GST law before issuing it to the Client.', { size: 7.6, color: 'muted', lh: 1.5, after: 0 });
+
+      /* footers */
+      var invRef = clean(invNo, 'body');
+      for (var fi = 0; fi < pages.length; fi++) {
+        var p = pages[fi];
+        p.drawLine({ start: { x: M, y: 44 }, end: { x: W - M, y: 44 }, thickness: 0.6, color: C.line });
+        p.drawText(clean(brandUpper() + '  ·  Tax Invoice' + (providerSigned ? '  ·  Electronically signed' : ''), 'body'), { x: M, y: 31, size: 7, font: F.body, color: C.muted });
+        if (invRef) p.drawText(invRef, { x: W / 2 - F.body.widthOfTextAtSize(invRef, 7) / 2, y: 31, size: 7, font: F.body, color: C.muted });
+        var pg = 'Page ' + (fi + 1) + ' of ' + pages.length;
+        p.drawText(pg, { x: W - M - F.body.widthOfTextAtSize(pg, 7.5), y: 31, size: 7.5, font: F.body, color: C.muted });
+      }
+
+      var finalBytes = await doc.save({ useObjectStreams: false });
+      var invSafe = String(invNo).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Invoice';
+      var nameSafe = String(v.clientLegalName || 'Client').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'Client';
+      return {
+        bytes: finalBytes,
+        filename: brandSafe + '_Invoice_' + invSafe + '_' + nameSafe + '.pdf',
+        pages: pages.length,
+        invNo: invNo,
+        at: snap.signTime
+      };
+    }
+
+    function buildSnap(s) {
+      return {
+        v: s.v, t: s.t,
+        signTime: signTime,
+        sigMode: sigMode,
+        sigImage: sigImage ? { dataUrl: sigImage.dataUrl, source: sigImage.source } : null,
+        passkeyAt: passkey.at, passkeyMethod: passkey.method,
+        origin: location.origin,
+        userAgent: navigator.userAgent
+      };
+    }
+
+    function schedulePdf() {
+      if (genTimer) clearTimeout(genTimer);
+      var token = ++genToken;
+      genTimer = setTimeout(async function () {
+        var s = evaluate();
+        if (!s.allOk) return;
+        var key = snapshotKey(s);
+        if (pdfCache && pdfCache.snapKey === key) return;
+        try {
+          var res = await generateAgreementPdf(buildSnap(s));
+          if (token !== genToken) return;
+          var s2 = evaluate();
+          if (!s2.allOk || snapshotKey(s2) !== key) return;
+          pdfCache = { snapKey: key, bytes: res.bytes, filename: res.filename, pages: res.pages, hash: res.hash, at: res.at };
+          updatePdfHint(s2);
+        } catch (err) {
+          if (token !== genToken) return;
+          pdfCache = null;
+          pdfHint.textContent = 'PDF generation failed: ' + (err && err.message ? err.message : 'unknown error') + '. Please try again.';
+        }
+      }, 120);
+    }
+
+    async function getPdfForAction() {
+      var s = evaluate();
+      if (!s.allOk) return null;
+      var key = snapshotKey(s);
+      if (pdfCache && pdfCache.snapKey === key) return pdfCache;
+      var res = await generateAgreementPdf(buildSnap(s));
+      var s2 = evaluate();
+      if (!s2.allOk || snapshotKey(s2) !== key) return null;
+      pdfCache = { snapKey: key, bytes: res.bytes, filename: res.filename, pages: res.pages, hash: res.hash, at: res.at };
+      updatePdfHint(s2);
+      return pdfCache;
+    }
+
+    function triggerDownload(pdf) {
+      var blob = new Blob([pdf.bytes], { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = pdf.filename; a.rel = 'noopener';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 5000);
+    }
+
+    downloadBtn.addEventListener('click', async function () {
+      setNotice(pdfNotice, '', '');
+      downloadBtn.disabled = true;
+      try {
+        var pdf = await getPdfForAction();
+        if (!pdf) { setNotice(pdfNotice, 'Complete all three milestones before downloading.', 'warn'); return; }
+        triggerDownload(pdf);
+        setNotice(pdfNotice, 'Signed PDF generated: ' + pdf.filename, 'ok');
+      } catch (err) {
+        setNotice(pdfNotice, 'PDF generation failed: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+      } finally {
+        downloadBtn.disabled = !evaluate().allOk;
+      }
+    });
+
+    shareBtn.addEventListener('click', async function () {
+      setNotice(pdfNotice, '', '');
+      var pdf = null;
+      try {
+        pdf = await getPdfForAction();
+      } catch (err) {
+        setNotice(pdfNotice, 'PDF generation failed: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+        return;
+      }
+      if (!pdf) { setNotice(pdfNotice, 'Complete all three milestones before sharing.', 'warn'); return; }
+      var file;
+      try { file = new File([pdf.bytes], pdf.filename, { type: 'application/pdf' }); }
+      catch (e) { triggerDownload(pdf); setNotice(pdfNotice, 'Sharing files is not supported in this browser. The PDF was downloaded instead — attach it to WhatsApp manually.', 'info'); return; }
+      var canShareFiles = false;
+      try { canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [file] })) && typeof navigator.share === 'function'; } catch (e) { canShareFiles = false; }
+      if (canShareFiles) {
+        try {
+          await navigator.share({ files: [file], title: 'Signed agreement', text: 'Signed agreement ' + (pdf.filename || '') });
+          setNotice(pdfNotice, 'Share sheet opened. Choose WhatsApp to send the signed PDF.', 'ok');
+        } catch (err) {
+          if (err && err.name === 'AbortError') setNotice(pdfNotice, 'Share cancelled.', 'info');
+          else { triggerDownload(pdf); setNotice(pdfNotice, 'Could not open the share sheet. The PDF was downloaded instead — attach it to WhatsApp manually.', 'info'); }
+        }
+      } else {
+        triggerDownload(pdf);
+        setNotice(pdfNotice, 'Direct file sharing is not supported in this browser. The PDF was downloaded instead — attach it to WhatsApp manually.', 'info');
+      }
+    });
+
+    invoiceBtn.addEventListener('click', async function () {
+      setNotice(pdfNotice, '', '');
+      invoiceBtn.disabled = true;
+      try {
+        var s = evaluate();
+        if (!s.allOk) { setNotice(pdfNotice, 'Complete all three milestones before generating the invoice.', 'warn'); return; }
+        var inv = await generateInvoicePdf(buildSnap(s));
+        triggerDownload(inv);
+        setNotice(pdfNotice, 'Separate invoice PDF generated: ' + inv.filename, 'ok');
+      } catch (err) {
+        setNotice(pdfNotice, 'Invoice generation failed: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+      } finally {
+        invoiceBtn.disabled = !evaluate().allOk;
+      }
+    });
+
+    /* ============================================================
+       10. Admin (#admin) — per-user access code + private link (#u=)
+       ============================================================ */
+    var adm = {
+      providerLegalName: $('admProviderLegalName'), providerTradingName: $('admProviderTradingName'),
+      providerLegalStatus: $('admProviderLegalStatus'), providerSignatoryName: $('admProviderSignatoryName'),
+      providerSignatoryCapacity: $('admProviderSignatoryCapacity'),
+      clientLegalName: $('admClientLegalName'), clientEmail: $('admClientEmail'), clientPhone: $('admClientPhone'),
+      phoneCc: $('admClientPhoneCc'), agreementRef: $('admAgreementRef'),
+      clientAddress: $('admClientAddress'), projectName: $('admProjectName'), package: $('admPackage')
+    };
+    var admCodeEl = $('admCode'), admEditCodeEl = $('admEditCode'), admLinkEl = $('admLink'), admNotice = $('admNotice'), admLinkInfo = $('admLinkInfo');
+    var admInitDone = false, admSeq = 0, admBusy = false, bootHash = location.hash || '';
+
+    function randomAccessCode() {
+      var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var bytes = randomBytes(12), parts = [], curPart = '';
+      for (var i = 0; i < bytes.length; i++) {
+        curPart += alphabet[bytes[i] % alphabet.length];
+        if (curPart.length === 4) { parts.push(curPart); curPart = ''; }
+      }
+      return 'BX-' + parts.join('-');
+    }
+    function randomEditCode() {
+      var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var bytes = randomBytes(8), out = '';
+      for (var i = 0; i < bytes.length; i++) {
+        if (out.length === 4 || out.length === 9) out += '-';
+        out += alphabet[bytes[i] % alphabet.length];
+      }
+      return 'BX-EDIT-' + out;
+    }
+
+    function b64url(bytes) {
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function unb64url(str) {
+      var s = String(str).replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var bin = atob(s), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function pipeBytes(bytes, stream) {
+      return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+    }
+    async function encodeLinkConfig(obj) {
+      var bytes = new TextEncoder().encode(JSON.stringify(obj));
+      if (typeof CompressionStream === 'function') {
+        try { return 'z' + b64url(await pipeBytes(bytes, new CompressionStream('deflate-raw'))); }
+        catch (e) { /* fall back to uncompressed */ }
+      }
+      return 'j' + b64url(bytes);
+    }
+    async function decodeLinkConfig(str) {
+      var mode = String(str).charAt(0);
+      var payload = unb64url(String(str).slice(1));
+      if (mode === 'z') {
+        if (typeof DecompressionStream !== 'function') throw new Error('This browser cannot open the link.');
+        payload = await pipeBytes(payload, new DecompressionStream('deflate-raw'));
+      } else if (mode !== 'j') {
+        throw new Error('Unrecognised link format.');
+      }
+      return JSON.parse(new TextDecoder().decode(payload));
+    }
+
+    function applyLinkConfig(lc) {
+      if (!lc || typeof lc !== 'object') return;
+      var h = lc.accessHash == null ? '' : String(lc.accessHash).trim().toLowerCase();
+      if (/^[0-9a-f]{64}$/.test(h)) { CFG.accessHash = h; ACCESS_HASH = h; }
+      var eh = lc.editHash == null ? '' : String(lc.editHash).trim().toLowerCase();
+      if (/^[0-9a-f]{64}$/.test(eh)) { CFG.editHash = eh; EDIT_HASH = eh; }
+      if (lc.prefill && typeof lc.prefill === 'object') {
+        var merged = {};
+        Object.keys(PREFILL).forEach(function (k) { merged[k] = PREFILL[k]; });
+        Object.keys(lc.prefill).forEach(function (k) { merged[k] = lc.prefill[k]; });
+        PREFILL = merged; CFG.prefill = merged;
+      }
+    }
+
+    function adminCollectPrefill() {
+      var prefill = {};
+      function put(k, val) { val = String(val == null ? '' : val).trim(); if (val) prefill[k] = val; }
+      put('providerLegalName', adm.providerLegalName.value);
+      put('providerTradingName', adm.providerTradingName.value);
+      put('providerLegalStatus', adm.providerLegalStatus.value);
+      put('providerSignatoryName', adm.providerSignatoryName.value);
+      put('providerSignatoryCapacity', adm.providerSignatoryCapacity.value);
+      var cl = adm.clientLegalName.value.trim();
+      put('clientLegalName', cl); if (cl) put('quoteClientName', cl);
+      var em = adm.clientEmail.value.trim();
+      put('clientEmail', em); if (em) put('quoteClientContact', em);
+      put('clientPhone', joinPhone(adm.phoneCc ? adm.phoneCc.value : '+91', adm.clientPhone.value));
+      var aref = adm.agreementRef.value.trim();
+      put('agreementRef', aref); if (aref) put('relatedMsaRef', aref);
+      put('clientAddress', adm.clientAddress.value);
+      var pj = adm.projectName.value.trim();
+      put('projectName', pj); if (pj) put('sowProject', pj);
+      var pkg = packageById(adm.package.value);
+      if (pkg) {
+        prefill.packageName = pkg.name || '';
+        prefill.packageAmount = pkg.amount != null ? String(pkg.amount) : '';
+        var dl = pkg.deliverables || {};
+        DELIVERABLES.forEach(function (d) {
+          ['Qty', 'Notes'].forEach(function (col) {
+            var fid = 'del' + d.key + col;
+            prefill[fid] = Object.prototype.hasOwnProperty.call(dl, fid) && dl[fid] != null ? String(dl[fid]) : '';
+          });
+        });
+        var pf = pkg.fields || {};
+        Object.keys(pf).forEach(function (k) { prefill[k] = pf[k] == null ? '' : String(pf[k]); });
+      }
+      return prefill;
+    }
+
+    async function adminUpdateLink() {
+      var token = ++admSeq;
+      admBusy = true;
+      var code = admCodeEl.value.trim();
+      if (code.length < 8) {
+        admLinkEl.value = '';
+        admLinkInfo.textContent = 'Enter an access code of at least 8 characters to generate the link.';
+        if (token === admSeq) admBusy = false;
+        return;
+      }
+      try {
+        var linkCfg = { v: 1, accessHash: sha256Hex(code), prefill: adminCollectPrefill() };
+        var ec = admEditCodeEl.value.trim();
+        if (ec.length >= 8) linkCfg.editHash = sha256Hex(ec);
+        var enc = await encodeLinkConfig(linkCfg);
+        if (token !== admSeq) return;
+        admLinkEl.value = location.href.split('#')[0] + '#u=' + enc;
+        admLinkInfo.textContent = 'Link ready (' + admLinkEl.value.length + ' characters). Send it and the access code in two separate messages.';
+      } catch (err) {
+        if (token === admSeq) { admLinkEl.value = ''; admLinkInfo.textContent = 'Could not build the link in this browser.'; }
+      } finally {
+        if (token === admSeq) admBusy = false;
+      }
+    }
+
+    function adminBuildPackageSelect() {
+      adm.package.innerHTML = '';
+      PACKAGES.forEach(function (p, i) {
+        var op = document.createElement('option');
+        op.value = pkgId(p, i); op.textContent = pkgLabel(p, i);
+        adm.package.appendChild(op);
+      });
+      var want = findPresetForPrefill();
+      if (want !== 'custom') adm.package.value = want;
+    }
+
+    function adminFeedback(msg, kind) { setNotice(admNotice, msg, kind || 'ok'); }
+
+    function adminInit() {
+      adm.providerLegalName.value = effectivePrefill.providerLegalName || '';
+      adm.providerTradingName.value = effectivePrefill.providerTradingName || '';
+      adm.providerLegalStatus.value = effectivePrefill.providerLegalStatus || '';
+      adm.providerSignatoryName.value = effectivePrefill.providerSignatoryName || '';
+      adm.providerSignatoryCapacity.value = effectivePrefill.providerSignatoryCapacity || '';
+      adminBuildPackageSelect();
+      adm.phoneCc.innerHTML = '';
+      DIAL_CODES.forEach(function (c) {
+        var op = document.createElement('option');
+        op.value = c.code; op.textContent = c.code + ' ' + c.name;
+        adm.phoneCc.appendChild(op);
+      });
+      adm.phoneCc.value = '+91';
+      adm.agreementRef.value = msaNextRef(true);
+      admCodeEl.value = randomAccessCode();
+      admEditCodeEl.value = randomEditCode();
+      adminUpdateLink();
+    }
+
+    Object.keys(adm).forEach(function (k) {
+      if (k === 'package' || k === 'phoneCc') return;
+      adm[k].addEventListener('input', function () { adminUpdateLink(); });
+    });
+    adm.package.addEventListener('change', function () { adminUpdateLink(); });
+    adm.phoneCc.addEventListener('change', function () { adminUpdateLink(); });
+    admCodeEl.addEventListener('input', function () { adminFeedback('', ''); adminUpdateLink(); });
+    admEditCodeEl.addEventListener('input', function () { adminFeedback('', ''); adminUpdateLink(); });
+    $('admNewEditCode').addEventListener('click', function () {
+      admEditCodeEl.value = randomEditCode();
+      adminFeedback('New edit password generated — the link now accepts only this password for locked fields.', 'ok');
+      adminUpdateLink();
+    });
+    $('admCopyEditCode').addEventListener('click', async function () {
+      try { await navigator.clipboard.writeText(admEditCodeEl.value.trim()); adminFeedback('Edit password copied.', 'ok'); }
+      catch (e) { adminFeedback('Select the edit password and copy it manually.', 'warn'); }
+    });
+    $('admNewCode').addEventListener('click', function () {
+      admCodeEl.value = randomAccessCode();
+      adminFeedback('New access code generated — the link now accepts only this code.', 'ok');
+      adminUpdateLink();
+    });
+    $('admCopyCode').addEventListener('click', async function () {
+      try { await navigator.clipboard.writeText(admCodeEl.value.trim()); adminFeedback('Access code copied.', 'ok'); }
+      catch (e) { adminFeedback('Select the code and copy it manually.', 'warn'); }
+    });
+    $('admCopyLink').addEventListener('click', async function () {
+      if (!admLinkEl.value) { adminFeedback('Generate the link first.', 'warn'); return; }
+      try { await navigator.clipboard.writeText(admLinkEl.value); adminFeedback('Signing link copied.', 'ok'); }
+      catch (e) { adminFeedback('Select the link and copy it manually.', 'warn'); }
+    });
+    $('admOpen').addEventListener('click', function () {
+      if (!admLinkEl.value) { adminFeedback('Generate the link first.', 'warn'); return; }
+      window.open(admLinkEl.value, '_blank', 'noopener');
+    });
+    $('admReset').addEventListener('click', function () {
+      ['clientLegalName', 'clientEmail', 'clientPhone', 'clientAddress', 'projectName'].forEach(function (k) { adm[k].value = ''; });
+      adm.phoneCc.value = '+91';
+      adm.agreementRef.value = msaNextRef(true);
+      admCodeEl.value = randomAccessCode();
+      admEditCodeEl.value = randomEditCode();
+      adminBuildPackageSelect();
+      adminFeedback('Ready for a new client — fresh serial, access code, edit password and link generated.', 'ok');
+      adminUpdateLink();
+    });
+
+    function applyMode() {
+      var admin = location.hash === '#admin';
+      $('appView').hidden = admin;
+      $('adminView').hidden = !admin;
+      $('pageFooter').hidden = admin;
+      document.title = admin ? 'Brandynx Sign | Admin' : 'Brandynx Sign | Private Agreement Portal';
+      if (admin && !admInitDone) { admInitDone = true; adminInit(); }
+      if (!admin && sigMode === 'draw' && sigPaneEls.draw && !sigPaneEls.draw.hidden) initSigPad();
+    }
+    window.addEventListener('hashchange', function () {
+      var h = location.hash || '';
+      if (h.indexOf('#u=') === 0 && h !== bootHash) { location.reload(); return; }
+      applyMode();
+    });
+
+    /* ============================================================
+       11. Boot
+       ============================================================ */
+    async function boot() {
+      var h = location.hash || '';
+      if (h.indexOf('#u=') === 0) {
+        try {
+          applyLinkConfig(await decodeLinkConfig(h.slice(3)));
+        } catch (err) {
+          setNotice($('linkNotice'), 'This private link could not be read — it may be incomplete. Ask for the link again.', 'warn');
+        }
+      }
+      computeEffectivePrefill();
+      renderSections();
+      if (els.packagePreset) els.packagePreset.value = findPresetForPrefill();
+      lastCurrency = currentCurrency();
+      if (els.agreementRef && !String(els.agreementRef.value || '').trim()) els.agreementRef.value = msaNextRef(false);
+      if (els.agreementRef) applySync('agreementRef');
+      renderLegal();
+      applyMode();
+      renderUi();
+    }
+
+    /* expose a tiny read-only hook for automated tests */
+    window.__brandynx = {
+      sha256Hex: sha256Hex,
+      values: values,
+      evaluate: evaluate,
+      getPdf: function () { return pdfCache; },
+      getAccessHash: function () { return ACCESS_HASH; },
+      isEditUnlocked: function () { return editUnlocked; },
+      adminState: function () { return { code: admCodeEl.value, editCode: admEditCodeEl.value, link: admLinkEl.value, busy: admBusy, agreementRef: adm.agreementRef ? adm.agreementRef.value : '' }; },
+      getState: function () { return { passkey: { ok: passkey.ok, at: passkey.at, method: passkey.method }, signTime: signTime }; }
+    };
+    boot();
+  })();
+  </script>
+</body>
+</html>

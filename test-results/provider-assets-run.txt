@@ -1,0 +1,22 @@
+
+# Provider image assets
+  ok  provider signature + stamp PNGs generated
+  ok  alternate build created (708.7 KB)
+  ok  provider images inlined as data URLs at build time
+  ok  provider legal name locked from config
+  ok  agreement PDF embeds provider signature + stamp images (4 image objects)
+  ok  all three provider blocks marked SIGNED — SERVICE PROVIDER
+  ok  no pending countersignature markers remain
+  ok  provider signature certificate line printed
+  ok  cover document status reflects countersignature
+  ok  stamp box caption printed
+  ok  placeholder stamp box replaced by stamp image
+  ok  audit certificate still present
+  ok  invoice PDF embeds provider signature + stamp images (4 image objects)
+  ok  invoice shows real provider legal name
+  ok  invoice footer notes electronic signature
+  ok  invoice signatory block printed
+  ok  no console/page errors
+
+========================================
+17 passed, 0 failed

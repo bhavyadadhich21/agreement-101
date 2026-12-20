@@ -1,0 +1,251 @@
+
+# Load & privacy
+  ok  page title is Brandynx Sign
+  ok  robots meta is noindex
+  ok  pdf-lib is inlined (no CDN)
+  ok  agreement form renders
+  ok  15 MSA clauses rendered on page
+  ok  full clause 11 wording on page
+  ok  full clause 4 wording on page
+  ok  full clause 7 wording on page
+
+# SHA-256 matches Node crypto
+  ok  sha256("")
+  ok  sha256("BRANDYNX")
+  ok  sha256("BX-SAMPLE-CODE-01")
+  ok  sha256("héllo · wörld — ₹")
+  ok  sha256("aaaaaaaaaaaaaaaaaaaa…")
+  ok  sha256("नमस्ते")
+
+# Initial gating
+  ok  download disabled initially
+  ok  share disabled initially
+  ok  invoice button disabled initially
+  ok  0 of 3 milestones initially
+  ok  progress text 0 of 3
+  ok  only essential fields locked (providerLegalName,providerTradingName,providerLegalStatus,sowExtraRate,sowExcluded)
+  ok  package amount is editable (catalogue unlocked)
+  ok  currency select is editable
+  ok  currency offers INR and USD with INR prefilled
+  ok  field #f_providerGstin exists
+  ok  field #f_invoiceNumber exists
+  ok  field #f_invoiceDate exists
+  ok  field #f_invoiceDueDate exists
+  ok  GSTIN slot is empty by default (not invented)
+  ok  signature defaults to Type tab
+  ok  draw/upload panels hidden by default
+
+# Passkey requires access code first
+  ok  passkey before code shows warning
+  ok  passkey not verified without code
+
+# Access code
+  ok  wrong code rejected
+  ok  codeOk false for wrong code
+  ok  old demo code BRANDYNX no longer accepted
+  ok  correct code accepted
+  ok  code ok but milestone 2 still pending without passkey
+
+# Passkey (CDP virtual authenticator)
+  ok  passkey create flow verified
+  ok  first passkey flow used create/registered
+  ok  milestone 2 complete after code + passkey
+  ok  second passkey flow used existing credential assertion
+  ok  second passkey notice ok
+
+# Details validation
+  ok  invalid email keeps milestone 1 incomplete
+  ok  milestone 1 complete after all required fields + valid email
+  ok  milestone 1 marked done
+  ok  quote client name auto-synced
+  ok  related MSA ref auto-synced
+  ok  SOW project auto-synced
+  ok  quote contact auto-synced
+  ok  SOW related refs auto-synced
+
+# Live totals
+  ok  prefill totals: 45,000 + 18% = 53,100
+  ok  advance 50% and balance computed
+  ok  live total: 45000 + 5000 - 2000 = 48000, +18% = 56640
+  ok  discount above subtotal blocks milestone 1
+  ok  totals return to 53,100.00
+
+# Consent & signature
+  ok  download disabled: signature mismatch
+  ok  mismatch notice shown
+  ok  download disabled: only one checkbox
+  ok  milestone 3 complete (case/space-insensitive signature + both consents)
+  ok  download enabled when all 3 milestones complete
+  ok  share enabled when all 3 milestones complete
+  ok  signature preview shows typed text
+  ok  signature preview is italic
+  ok  unchecking consent disables download again
+  ok  all ok again after restoring signature
+  ok  milestones 2 and 3 marked done
+
+# PDF generation & download
+  ok  PDF has expected page count (10)
+  ok  filename ends with .pdf: Brandynx_Agreement_BRX-MSA-2026-001_Acme_Interiors_Pvt_Ltd_signed.pdf
+  ok  document hash is 64-char hex
+  ok  downloaded PDF size 181.6 KB
+  ok  downloaded file has %PDF header
+  ok  download filename matches: Brandynx_Agreement_BRX-MSA-2026-001_Acme_Interiors_Pvt_Ltd_signed.pdf
+  ok  download notice ok
+  ok  PDF contains "BRANDYNX"
+  ok  PDF contains "CLIENT DOCUMENTATION SYSTEM"
+  ok  PDF contains "MASTER SERVICE AGREEMENT"
+  ok  PDF contains "BRX/MSA/2026/001"
+  ok  PDF contains "Acme Interiors Pvt Ltd"
+  ok  PDF contains "priya@acmeinteriors.example"
+  ok  PDF contains "1. Appointment and documents"
+  ok  PDF contains "4. Fees, taxes and payment"
+  ok  PDF contains "7. Advertising and platform outcomes"
+  ok  PDF contains "11. Term, suspension and termination"
+  ok  PDF contains "not remedied within [15] days"
+  ok  PDF contains "14. Entire agreement and order of precedence"
+  ok  PDF contains "15. Signatures"
+  ok  PDF contains "Witness 1"
+  ok  PDF contains "Witness 2"
+  ok  PDF contains "SIGNED — SERVICE PROVIDER"
+  ok  PDF contains "Service Provider stamp / seal — affixed by Brandynx"
+  ok  PDF contains "Electronically signed by the Client and the Service Provider — countersigned and stamped"
+  ok  PDF contains "DIGITAL SIGNATURE CERTIFICATE"
+  ok  PDF contains "Certificate ID"
+  ok  PDF contains "Typed signature "Priya Sharma""
+  ok  PDF contains "CLIENT QUOTATION"
+  ok  PDF contains "BRX/Q/2026/001 v1"
+  ok  PDF contains "Selected package and commercial details"
+  ok  PDF contains "Total payable"
+  ok  PDF contains "INR 53,100.00"
+  ok  PDF contains "INR 26,550.00"
+  ok  PDF contains "Quotation acceptance"
+  ok  PDF contains "SCOPE OF WORK"
+  ok  PDF contains "BRX/SOW/2026/001 v1"
+  ok  PDF contains "A. Deliverables"
+  ok  PDF contains "Short-form videos / reels"
+  ok  PDF contains "B. Timeline and workflow"
+  ok  PDF contains "C. Revisions, exclusions and assumptions"
+  ok  PDF contains "D. Sign-off"
+  ok  PDF contains "INVOICE & PAYMENT RECORD"
+  ok  PDF contains "Payment tracking"
+  ok  PDF contains "Internal completion checklist"
+  ok  PDF contains "BRX/INV/2026/001"
+  ok  PDF contains "27ABCDE1234F1Z5"
+  ok  PDF contains "2 Jan 2027"
+  ok  PDF contains "Audit Record"
+  ok  PDF contains "Execution timestamp (UTC)"
+  ok  PDF contains "DOCUMENT HASH (SHA-256, AGREEMENT PAGES)"
+  ok  PDF contains "User agent"
+  ok  PDF contains "Consent — age & authority"
+  ok  PDF contains "Identity — device passkey"
+  ok  signatory name and capacity printed
+  ok  typed signature / signatory name appears in PDF
+  ok  audit page hash equals generated document hash
+  ok  signature date printed
+  ok  page numbering complete (10 pages)
+  ok  PDF uses Times-Italic (typed signature font)
+  ok  PDF uses Helvetica
+  ok  provider countersignature no longer pending (images configured)
+  ok  placeholder stamp box replaced by the provider stamp image
+  ok  provider signature certificate line printed
+  ok  agreement PDF embeds provider signature + stamp images (4 image objects)
+
+# Separate invoice PDF
+  ok  invoice button enabled once all milestones complete
+  ok  invoice filename: Brandynx_Invoice_BRX-INV-2026-001_Acme_Interiors_Pvt_Ltd.pdf
+  ok  invoice PDF downloaded (149.2 KB)
+  ok  invoice PDF contains "BRANDYNX"
+  ok  invoice PDF contains "TAX INVOICE"
+  ok  invoice PDF contains "Tax Invoice"
+  ok  invoice PDF contains "BRX/INV/2026/001"
+  ok  invoice PDF contains "19 Dec 2026"
+  ok  invoice PDF contains "2 Jan 2027"
+  ok  invoice PDF contains "SERVICE PROVIDER"
+  ok  invoice PDF contains "BILL TO"
+  ok  invoice PDF contains "Acme Interiors Pvt Ltd"
+  ok  invoice PDF contains "12 MG Road, Indore"
+  ok  invoice PDF contains "27ABCDE1234F1Z5"
+  ok  invoice PDF contains "Brandynx — legal contracting party to be confirmed"
+  ok  invoice PDF contains "Services and charges"
+  ok  invoice PDF contains "Social Media Growth Retainer"
+  ok  invoice PDF contains "GST / Tax"
+  ok  invoice PDF contains "18%"
+  ok  invoice PDF contains "INR 53,100.00"
+  ok  invoice PDF contains "INR 26,550.00"
+  ok  invoice PDF contains "Amount in words: Indian Rupees Fifty Three Thousand One Hundred Only"
+  ok  invoice PDF contains "Payment terms"
+  ok  invoice PDF contains "Declaration & authorisation"
+  ok  invoice PDF contains "Authorised signatory"
+  ok  invoice PDF contains "For Brandynx"
+  ok  invoice PDF contains "Page 1 of"
+  ok  invoice page numbering present
+  ok  invoice PDF embeds provider signature + stamp images (4 image objects)
+  ok  invoice footer notes electronic signature
+  ok  invoice is a standalone document (no MSA body text)
+  ok  invoice notice ok
+  ok  agreement PDF cache untouched by invoice generation
+
+# WhatsApp share
+  ok  navigator.share called with the PDF file
+  ok  shared file name matches
+  ok  share notice ok
+  ok  share falls back to download when Web Share is unavailable
+  ok  fallback notice explains manual WhatsApp attach
+
+# PDF invalidation, unicode sanitisation, mobile layout
+  ok  changing a field regenerates the PDF
+  ok  non-Latin characters replaced with ? in PDF
+  ok  no horizontal overflow on 390px mobile viewport (0px)
+
+# Signature: draw on pad
+  ok  invoice still enabled before switching signature mode
+  ok  draw pane shown
+  ok  empty draw pad does not count as a signature
+  ok  draw pad has usable size (643x150)
+  ok  drawn signature satisfies milestone 3
+  ok  drawn signature preview image shown
+  ok  preview meta says hand-drawn
+  ok  drawing a signature regenerates the PDF
+  ok  drawn-signature PDF embeds the signature image (6 image object(s))
+  ok  audit certificate records hand-drawn method
+  ok  audit signature record describes drawn signature
+  ok  draw PDF has digital signature certificate
+  ok  typed signature record not used in draw mode
+  ok  clearing the pad clears the signature
+
+# Signature: upload photo
+  ok  upload pane shown
+  ok  uploaded signature image satisfies milestone 3
+  ok  upload processed notice shown
+  ok  uploaded preview image shown
+  ok  uploading a signature regenerates the PDF
+  ok  uploaded-signature PDF embeds the signature image (6 image object(s))
+  ok  audit certificate records uploaded-image method
+  ok  audit signature record describes uploaded signature
+  ok  uploaded photo background removed (transparent 17790, ink 1775 of 19712)
+
+# Back to typed signature + USD currency
+  ok  typed signature restored when switching back
+  ok  typed preview text preserved
+  ok  USD currency formats totals without Indian grouping
+  ok  USD invoice shows USD amounts and US Dollars in words
+
+# Owner tools (#owner)
+  ok  owner view visible with #owner
+  ok  signing form hidden in owner mode
+  ok  owner hash matches Node sha256
+  ok  random code generator format: BX-JY9K-FFAL-L68Y
+  ok  random code hash matches Node sha256
+
+# Session state is in-memory only
+  ok  reload resets all milestones (nothing persisted)
+  ok  form values are not persisted
+  ok  no localStorage/sessionStorage writes
+
+# Console & network cleanliness
+  ok  no console errors
+  ok  no uncaught page errors
+  ok  no external network requests at runtime
+
+========================================
+210 passed, 0 failed
