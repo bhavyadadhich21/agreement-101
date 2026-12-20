@@ -1,4 +1,4 @@
-BRANDYNX.                                                                         TAX INVOICE · BRX/INV/2026/001
+BRANDYNX.                                                                       TAX INVOICE · BRX/INV/2026/001
 
 05 | TAX INVOICE
 
@@ -37,21 +37,21 @@ Authorised signatory
                                                            Priya Sharma, Managing Director
 Authorised Signatory, Brandynx
 
-Services and charges      Description                                                      Amount (INR)
+Services and charges      Description                                                       Amount (INR)
 
-Charge                    Social Media Growth Retainer — monthly content package     INR 45,000.00
-                          —                                                                  INR 0.00
-Package                   —                                                                 -INR 0.00
+Charge                    Growth — Monthly Social Media Retainer                    INR 2,20,000.00
+                          —                                                                   INR 0.00
+Package                   —                                                                  -INR 0.00
 Additional services       Package + additional services - discount
-Discount                  GST / applicable taxes @ 18% · GSTIN 27ABCDE1234F1Z5     INR 45,000.00
-Subtotal                  Total amount payable by the Client                           INR 8,100.00
+Discount                  GST / applicable taxes @ 18% · GSTIN 27ABCDE1234F1Z5    INR 2,20,000.00
+Subtotal                  Total amount payable by the Client                          INR 39,600.00
 GST / Tax                 Due on acceptance (50%)
-Total payable             On the agreed milestone or billing schedule             INR 53,100.00
+Total payable             On the agreed milestone or billing schedule           INR 2,59,600.00
 Advance due
-Balance due                                                                          INR 26,550.00
-                                                                                     INR 26,550.00
+Balance due                                                                         INR 1,29,800.00
+                                                                                    INR 1,29,800.00
 
-Amount in words: Indian Rupees Fifty Three Thousand One Hundred Only
+Amount in words: Indian Rupees Two Lakh Fifty Nine Thousand Six Hundred Only
 
 Payment terms             Bank transfer (NEFT / IMPS) or UPI — invoice and payment details are issued by
                           Brandynx
@@ -60,12 +60,18 @@ Payment method / details
 BRANDYNX · Tax Invoice · Electronically signed  BRX/INV/2026/001                                          Page 1 of 2
 BRANDYNX.                                                                                                                      TAX INVOICE · BRX/INV/2026/001
 
-Advance / balance  INR 26,550.00 (50%) on acceptance · INR 26,550.00 on the agreed milestone or billing
+Advance / balance  INR 1,29,800.00 (50%) on acceptance · INR 1,29,800.00 on the agreed milestone or billing
 Tax treatment      schedule
 
                    GST / tax is computed at 18% on the subtotal. Confirm the User's GST registration, place
                    of supply, SAC code and applicable tax treatment with a qualified accountant before issuing
                    this invoice.
+
+Notes
+
+Package prices are monthly retainers. Payment schedule, invoice currency, applicable taxes and payment method are
+confirmed in the service agreement. Two reasonable revision rounds per creative are included. Bonus videos are included at
+no extra cost and follow the same brief, revision and approval process as standard videos.
 
 Declaration & authorisation
 

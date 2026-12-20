@@ -121,6 +121,15 @@
     .pkg-info-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:6px}
     .pkg-info-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 12px;font-size:12.5px;color:#5d5146;padding:3px 0;line-height:1.45}
     .pkg-info-row b{color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding-top:1px}
+    .addon-ref{margin:14px 0 0;border:1px solid #eadfce;border-radius:14px;background:#fbf7f1}
+    .addon-ref summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;gap:10px}
+    .addon-ref summary::-webkit-details-marker{display:none}
+    .addon-body{padding:0 16px 14px}
+    .addon-note{font-size:12px;color:#5d5146;margin:0 0 8px;line-height:1.45}
+    .addon-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px}
+    .addon-item{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#3c3128;border-bottom:1px dashed #eadfce;padding:5px 0}
+    .addon-item span:last-child{color:#5d5146;white-space:nowrap}
+    @media (max-width:600px){.addon-list{grid-template-columns:1fr}}
     .checkline{display:flex;gap:11px;align-items:flex-start;flex-wrap:nowrap;font-size:12.5px;color:#5d5146;margin:14px 0 0;line-height:1.5;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
     .checkline span{flex:1;min-width:0}
     .checkline input{width:18px;height:18px;min-height:0;flex:none;margin-top:1px;accent-color:var(--green);padding:0}
@@ -254,6 +263,13 @@
               <div class="totals-row soft"><span>Balance</span><span id="tBal">—</span></div>
               <div class="notice warn" id="totalNotice" role="status"></div>
             </div>
+            <details class="addon-ref" id="addonRef" hidden>
+              <summary><span>Optional add-ons · indicative starting prices <span id="addonCount"></span></span><span>▾</span></summary>
+              <div class="addon-body">
+                <p class="addon-note">Optional services outside the selected package. Starting prices are indicative — final scope and pricing are confirmed in writing before work begins.</p>
+                <div class="addon-list" id="addonList"></div>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -480,6 +496,7 @@
     var PROVIDER = CFG.provider || {};
     var PREFILL = CFG.prefill || {};
     var PACKAGES = Array.isArray(CFG.packages) ? CFG.packages : [];
+    var ADDONS = Array.isArray(CFG.addOns) ? CFG.addOns : [];
     var ACCESS_HASH = String(CFG.accessHash || '').toLowerCase();
     var EDIT_HASH = String(CFG.editHash || '').toLowerCase();
     var LOCKED = {};
@@ -939,7 +956,10 @@
       return false;
     }
     function currentCurrency() { return (els.currency && els.currency.value === 'USD') ? 'USD' : 'INR'; }
-    function presetAmount(p, cur) { return convertCurrencyAmount(num(p && p.amount), 'INR', cur === 'USD' ? 'USD' : 'INR'); }
+    function presetAmount(p, cur) {
+      var base = p && String(p.currency || 'INR').trim().toUpperCase() === 'USD' ? 'USD' : 'INR';
+      return convertCurrencyAmount(num(p && p.amount), base, cur === 'USD' ? 'USD' : 'INR');
+    }
     var fxMemo = {};
     var lastCurrency = null;
     function handleCurrencyChange() {
@@ -1058,6 +1078,10 @@
       var tax = amount * rate / 100, total = amount + tax;
       row('Package', p.name || '—');
       row('Price', fmtMoney(amount, cur) + ' + ' + rate + '% GST = ' + fmtMoney(total, cur) + ' · ' + adv + '% advance = ' + fmtMoney(total * adv / 100, cur));
+      if (p.tagline || p.idealFor) row('Ideal for', [p.tagline, p.idealFor].filter(Boolean).join(' — '));
+      if (p.priceNote) row('Fee range', p.priceNote);
+      if (p.videoValue) row('Video value', p.videoValue);
+      if (p.serviceSupport) row('Service & support', p.serviceSupport);
       var dl = p.deliverables || {}, delLines = [];
       DELIVERABLES.forEach(function (d) {
         var q = dl['del' + d.key + 'Qty'], n = dl['del' + d.key + 'Notes'];
@@ -1067,6 +1091,21 @@
       var pf = p.fields || {}, proc = [];
       PACKAGE_PROCESS_IDS.forEach(function (fid) { if (pf[fid]) proc.push(PACKAGE_PROCESS_LABELS[fid] + ': ' + pf[fid]); });
       row('Process', proc.join(' · '));
+      box.hidden = false;
+    }
+
+    function renderAddOns() {
+      var box = $('addonRef'), list = $('addonList'), cnt = $('addonCount');
+      if (!box || !list) return;
+      list.innerHTML = '';
+      if (!ADDONS.length) { box.hidden = true; return; }
+      ADDONS.forEach(function (a) {
+        var it = document.createElement('div'); it.className = 'addon-item';
+        var n = document.createElement('span'); n.textContent = a.name || '';
+        var pr = document.createElement('span'); pr.textContent = a.price || '';
+        it.appendChild(n); it.appendChild(pr); list.appendChild(it);
+      });
+      if (cnt) cnt.textContent = '(' + ADDONS.length + ')';
       box.hidden = false;
     }
 
@@ -3230,7 +3269,8 @@
       var pkg = packageById(adm.package.value);
       if (pkg) {
         prefill.packageName = pkg.name || '';
-        prefill.packageAmount = pkg.amount != null ? String(pkg.amount) : '';
+        var pcur = effectivePrefill.currency === 'USD' ? 'USD' : 'INR';
+        prefill.packageAmount = pkg.amount != null && String(pkg.amount).trim() !== '' ? fmtAmountInput(presetAmount(pkg, pcur)) : '';
         var dl = pkg.deliverables || {};
         DELIVERABLES.forEach(function (d) {
           ['Qty', 'Notes'].forEach(function (col) {
@@ -3377,6 +3417,7 @@
       }
       computeEffectivePrefill();
       renderSections();
+      renderAddOns();
       if (els.packagePreset) els.packagePreset.value = findPresetForPrefill();
       lastCurrency = currentCurrency();
       if (els.agreementRef && !String(els.agreementRef.value || '').trim()) els.agreementRef.value = msaNextRef(false);

@@ -63,6 +63,7 @@ const cfg = {
   provider: defaultCfg.provider,
   locked: Array.isArray(defaultCfg.locked) ? defaultCfg.locked : [],
   packages: Array.isArray(defaultCfg.packages) ? defaultCfg.packages : [],
+  addOns: Array.isArray(defaultCfg.addOns) ? defaultCfg.addOns : [],
   prefill
 };
 const cfgPath = path.join(ROOT, 'clients', slug + '.json');

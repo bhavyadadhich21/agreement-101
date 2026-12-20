@@ -54,9 +54,19 @@ export function build(configPath, outPath, opts = {}) {
         label: String(p.label || p.name || ('Package ' + (i + 1))),
         name: String(p.name || p.label || ''),
         amount: p.amount == null ? '' : String(p.amount),
+        currency: String(p.currency || ''),
+        tagline: String(p.tagline || ''),
+        idealFor: String(p.idealFor || ''),
+        videoValue: String(p.videoValue || ''),
+        serviceSupport: String(p.serviceSupport || ''),
+        priceNote: String(p.priceNote || ''),
         deliverables: p.deliverables && typeof p.deliverables === 'object' ? p.deliverables : {},
         fields: p.fields && typeof p.fields === 'object' ? p.fields : {}
       }))
+    : [];
+
+  const addOns = Array.isArray(cfg.addOns)
+    ? cfg.addOns.filter((a) => a && typeof a === 'object' && a.name).map((a) => ({ name: String(a.name), price: String(a.price || '') }))
     : [];
 
   const appConfig = {
@@ -67,6 +77,7 @@ export function build(configPath, outPath, opts = {}) {
     editHash,
     fxRate: cfg.fxRate == null || cfg.fxRate === '' ? '' : String(cfg.fxRate),
     packages,
+    addOns,
     prefill: cfg.prefill || {}
   };
   const configJson = JSON.stringify(appConfig)

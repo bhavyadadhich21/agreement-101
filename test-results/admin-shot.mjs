@@ -22,7 +22,7 @@ await page.goto(url, { waitUntil: 'load' });
 await page.waitForFunction(() => { const a = window.__brandynx.adminState(); return a.link.length > 100 && !a.busy; }, null, { timeout: 8000 });
 await page.fill('#admClientLegalName', 'Nova Cafe LLP');
 await page.fill('#admClientEmail', 'owner@novacafe.example');
-await page.selectOption('#admPackage', 'starter');
+await page.selectOption('#admPackage', 'essential');
 await page.waitForFunction(() => { const a = window.__brandynx.adminState(); return !a.busy && a.link.length > 100; }, null, { timeout: 8000 });
 await page.waitForTimeout(250);
 await page.screenshot({ path: path.join(OUT, 'admin-view.png'), fullPage: true });

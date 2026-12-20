@@ -125,12 +125,15 @@ try {
   const editableByClient = ['clientLegalName', 'clientEmail', 'clientPhone', 'clientAddress', 'projectName', 'currency', 'additionalAmount', 'discountType', 'discountAmount', 'tlApprovalChannel', 'invoiceNumber', 'invoiceDate', 'invoiceDueDate', 'sowObjective', 'tlBriefDue', 'tlApprovalDetails'];
   for (const id of editableByClient) check(!lockedSet.has(id) && await page.locator('#f_' + id).getAttribute('readonly') === null && !(await page.locator('#f_' + id).isDisabled()), 'client-editable field ' + id + ' is not locked');
   const presetOpts = await page.evaluate(() => Array.from(document.getElementById('f_packagePreset').options).map((o) => o.value));
-  check(presetOpts.join(',') === 'custom,starter,growth,premium', 'package options offered', presetOpts.join(','));
+  check(presetOpts.join(',') === 'custom,essential,growth,premium,elite,enterprise', 'package options offered', presetOpts.join(','));
   check((await page.inputValue('#f_packagePreset')) === 'growth', 'Growth package preselected to match the default prefill');
   const pkgInfoInit = await page.locator('#packageInfo').evaluate((el) => el.textContent);
   check(await page.locator('#packageInfo').isVisible() && pkgInfoInit.includes('Package option · Growth'), 'package info box shown for the selected package', pkgInfoInit.slice(0, 80));
-  check(pkgInfoInit.includes('INR 45,000.00') && pkgInfoInit.includes('18% GST = INR 53,100.00') && pkgInfoInit.includes('50% advance = INR 26,550.00'), 'package info shows price, GST and advance', pkgInfoInit);
-  check(pkgInfoInit.includes('Platforms / channels: Instagram, Facebook, YouTube Shorts') && pkgInfoInit.includes('Client feedback window: 2 business days') && pkgInfoInit.includes('Included revision rounds: 2'), 'package info shows process details', pkgInfoInit);
+  check(pkgInfoInit.includes('INR 2,20,000.00') && pkgInfoInit.includes('18% GST = INR 2,59,600.00') && pkgInfoInit.includes('50% advance = INR 1,29,800.00'), 'package info shows price, GST and advance', pkgInfoInit);
+  check(pkgInfoInit.includes('Platforms / channels: Up to 2 social media platforms') && pkgInfoInit.includes('Client feedback window: 2 business days') && pkgInfoInit.includes('Included revision rounds: 2'), 'package info shows process details', pkgInfoInit);
+  check(pkgInfoInit.includes('Consistency with a stronger growth rhythm') && pkgInfoInit.includes('16 total videos per month (12 standard + 4 bonus)') && pkgInfoInit.includes('Priority communication and a monthly strategy review.'), 'package info shows catalogue details (ideal for, video value, service & support)', pkgInfoInit);
+  const addonInfo = await page.evaluate(() => ({ hidden: document.getElementById('addonRef').hidden, count: document.querySelectorAll('#addonList .addon-item').length, text: document.getElementById('addonList').textContent }));
+  check(!addonInfo.hidden && addonInfo.count === 9 && addonInfo.text.includes('Logo & brand identity') && addonInfo.text.includes('USD 1,500'), 'optional add-ons reference lists the 9 catalogue add-ons', JSON.stringify({ hidden: addonInfo.hidden, count: addonInfo.count }));
   const roleInPage = await page.evaluate(() => document.getElementById('appView').textContent);
   check(!/Service Provider|Service provider/i.test(roleInPage), 'no "Service Provider" role text remains in the signing view');
   const legalText2 = await page.evaluate(() => document.getElementById('legalDoc').textContent);
@@ -242,11 +245,11 @@ try {
   await page.waitForTimeout(150);
   check((await page.inputValue('#f_taxRate')) === '12', 'unlocked tax rate accepts a manual edit');
   await page.fill('#f_taxRate', '18');
-  await page.fill('#f_packageAmount', '52000');
+  await page.fill('#f_packageAmount', '230000');
   await page.waitForTimeout(150);
   check((await page.inputValue('#f_packagePreset')) === 'custom' && await page.locator('#packageInfo').isHidden(), 'manual package edit switches to Custom and hides package info');
   await page.selectOption('#f_packagePreset', 'growth');
-  check((await page.inputValue('#f_packageAmount')) === '45000' && await page.locator('#packageInfo').isVisible(), 'reselecting a package rewrites the locked amount');
+  check((await page.inputValue('#f_packageAmount')) === '220000' && await page.locator('#packageInfo').isVisible(), 'reselecting a package rewrites the locked amount');
   await page.click('#editUnlockBtn');
   en = await notice('editNotice');
   check(en.cls.includes('info') && !(await page.evaluate(() => window.__brandynx.isEditUnlocked())), 'Lock again locks the fields', en.text);
@@ -352,36 +355,47 @@ try {
   /* ---------- 7b. Package preset options ---------- */
   section('Package options');
   check((await page.inputValue('#f_packagePreset')) === 'custom', 'filling editable process values switched the package option to Custom');
-  await page.selectOption('#f_packagePreset', 'starter');
-  check((await page.inputValue('#f_packageName')) === 'Social Media Starter — monthly content package', 'Starter preset fills package name', await page.inputValue('#f_packageName'));
-  check((await page.inputValue('#f_packageAmount')) === '25000', 'Starter preset fills package amount');
-  check((await page.inputValue('#f_delReelsQty')) === '6 / month · 9:16, 20–40 sec' && (await page.inputValue('#f_delReportingQty')) === '1 monthly report', 'Starter preset fills deliverables');
-  check((await page.inputValue('#f_sowPlatforms')) === 'Instagram, Facebook' && (await page.inputValue('#f_tlFeedbackWindow')) === '3 business days' && (await page.inputValue('#f_sowRevisionRounds')) === '1', 'Starter preset fills process fields (platforms, feedback window, revisions)', [await page.inputValue('#f_sowPlatforms'), await page.inputValue('#f_tlFeedbackWindow'), await page.inputValue('#f_sowRevisionRounds')].join(' | '));
-  check((await page.inputValue('#f_tlFinalDelivery')).startsWith('Monthly batch') && (await page.inputValue('#f_sowAssumptions')).startsWith('One monthly content batch planned'), 'Starter preset fills delivery cadence and assumptions');
-  const pkgInfoStarter = await page.locator('#packageInfo').evaluate((el) => el.textContent);
-  check(pkgInfoStarter.includes('Package option · Starter') && pkgInfoStarter.includes('INR 25,000.00 + 18% GST = INR 29,500.00 · 50% advance = INR 14,750.00'), 'package info updates to Starter price and advance', pkgInfoStarter);
-  check(pkgInfoStarter.includes('Platforms / channels: Instagram, Facebook') && pkgInfoStarter.includes('Included revision rounds: 1'), 'package info updates to Starter process');
-  check(await page.evaluate(() => document.getElementById('tPkg').textContent === 'INR 25,000.00' && document.getElementById('tTotal').textContent === 'INR 29,500.00'), 'totals recompute for Starter (25,000 + 18% = 29,500)');
+  await page.selectOption('#f_packagePreset', 'essential');
+  check((await page.inputValue('#f_packageName')) === 'Essential — Monthly Social Media Retainer', 'Essential preset fills package name', await page.inputValue('#f_packageName'));
+  check((await page.inputValue('#f_packageAmount')) === '132000', 'Essential preset fills package amount (USD 1,500 × 88)');
+  check((await page.inputValue('#f_delReelsQty')) === '8 standard + 2 bonus = 10 / month' && (await page.inputValue('#f_delReportingQty')) === 'Monthly', 'Essential preset fills deliverables');
+  check((await page.inputValue('#f_sowPlatforms')) === 'Instagram (1 platform)' && (await page.inputValue('#f_tlFeedbackWindow')) === '3 business days' && (await page.inputValue('#f_sowRevisionRounds')) === '2', 'Essential preset fills process fields (platforms, feedback window, revisions)', [await page.inputValue('#f_sowPlatforms'), await page.inputValue('#f_tlFeedbackWindow'), await page.inputValue('#f_sowRevisionRounds')].join(' | '));
+  check((await page.inputValue('#f_tlFinalDelivery')).startsWith('Monthly retainer') && (await page.inputValue('#f_sowAssumptions')).startsWith('Monthly retainer. 10 total short-form videos'), 'Essential preset fills delivery cadence and assumptions');
+  const pkgInfoEssential = await page.locator('#packageInfo').evaluate((el) => el.textContent);
+  check(pkgInfoEssential.includes('Package option · Essential') && pkgInfoEssential.includes('INR 1,32,000.00 + 18% GST = INR 1,55,760.00 · 50% advance = INR 77,880.00'), 'package info updates to Essential price and advance', pkgInfoEssential);
+  check(pkgInfoEssential.includes('Platforms / channels: Instagram (1 platform)') && pkgInfoEssential.includes('Included revision rounds: 2') && pkgInfoEssential.includes('10 total videos per month (8 standard + 2 bonus)'), 'package info updates to Essential process and video value');
+  check(await page.evaluate(() => document.getElementById('tPkg').textContent === 'INR 1,32,000.00' && document.getElementById('tTotal').textContent === 'INR 1,55,760.00'), 'totals recompute for Essential (1,32,000 + 18% = 1,55,760)');
   await page.selectOption('#f_packagePreset', 'premium');
-  check((await page.inputValue('#f_packageName')) === 'Social Media Premium Retainer — monthly content package' && (await page.inputValue('#f_packageAmount')) === '75000', 'Premium preset fills name and amount');
-  check((await page.inputValue('#f_delReelsQty')) === '20 / month · 9:16, 20–40 sec' && (await page.inputValue('#f_delStrategyQty')) === '1 monthly content calendar + 2 strategy calls', 'Premium preset fills deliverables');
-  check((await page.inputValue('#f_sowPlatforms')) === 'Instagram, Facebook, YouTube Shorts, LinkedIn' && (await page.inputValue('#f_tlFeedbackWindow')) === '1 business day' && (await page.inputValue('#f_sowRevisionRounds')) === '3', 'Premium preset fills process fields');
-  check((await page.inputValue('#f_tlFinalDelivery')).startsWith('Bi-weekly content batches') && (await page.inputValue('#f_sowAssumptions')).includes('priority turnaround'), 'Premium preset fills delivery cadence and assumptions');
+  check((await page.inputValue('#f_packageName')) === 'Premium — Monthly Social Media Retainer' && (await page.inputValue('#f_packageAmount')) === '352000', 'Premium preset fills name and amount');
+  check((await page.inputValue('#f_delReelsQty')) === '16 standard + 6 bonus = 22 / month' && (await page.inputValue('#f_delStrategyQty')) === 'Monthly', 'Premium preset fills deliverables');
+  check((await page.inputValue('#f_sowPlatforms')) === 'Up to 3 social media platforms' && (await page.inputValue('#f_tlFeedbackWindow')) === '1 business day' && (await page.inputValue('#f_sowRevisionRounds')) === '2', 'Premium preset fills process fields');
+  check((await page.inputValue('#f_tlFinalDelivery')).startsWith('Monthly retainer') && (await page.inputValue('#f_sowAssumptions')).includes('22 total short-form videos per month (16 standard + 6 bonus)'), 'Premium preset fills delivery cadence and assumptions');
   const pkgInfoPremium = await page.locator('#packageInfo').evaluate((el) => el.textContent);
-  check(pkgInfoPremium.includes('Package option · Premium') && pkgInfoPremium.includes('INR 75,000.00 + 18% GST = INR 88,500.00 · 50% advance = INR 44,250.00'), 'package info updates to Premium price', pkgInfoPremium);
+  check(pkgInfoPremium.includes('Package option · Premium') && pkgInfoPremium.includes('INR 3,52,000.00 + 18% GST = INR 4,15,360.00 · 50% advance = INR 2,07,680.00'), 'package info updates to Premium price', pkgInfoPremium);
+  await page.selectOption('#f_packagePreset', 'elite');
+  check((await page.inputValue('#f_packageName')) === 'Elite Brand Partner — Monthly Social Media Retainer' && (await page.inputValue('#f_packageAmount')) === '528000', 'Elite preset fills name and amount');
+  check((await page.inputValue('#f_delReelsQty')) === '20 standard + 8 bonus = 28 / month' && (await page.inputValue('#f_delReportingQty')) === 'Weekly + monthly', 'Elite preset fills deliverables');
+  check((await page.inputValue('#f_sowPlatforms')) === 'Up to 4 social media platforms' && (await page.inputValue('#f_tlFeedbackWindow')) === '1 business day' && (await page.inputValue('#f_sowRevisionRounds')) === '2', 'Elite preset fills process fields');
+  const pkgInfoElite = await page.locator('#packageInfo').evaluate((el) => el.textContent);
+  check(pkgInfoElite.includes('Package option · Elite Brand Partner') && pkgInfoElite.includes('INR 5,28,000.00 + 18% GST = INR 6,23,040.00 · 50% advance = INR 3,11,520.00') && pkgInfoElite.includes('28 total videos per month (20 standard + 8 bonus)'), 'package info updates to Elite price and video value', pkgInfoElite);
+  await page.selectOption('#f_packagePreset', 'enterprise');
+  check((await page.inputValue('#f_packageName')) === 'Enterprise — Custom Engagement (monthly, custom-scoped)' && (await page.inputValue('#f_packageAmount')) === '704000', 'Enterprise preset fills name and starting amount');
+  check((await page.inputValue('#f_delReelsQty')) === 'Custom' && (await page.inputValue('#f_tlFeedbackWindow')) === 'As agreed in writing', 'Enterprise preset fills custom deliverables and feedback window');
+  const pkgInfoEnterprise = await page.locator('#packageInfo').evaluate((el) => el.textContent);
+  check(pkgInfoEnterprise.includes('Package option · Enterprise') && pkgInfoEnterprise.includes('INR 7,04,000.00 + 18% GST = INR 8,30,720.00 · 50% advance = INR 4,15,360.00') && pkgInfoEnterprise.includes('USD 8,000–USD 12,000'), 'package info shows Enterprise starting fee and indicative range', pkgInfoEnterprise);
   await page.selectOption('#f_packagePreset', 'growth');
-  check((await page.inputValue('#f_packageAmount')) === '45000' && (await page.inputValue('#f_delReelsQty')) === '12 / month · 9:16, 20–40 sec' && (await page.inputValue('#f_delReportingNotes')) === 'Email / WhatsApp', 'Growth preset restores the default package and deliverables');
-  check((await page.inputValue('#f_sowPlatforms')) === 'Instagram, Facebook, YouTube Shorts' && (await page.inputValue('#f_tlFeedbackWindow')) === '2 business days' && (await page.inputValue('#f_sowRevisionRounds')) === '2', 'Growth preset restores the process fields');
-  check((await page.inputValue('#f_tlFinalDelivery')).startsWith('Monthly content calendar') && (await page.inputValue('#f_sowAssumptions')).startsWith('One monthly content batch plus one strategy'), 'Growth preset restores delivery cadence and assumptions');
+  check((await page.inputValue('#f_packageAmount')) === '220000' && (await page.inputValue('#f_delReelsQty')) === '12 standard + 4 bonus = 16 / month' && (await page.inputValue('#f_delReportingNotes')) === 'Monthly analytics and monthly strategy review; priority communication', 'Growth preset restores the default package and deliverables');
+  check((await page.inputValue('#f_sowPlatforms')) === 'Up to 2 social media platforms' && (await page.inputValue('#f_tlFeedbackWindow')) === '2 business days' && (await page.inputValue('#f_sowRevisionRounds')) === '2', 'Growth preset restores the process fields');
+  check((await page.inputValue('#f_tlFinalDelivery')).startsWith('Monthly retainer') && (await page.inputValue('#f_sowAssumptions')).startsWith('Monthly retainer. 16 total short-form videos'), 'Growth preset restores delivery cadence and assumptions');
   const pkgInfoGrowth = await page.locator('#packageInfo').evaluate((el) => el.textContent);
-  check(pkgInfoGrowth.includes('Package option · Growth') && pkgInfoGrowth.includes('INR 45,000.00 + 18% GST = INR 53,100.00 · 50% advance = INR 26,550.00'), 'package info back to Growth price', pkgInfoGrowth);
-  await page.fill('#f_packageAmount', '46000');
+  check(pkgInfoGrowth.includes('Package option · Growth') && pkgInfoGrowth.includes('INR 2,20,000.00 + 18% GST = INR 2,59,600.00 · 50% advance = INR 1,29,800.00'), 'package info back to Growth price', pkgInfoGrowth);
+  await page.fill('#f_packageAmount', '230000');
   check((await page.inputValue('#f_packagePreset')) === 'custom' && await page.locator('#packageInfo').isHidden(), 'manual edit switches the package option to Custom');
   await page.fill('#f_tlFeedbackWindow', '5 business days');
   await page.selectOption('#f_packagePreset', 'growth');
-  check((await page.inputValue('#f_packageAmount')) === '45000' && (await page.inputValue('#f_packagePreset')) === 'growth' && (await page.inputValue('#f_tlFeedbackWindow')) === '2 business days', 'reselecting Growth restores the preset values');
+  check((await page.inputValue('#f_packageAmount')) === '220000' && (await page.inputValue('#f_packagePreset')) === 'growth' && (await page.inputValue('#f_tlFeedbackWindow')) === '2 business days', 'reselecting Growth restores the preset values');
   await page.click('#editUnlockBtn');
-  check(!(await page.evaluate(() => window.__brandynx.isEditUnlocked())) && await page.locator('#f_packageAmount').getAttribute('readonly') !== null && (await page.inputValue('#f_packageAmount')) === '45000' && await page.locator('#f_sowPlatforms').getAttribute('readonly') !== null, 'essentials locked again before signing, values kept');
+  check(!(await page.evaluate(() => window.__brandynx.isEditUnlocked())) && await page.locator('#f_packageAmount').getAttribute('readonly') !== null && (await page.inputValue('#f_packageAmount')) === '220000' && await page.locator('#f_sowPlatforms').getAttribute('readonly') !== null, 'essentials locked again before signing, values kept');
   st = await state();
   check(st.m1 && st.allOk === false && st.missing.length === 0, 'preset changes keep milestone 1 valid');
 
@@ -389,22 +403,22 @@ try {
   section('Live totals');
   const totals = async () => page.evaluate(() => ['tPkg', 'tAdd', 'tDisc', 'tSub', 'tRate', 'tTax', 'tTotal', 'tAdv', 'tBal'].reduce((o, id) => { o[id] = document.getElementById(id).textContent; return o; }, {}));
   let t = await totals();
-  check(t.tPkg === 'INR 45,000.00' && t.tTax === 'INR 8,100.00' && t.tTotal === 'INR 53,100.00', 'prefill totals: 45,000 + 18% = 53,100', JSON.stringify(t));
-  check(t.tAdv === 'INR 26,550.00' && t.tBal === 'INR 26,550.00', 'advance 50% and balance computed');
+  check(t.tPkg === 'INR 2,20,000.00' && t.tTax === 'INR 39,600.00' && t.tTotal === 'INR 2,59,600.00', 'prefill totals: 2,20,000 + 18% = 2,59,600', JSON.stringify(t));
+  check(t.tAdv === 'INR 1,29,800.00' && t.tBal === 'INR 1,29,800.00', 'advance 50% and balance computed');
   await page.fill('#f_additionalDesc', 'One-off brand shoot edit');
   await page.fill('#f_additionalAmount', '5000');
   await page.fill('#f_discountDesc', 'Annual commitment');
   await page.fill('#f_discountAmount', '2000');
   t = await totals();
-  check(t.tSub === 'INR 48,000.00' && t.tTax === 'INR 8,640.00' && t.tTotal === 'INR 56,640.00', 'live total: 45000 + 5000 - 2000 = 48000, +18% = 56640', JSON.stringify(t));
+  check(t.tSub === 'INR 2,23,000.00' && t.tTax === 'INR 40,140.00' && t.tTotal === 'INR 2,63,140.00', 'live total: 220000 + 5000 - 2000 = 223000, +18% = 263140', JSON.stringify(t));
   await page.selectOption('#f_discountType', 'Percentage');
   await page.fill('#f_discountAmount', '10');
   t = await totals();
-  check(t.tDisc === '-INR 5,000.00 (10%)' && t.tSub === 'INR 45,000.00' && t.tTax === 'INR 8,100.00' && t.tTotal === 'INR 53,100.00', 'percentage discount: 10% of 50,000 = 5,000 off, total back to 53,100', JSON.stringify(t));
+  check(t.tDisc === '-INR 22,500.00 (10%)' && t.tSub === 'INR 2,02,500.00' && t.tTax === 'INR 36,450.00' && t.tTotal === 'INR 2,38,950.00', 'percentage discount: 10% of 225,000 = 22,500 off, total 238,950', JSON.stringify(t));
   await page.fill('#f_discountAmount', '150');
   st = await state();
   check(!st.m1 && (await notice('totalNotice')).text.includes('Discount percentage cannot exceed 100%'), 'discount percentage above 100 blocks milestone 1');
-  await page.fill('#f_discountAmount', '60000');
+  await page.fill('#f_discountAmount', '260000');
   st = await state();
   check(!st.m1 && (await notice('totalNotice')).cls.includes('warn'), 'discount above subtotal blocks milestone 1 (amount mode)');
   await page.selectOption('#f_discountType', 'Amount');
@@ -415,7 +429,7 @@ try {
   await page.locator('#f_discountAmount').fill('0');
   await page.locator('#f_additionalDesc').fill('');
   t = await totals();
-  check(t.tTotal === 'INR 53,100.00', 'totals return to 53,100.00', JSON.stringify(t));
+  check(t.tTotal === 'INR 2,59,600.00', 'totals return to 2,59,600.00', JSON.stringify(t));
 
   /* ---------- 9. Consent & signature ---------- */
   section('Consent & signature');
@@ -491,7 +505,7 @@ try {
     'Electronically signed by the Client and the User — countersigned and stamped',
     'DIGITAL SIGNATURE CERTIFICATE', 'Certificate ID',
     'CLIENT QUOTATION', 'BRX/Q/2026/001 v1', 'Selected package and commercial details', 'Total payable',
-    'INR 53,100.00', 'INR 26,550.00', 'Quotation acceptance', 'User acceptance',
+    'INR 2,59,600.00', 'INR 1,29,800.00', 'Quotation acceptance', 'User acceptance',
     'SCOPE OF WORK', 'BRX/SOW/2026/001 v1', 'A. Deliverables', 'Short-form videos / reels', 'B. Timeline and workflow',
     'C. Revisions, exclusions and assumptions', 'D. Sign-off', 'User sign-off',
     'INVOICE & PAYMENT RECORD', 'Payment tracking', 'Internal completion checklist',
@@ -550,8 +564,8 @@ try {
     'BRANDYNX', 'TAX INVOICE', 'Tax Invoice', 'BRX/INV/2026/001', '19 Dec 2026', '2 Jan 2027',
     'USER', 'BILL TO', 'Acme Interiors Pvt Ltd', '12 MG Road, Indore', '+91 98765 43210',
     '27ABCDE1234F1Z5', 'Brandynx — legal contracting party to be confirmed', 'Authorised signatory',
-    'Services and charges', 'Social Media Growth Retainer', 'GST / Tax', '18%',
-    'INR 53,100.00', 'INR 26,550.00', 'Amount in words: Indian Rupees Fifty Three Thousand One Hundred Only',
+    'Services and charges', 'Monthly Social Media Retainer', 'GST / Tax', '18%',
+    'INR 2,59,600.00', 'INR 1,29,800.00', 'Amount in words: Indian Rupees Two Lakh Fifty Nine Thousand Six Hundred Only',
     'Payment terms', 'Declaration & authorisation', 'For Brandynx',
     'Page 1 of'
   ];
@@ -708,29 +722,33 @@ try {
   section('USD currency');
   /* 12b. Currency auto-conversion + percentage discount */
   section('Currency auto-conversion & discount percentage');
+  await page.fill('#editCodeInput', cfg.editCode);
+  await page.click('#editUnlockBtn');
+  await page.fill('#f_sowExtraRate', 'INR 1,500 per extra revision or out-of-scope deliverable');
+  await page.click('#editUnlockBtn');
   await page.fill('#f_additionalDesc', 'One-off brand shoot edit');
   await page.fill('#f_additionalAmount', '8800');
   await page.fill('#f_discountDesc', 'Annual commitment');
   await page.fill('#f_discountAmount', '880');
   t = await totals();
-  check(t.tSub === 'INR 52,920.00' && t.tTotal === 'INR 62,445.60', 'INR baseline before switch: 45000 + 8800 - 880 = 52920, +18% = 62445.60', JSON.stringify(t));
+  check(t.tSub === 'INR 2,27,920.00' && t.tTotal === 'INR 2,68,945.60', 'INR baseline before switch: 220000 + 8800 - 880 = 227920, +18% = 268945.60', JSON.stringify(t));
   await page.selectOption('#f_currency', 'USD');
   await page.waitForTimeout(150);
-  check((await page.inputValue('#f_packageAmount')) === '511.36', 'currency switch converts package amount INR 45000 → USD 511.36', await page.inputValue('#f_packageAmount'));
+  check((await page.inputValue('#f_packageAmount')) === '2500', 'currency switch converts package amount INR 220000 → USD 2500', await page.inputValue('#f_packageAmount'));
   check((await page.inputValue('#f_additionalAmount')) === '100', 'currency switch converts additional amount INR 8800 → USD 100');
   check((await page.inputValue('#f_discountAmount')) === '10', 'currency switch converts amount discount INR 880 → USD 10');
   const extraUsd = await page.inputValue('#f_sowExtraRate');
   check(extraUsd.startsWith('USD 17.05 per extra revision'), 'currency switch converts the extra-revision rate text to USD', extraUsd);
   t = await totals();
-  check(t.tPkg === 'USD 511.36' && t.tAdd === 'USD 100.00' && t.tDisc === '-USD 10.00' && t.tSub === 'USD 601.36' && t.tTax === 'USD 108.24' && t.tTotal === 'USD 709.60' && t.tAdv === 'USD 354.80', 'USD totals computed from converted amounts (no Indian grouping)', JSON.stringify(t));
+  check(t.tPkg === 'USD 2,500.00' && t.tAdd === 'USD 100.00' && t.tDisc === '-USD 10.00' && t.tSub === 'USD 2,590.00' && t.tTax === 'USD 466.20' && t.tTotal === 'USD 3,056.20' && t.tAdv === 'USD 1,528.10', 'USD totals computed from converted amounts (no Indian grouping)', JSON.stringify(t));
   check((await page.inputValue('#f_packagePreset')) === 'growth', 'Growth preset stays selected after the currency switch');
   const pkgInfoUsd = await page.locator('#packageInfo').evaluate((el) => el.textContent);
-  check(pkgInfoUsd.includes('USD 511.36 + 18% GST = USD 603.40 · 50% advance = USD 301.70'), 'package info price switches to the converted USD amount', pkgInfoUsd);
+  check(pkgInfoUsd.includes('USD 2,500.00 + 18% GST = USD 2,950.00 · 50% advance = USD 1,475.00'), 'package info price switches to the converted USD amount', pkgInfoUsd);
   await page.selectOption('#f_discountType', 'Percentage');
   await page.fill('#f_discountDesc', 'Launch offer');
   await page.fill('#f_discountAmount', '10');
   t = await totals();
-  check(t.tDisc === '-USD 61.14 (10%)' && t.tSub === 'USD 550.22' && t.tTax === 'USD 99.04' && t.tTotal === 'USD 649.26' && t.tAdv === 'USD 324.63', 'USD percentage discount: 10% of 611.36 = 61.14 off', JSON.stringify(t));
+  check(t.tDisc === '-USD 260.00 (10%)' && t.tSub === 'USD 2,340.00' && t.tTax === 'USD 421.20' && t.tTotal === 'USD 2,761.20' && t.tAdv === 'USD 1,380.60', 'USD percentage discount: 10% of 2600 = 260 off', JSON.stringify(t));
   await page.waitForFunction(() => { const p = window.__brandynx.getPdf(); return !!p && p.filename.endsWith('.pdf'); }, null, { timeout: 15000 });
   const [invUsd] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.click('#invoiceBtn')]);
   const invUsdPath = path.join(OUT, 'invoice-usd.pdf');
@@ -738,16 +756,16 @@ try {
   const invUsdTxt = path.join(OUT, 'invoice-usd.txt');
   execFileSync('pdftotext', ['-enc', 'UTF-8', '-layout', invUsdPath, invUsdTxt]);
   const invUsdFlat = fs.readFileSync(invUsdTxt, 'utf8').replace(/\s+/g, ' ').replace(/--/g, '—');
-  check(invUsdFlat.includes('USD 649.26') && invUsdFlat.includes('US Dollars Six Hundred Forty Nine and 26 Cents Only'), 'USD invoice shows converted USD total and words');
-  check(invUsdFlat.includes('10% — Launch offer') && invUsdFlat.includes('-USD 61.14'), 'USD invoice shows the percentage discount with reason and computed amount');
+  check(invUsdFlat.includes('USD 2,761.20') && invUsdFlat.includes('US Dollars Two Thousand Seven Hundred Sixty One and 20 Cents Only'), 'USD invoice shows converted USD total and words');
+  check(invUsdFlat.includes('10% — Launch offer') && invUsdFlat.includes('-USD 260.00'), 'USD invoice shows the percentage discount with reason and computed amount');
   await page.selectOption('#f_currency', 'INR');
   await page.waitForTimeout(150);
-  check((await page.inputValue('#f_packageAmount')) === '45000', 'switching back to INR restores the exact original package amount');
+  check((await page.inputValue('#f_packageAmount')) === '220000', 'switching back to INR restores the exact original package amount');
   check((await page.inputValue('#f_additionalAmount')) === '8800', 'switching back to INR restores the exact original additional amount');
   check((await page.inputValue('#f_discountAmount')) === '10' && (await page.inputValue('#f_discountType')) === 'Percentage', 'percentage discount value is not converted by the currency switch');
   check((await page.inputValue('#f_sowExtraRate')) === 'INR 1,500 per extra revision or out-of-scope deliverable', 'switching back to INR restores the original INR rate text', await page.inputValue('#f_sowExtraRate'));
   t = await totals();
-  check(t.tPkg === 'INR 45,000.00' && t.tDisc === '-INR 5,380.00 (10%)' && t.tSub === 'INR 48,420.00' && t.tTotal === 'INR 57,135.60', 'INR percentage discount: 10% of 53800 = 5380, taxable 48420, total 57135.60', JSON.stringify(t));
+  check(t.tPkg === 'INR 2,20,000.00' && t.tDisc === '-INR 22,880.00 (10%)' && t.tSub === 'INR 2,05,920.00' && t.tTotal === 'INR 2,42,985.60', 'INR percentage discount: 10% of 228800 = 22880, taxable 205920, total 242985.60', JSON.stringify(t));
   await page.selectOption('#f_discountType', 'Amount');
   await page.fill('#f_discountDesc', '');
   await page.fill('#f_additionalDesc', '');
@@ -766,7 +784,7 @@ try {
   check(await page.locator('#appView').isHidden(), 'signing form hidden in admin mode');
   check((await page.title()).includes('Admin'), 'admin title set');
   const admOpts = await page.evaluate(() => Array.from(document.getElementById('admPackage').options).map((o) => o.value));
-  check(admOpts.join(',') === 'starter,growth,premium', 'admin offers the configured packages', admOpts.join(','));
+  check(admOpts.join(',') === 'essential,growth,premium,elite,enterprise', 'admin offers the configured packages', admOpts.join(','));
   check((await page.inputValue('#admPackage')) === 'growth', 'admin package defaults to the base prefill match');
   check((await page.inputValue('#admProviderLegalName')) === 'Brandynx — legal contracting party to be confirmed', 'admin user fields prefilled from the base prefill');
   await page.waitForFunction(() => { const a = window.__brandynx.adminState(); return a.code.length >= 8 && a.link.indexOf('#u=') > 0 && a.busy === false; }, null, { timeout: 5000 });
@@ -785,7 +803,7 @@ try {
   await page.fill('#admClientPhone', '90000 00000');
   await page.fill('#admClientAddress', '4 Link Road, Indore 452001 — Contact: Rhea Rao');
   await page.fill('#admProjectName', 'Cafe launch — Q1 2027');
-  await page.selectOption('#admPackage', 'starter');
+  await page.selectOption('#admPackage', 'essential');
   await page.waitForFunction((c) => { const a = window.__brandynx.adminState(); return a.code === c && a.link.indexOf('#u=') > 0 && a.busy === false && a.link.length > 120; }, admCode1, { timeout: 5000 });
   const link1 = (await page.evaluate(() => window.__brandynx.adminState())).link;
   check(link1.startsWith(PAGE_URL + '#u=') && link1.length > PAGE_URL.length + 60, 'private signing link generated (' + link1.length + ' chars)');
@@ -822,17 +840,17 @@ try {
   check((await page2.inputValue('#f_agreementRef')) === admState1.agreementRef && (await page2.inputValue('#f_relatedMsaRef')) === admState1.agreementRef, 'link carries the admin serial as agreement reference and related MSA ref (' + admState1.agreementRef + ')');
   check((await page2.inputValue('#f_quoteClientName')) === 'Nova Cafe LLP', 'link prefills quotation client name');
   check((await page2.inputValue('#f_projectName')) === 'Cafe launch — Q1 2027' && (await page2.inputValue('#f_sowProject')) === 'Cafe launch — Q1 2027', 'link prefills project and SOW project');
-  check((await page2.inputValue('#f_packageName')) === 'Social Media Starter — monthly content package' && (await page2.inputValue('#f_packageAmount')) === '25000', 'link carries the chosen package (Starter)');
-  check((await page2.inputValue('#f_packagePreset')) === 'starter', 'link preselects the package option');
-  check((await page2.inputValue('#f_delReelsQty')) === '6 / month · 9:16, 20–40 sec', 'link carries the package deliverables');
+  check((await page2.inputValue('#f_packageName')) === 'Essential — Monthly Social Media Retainer' && (await page2.inputValue('#f_packageAmount')) === '132000', 'link carries the chosen package (Essential, converted to INR at fxRate 88)');
+  check((await page2.inputValue('#f_packagePreset')) === 'essential', 'link preselects the package option');
+  check((await page2.inputValue('#f_delReelsQty')) === '8 standard + 2 bonus = 10 / month', 'link carries the package deliverables');
   check((await page2.inputValue('#f_providerLegalName')) === 'Brandynx — legal contracting party to be confirmed' && (await page2.locator('#f_providerLegalName').getAttribute('readonly')) !== null, 'link prefills user identity and keeps it locked');
   check((await page2.inputValue('#f_providerSignatoryCapacity')) === 'Brandynx' && (await page2.locator('#f_providerSignatoryCapacity').getAttribute('readonly')) !== null, 'link keeps user signatory defaults locked');
-  check((await page2.inputValue('#f_packageAmount')) === '25000' && (await page2.locator('#f_packageAmount').getAttribute('readonly')) !== null, 'link keeps the package amount locked');
-  check((await page2.inputValue('#f_tlFeedbackWindow')) === '3 business days' && (await page2.inputValue('#f_sowRevisionRounds')) === '1' && (await page2.inputValue('#f_sowPlatforms')) === 'Instagram, Facebook', 'link prefills the Starter package process fields');
-  check((await page2.inputValue('#f_tlFinalDelivery')).startsWith('Monthly batch') && (await page2.inputValue('#f_sowAssumptions')).startsWith('One monthly content batch planned'), 'link prefills the Starter process and assumptions');
+  check((await page2.inputValue('#f_packageAmount')) === '132000' && (await page2.locator('#f_packageAmount').getAttribute('readonly')) !== null, 'link keeps the package amount locked');
+  check((await page2.inputValue('#f_tlFeedbackWindow')) === '3 business days' && (await page2.inputValue('#f_sowRevisionRounds')) === '2' && (await page2.inputValue('#f_sowPlatforms')) === 'Instagram (1 platform)', 'link prefills the Essential package process fields');
+  check((await page2.inputValue('#f_tlFinalDelivery')).startsWith('Monthly retainer') && (await page2.inputValue('#f_sowAssumptions')).startsWith('Monthly retainer. 10 total short-form videos'), 'link prefills the Essential process and assumptions');
   const p2PkgInfo = await page2.locator('#packageInfo').evaluate((el) => el.textContent);
-  check(p2PkgInfo.includes('Package option · Starter') && p2PkgInfo.includes('INR 25,000.00 + 18% GST = INR 29,500.00 · 50% advance = INR 14,750.00'), 'link shows the Starter package info with price and advance', p2PkgInfo.slice(0, 140));
-  check(p2PkgInfo.includes('Platforms / channels: Instagram, Facebook') && p2PkgInfo.includes('Included revision rounds: 1'), 'link package info shows the Starter process');
+  check(p2PkgInfo.includes('Package option · Essential') && p2PkgInfo.includes('INR 1,32,000.00 + 18% GST = INR 1,55,760.00 · 50% advance = INR 77,880.00'), 'link shows the Essential package info with price and advance', p2PkgInfo.slice(0, 140));
+  check(p2PkgInfo.includes('Platforms / channels: Instagram (1 platform)') && p2PkgInfo.includes('Included revision rounds: 2'), 'link package info shows the Essential process');
   check(await page2.locator('#adminView').isHidden() && await page2.locator('#appView').isVisible(), 'client link opens the signing form, not admin');
   check((await page2.evaluate(() => window.__brandynx.getAccessHash())) === sha256('NOVA-CAFE-2027'), 'link verifies against its own code hash only');
   check((await page2.evaluate(() => window.__brandynx.getAccessHash())) !== sha256(cfg.accessCode), 'link does not accept the default page code');
@@ -845,7 +863,7 @@ try {
   await page2.waitForFunction(() => window.__brandynx.evaluate().codeOk === true, null, { timeout: 5000 });
   check(await page2.evaluate(() => window.__brandynx.evaluate().codeOk), 'generated client code is accepted on its link');
   const p2Totals = await page2.evaluate(() => ({ pkg: document.getElementById('tPkg').textContent, total: document.getElementById('tTotal').textContent }));
-  check(p2Totals.pkg === 'INR 25,000.00' && p2Totals.total === 'INR 29,500.00', 'link totals reflect the Starter package', JSON.stringify(p2Totals));
+  check(p2Totals.pkg === 'INR 1,32,000.00' && p2Totals.total === 'INR 1,55,760.00', 'link totals reflect the Essential package', JSON.stringify(p2Totals));
   // per-link edit password: default page password rejected, admin-generated one unlocks
   await page2.fill('#editCodeInput', cfg.editCode);
   await page2.click('#editUnlockBtn');
