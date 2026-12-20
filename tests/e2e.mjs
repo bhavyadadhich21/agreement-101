@@ -149,6 +149,18 @@ try {
   const autoRefInit = await page.inputValue('#f_agreementRef');
   check(/^BRX\/MSA\/\d{4}\/001$/.test(autoRefInit), 'agreement reference is auto-generated serial-wise (BRX/MSA/<year>/001): ' + autoRefInit);
   check((await page.inputValue('#f_relatedMsaRef')) === autoRefInit, 'related MSA reference auto-synced from the generated serial');
+  const initYear = new Date().getFullYear();
+  const autoQuoteInit = await page.inputValue('#f_quoteNumber');
+  const autoSowInit = await page.inputValue('#f_sowNumber');
+  check(autoQuoteInit === 'BRX/Q/' + initYear + '/001 v1', 'quotation number/version auto-filled from the agreement serial: ' + autoQuoteInit);
+  check(autoSowInit === 'BRX/SOW/' + initYear + '/001 v1', 'SOW number/version auto-filled from the agreement serial: ' + autoSowInit);
+  check((await page.inputValue('#f_sowRelatedRefs')) === autoRefInit + ' / ' + autoQuoteInit, 'SOW related references show MSA + quotation number/version', await page.inputValue('#f_sowRelatedRefs'));
+  check(await page.locator('#f_quoteNumber').getAttribute('readonly') === null && await page.locator('#f_sowNumber').getAttribute('readonly') === null, 'quotation and SOW number/version stay editable');
+  await page.fill('#f_agreementRef', 'BRX/MSA/' + initYear + '/007');
+  check((await page.inputValue('#f_quoteNumber')) === 'BRX/Q/' + initYear + '/007 v1' && (await page.inputValue('#f_sowNumber')) === 'BRX/SOW/' + initYear + '/007 v1', 'editing the agreement reference re-numbers quotation and SOW with the same serial and version');
+  check((await page.inputValue('#f_sowRelatedRefs')) === 'BRX/MSA/' + initYear + '/007 / BRX/Q/' + initYear + '/007 v1', 'SOW related references follow the re-numbered quotation');
+  await page.fill('#f_agreementRef', autoRefInit);
+  check((await page.inputValue('#f_quoteNumber')) === autoQuoteInit && (await page.inputValue('#f_sowNumber')) === autoSowInit, 'restoring the agreement reference restores the auto quotation and SOW numbers');
   const dialInit = await page.evaluate(() => { const s = document.getElementById('f_clientPhone_cc'); return { val: s ? s.value : null, first: s ? s.options[0].textContent : '', count: s ? s.options.length : 0, uk: s ? Array.from(s.options).some((o) => o.value === '+44') : false, us: s ? Array.from(s.options).some((o) => o.value === '+1') : false }; });
   check(dialInit.val === '+91' && dialInit.first === '+91 India' && dialInit.count >= 30 && dialInit.uk && dialInit.us, 'client phone has a country code selector defaulting to +91 India with other countries', JSON.stringify(dialInit));
   check(await page.locator('#geoBtn').isVisible(), 'client address has a Use current location button');
@@ -838,6 +850,11 @@ try {
   check((await page2.inputValue('#f_clientPhone_cc')) === '+91' && (await page2.inputValue('#f_clientPhone')) === '90000 00000', 'link prefills the client phone split into +91 and the number');
   check((await page2.evaluate(() => window.__brandynx.values().clientPhone)) === '+91 90000 00000', 'link phone value combines the chosen country code and number');
   check((await page2.inputValue('#f_agreementRef')) === admState1.agreementRef && (await page2.inputValue('#f_relatedMsaRef')) === admState1.agreementRef, 'link carries the admin serial as agreement reference and related MSA ref (' + admState1.agreementRef + ')');
+  const admLinkYear = admState1.agreementRef.split('/')[2];
+  const admLinkSeq = admState1.agreementRef.split('/')[3];
+  check((await page2.inputValue('#f_quoteNumber')) === 'BRX/Q/' + admLinkYear + '/' + admLinkSeq + ' v1', 'link prefills the auto quotation number/version from the serial');
+  check((await page2.inputValue('#f_sowNumber')) === 'BRX/SOW/' + admLinkYear + '/' + admLinkSeq + ' v1', 'link prefills the auto SOW number/version from the serial');
+  check((await page2.inputValue('#f_sowRelatedRefs')) === admState1.agreementRef + ' / BRX/Q/' + admLinkYear + '/' + admLinkSeq + ' v1', 'link SOW related references show MSA + quotation number/version');
   check((await page2.inputValue('#f_quoteClientName')) === 'Nova Cafe LLP', 'link prefills quotation client name');
   check((await page2.inputValue('#f_projectName')) === 'Cafe launch — Q1 2027' && (await page2.inputValue('#f_sowProject')) === 'Cafe launch — Q1 2027', 'link prefills project and SOW project');
   check((await page2.inputValue('#f_packageName')) === 'Essential — Monthly Social Media Retainer' && (await page2.inputValue('#f_packageAmount')) === '132000', 'link carries the chosen package (Essential, converted to INR at fxRate 88)');
@@ -907,6 +924,8 @@ try {
   const reloadRef = await page.inputValue('#f_agreementRef');
   const reloadYear = new Date().getFullYear();
   check(reloadRef === 'BRX/MSA/' + reloadYear + '/003', 'reload auto-fills the next serial (003) from the admin counter', reloadRef);
+  check((await page.inputValue('#f_quoteNumber')) === 'BRX/Q/' + reloadYear + '/003 v1' && (await page.inputValue('#f_sowNumber')) === 'BRX/SOW/' + reloadYear + '/003 v1', 'reload auto-fills quotation and SOW number/version from the next serial');
+  check((await page.inputValue('#f_sowRelatedRefs')) === reloadRef + ' / BRX/Q/' + reloadYear + '/003 v1', 'reload SOW related references show MSA + quotation number/version');
   const storageSnap = await page.evaluate(() => {
     const keys = Object.keys(localStorage);
     return { keys, values: keys.map((k) => localStorage.getItem(k)), session: sessionStorage.length, shared: !!window.__shared };

@@ -778,6 +778,17 @@
       if (commit) msaSerialWrite(y, n);
       return msaRef(y, n);
     }
+    /* Quotation / SOW number + version follow the agreement serial: BRX/Q/<year>/<nnn> v1, BRX/SOW/<year>/<nnn> v1. */
+    function docRefsFromMsa(msa) {
+      var m = /^BRX\/MSA\/(\d{4})\/(\d{3,})$/.exec(String(msa || '').trim());
+      var y, seq;
+      if (m) { y = m[1]; seq = m[2]; }
+      else { y = String(new Date().getFullYear()); seq = pad3(msaSerialRead(y) + 1); }
+      return {
+        quote: 'BRX/Q/' + y + '/' + seq + ' v1',
+        sow: 'BRX/SOW/' + y + '/' + seq + ' v1'
+      };
+    }
     function numberToWords(n, intl) {
       var ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
       var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
@@ -1415,7 +1426,22 @@
       };
     }
 
+    function applyDocRefs() {
+      if (!els.agreementRef) return;
+      var refs = docRefsFromMsa(els.agreementRef.value);
+      [['quoteNumber', refs.quote], ['sowNumber', refs.sow]].forEach(function (pair) {
+        var el = els[pair[0]];
+        if (!el || el.readOnly || el.disabled) return;
+        var curVal = String(el.value || '').trim();
+        if (curVal === '' || autoSet[pair[0]] === curVal) {
+          el.value = pair[1];
+          autoSet[pair[0]] = pair[1];
+        }
+      });
+    }
+
     function applySync(changedId) {
+      if (changedId === 'agreementRef') applyDocRefs();
       SYNC.forEach(function (pair) {
         if (pair[0] !== changedId) return;
         var src = els[pair[0]], tgt = els[pair[1]];
@@ -3263,6 +3289,9 @@
       put('clientPhone', joinPhone(adm.phoneCc ? adm.phoneCc.value : '+91', adm.clientPhone.value));
       var aref = adm.agreementRef.value.trim();
       put('agreementRef', aref); if (aref) put('relatedMsaRef', aref);
+      var arefs = docRefsFromMsa(aref);
+      put('quoteNumber', arefs.quote);
+      put('sowNumber', arefs.sow);
       put('clientAddress', adm.clientAddress.value);
       var pj = adm.projectName.value.trim();
       put('projectName', pj); if (pj) put('sowProject', pj);
@@ -3421,7 +3450,7 @@
       if (els.packagePreset) els.packagePreset.value = findPresetForPrefill();
       lastCurrency = currentCurrency();
       if (els.agreementRef && !String(els.agreementRef.value || '').trim()) els.agreementRef.value = msaNextRef(false);
-      if (els.agreementRef) applySync('agreementRef');
+      if (els.agreementRef) { autoSet.agreementRef = els.agreementRef.value; applyDocRefs(); applySync('agreementRef'); }
       renderLegal();
       applyMode();
       renderUi();
