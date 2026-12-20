@@ -1,14 +1,14 @@
 Built dist\58c8a0476f.html
-  size: 912.0 KB · slug: 58c8a0476f · accessHash: b55596666976… · editHash: 88560636723b…
+  size: 914.2 KB · slug: 58c8a0476f · accessHash: b55596666976… · editHash: 88560636723b…
   url:  https://saharan7317.github.io/agreement-101/58c8a0476f.html
   upload copy: upload\58c8a0476f.html
 
 ========================================
-400 passed, 0 failed   (tests/e2e.mjs — 5-package catalogue presets, package info rows, add-ons reference, currency-aware preset amounts)
+412 passed, 0 failed   (tests/e2e.mjs — 5-package catalogue + auto quotation/SOW number & version)
 
 ========================================
 30 passed, 0 failed    (tests/provider-assets.mjs)
 
-Live: commit 6071a14, live SHA-256 cff092705e21b76d012f8a4343afd0fe5b9ceeda316644db5be32075447d2d69
+Live: commit 2a50e0c, live SHA-256 9d3f1dded6ddbc92bd3e5beeef966096ca5d6ac1b67177c245ae6b79f22246ae
 live-smoke.mjs ok · prefill Growth INR 220000 · 0 console errors · 0 external requests.
-live-admin.mjs ok · link carries Growth package info + serial + phone cc.
+live-admin.mjs ok · link carries Growth package info + serial + phone cc + auto quote/SOW numbers.
