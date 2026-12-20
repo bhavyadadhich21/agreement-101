@@ -4,10 +4,10 @@ Built dist\58c8a0476f.html
   upload copy: upload\58c8a0476f.html
 
 ========================================
-385 passed, 0 failed   (tests/e2e.mjs)
+391 passed, 0 failed   (tests/e2e.mjs — adds blank-essential-field light brown highlight checks)
 
 ========================================
 30 passed, 0 failed    (tests/provider-assets.mjs)
 
-Live: commit 4e89e66, live SHA-256 9f55b1f611004ba87f60ae66066835420fa2d059947383fe18bf20d74b7dae0c
-live-smoke.mjs ok (approval channels incl. Instagram/Facebook/TikTok, discount Amount/Percentage, phone cc 41 codes default +91, geo button, auto ref BRX/MSA/2026/001 synced, fxRate 88, 0 external requests) · live-passkey.mjs ok · live-admin.mjs ok (admin serial BRX/MSA/2026/001, admin phone cc +91, link prefills serial + phone cc)
+Live: commit 54f8724, live SHA-256 e7c9d7c6464697c959e1fdd5e6172e123e4a3396f8cbd082cca46fedc7ed8b57
+live-smoke.mjs ok · 0 console errors · 0 external requests. Pending: 5-package pricing catalogue update (PDF not yet provided on disk).
